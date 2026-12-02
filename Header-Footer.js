@@ -1,64 +1,126 @@
 // 1. Load Header.html and Footer.html dynamically
+window.templeActiveLang =
+  localStorage.getItem("templeLang") === "en" ? "en" : "ta";
+
+function getTempleLang() {
+  return window.templeActiveLang === "en" ? "en" : "ta";
+}
+
+function normalizePageName(rawPath) {
+  const clean = decodeURIComponent((rawPath || "").split("?")[0].split("#")[0])
+    .replace(/\/+$/, "")
+    .toLowerCase();
+
+  if (!clean) return "index";
+  const lastSegment = clean.split("/").pop() || "index";
+  return lastSegment.replace(/\.html?$/, "") || "index";
+}
+
 function setActiveHeaderLink() {
   const links = document.querySelectorAll("#navLinks a");
   if (!links.length) return;
 
-  let currentFile = decodeURIComponent(
-    window.location.pathname.split("/").pop() || "",
-  ).toLowerCase();
-
-  if (!currentFile || currentFile === "/") {
-    currentFile = "home.html";
-  }
+  const currentPage = normalizePageName(window.location.pathname);
 
   links.forEach((link) => {
-    const hrefFile = decodeURIComponent(
-      (link.getAttribute("href") || "").split("/").pop() || "",
-    ).toLowerCase();
-    link.classList.toggle("active", hrefFile === currentFile);
+    const href = (link.getAttribute("href") || "").trim();
+    if (!href || href.startsWith("#") || href.startsWith("http")) {
+      link.classList.remove("active");
+      return;
+    }
+
+    const linkPage = normalizePageName(href);
+    const isHomeMatch =
+      (currentPage === "index" || currentPage === "home") &&
+      (linkPage === "index" || linkPage === "home");
+
+    link.classList.toggle("active", linkPage === currentPage || isHomeMatch);
   });
 }
 
+function injectHtml(placeholderId, html, onLoaded) {
+  const target = document.getElementById(placeholderId);
+  if (!target) return;
+  target.innerHTML = html;
+  if (typeof onLoaded === "function") onLoaded();
+}
+
+function loadPartial(urls, placeholderId, onLoaded) {
+  const list = Array.isArray(urls) ? urls : [urls];
+
+  function tryNext(index) {
+    if (index >= list.length) {
+      console.error("All paths failed for", placeholderId, list);
+      return;
+    }
+
+    fetch(list[index])
+      .then((res) => {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.text();
+      })
+      .then((html) => {
+        injectHtml(placeholderId, html, onLoaded);
+      })
+      .catch(() => {
+        tryNext(index + 1);
+      });
+  }
+
+  tryNext(0);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-  Promise.all([
-    fetch("Header.html").then((res) => res.text()),
-    fetch("Footer.html").then((res) => res.text()),
-  ])
-    .then(([headerHTML, footerHTML]) => {
-      document.getElementById("header-placeholder").innerHTML = headerHTML;
-      document.getElementById("footer-placeholder").innerHTML = footerHTML;
+  const startLang = getTempleLang();
+
+  loadPartial(
+    ["Header.html", "header.html", "./Header.html", "./header.html"],
+    "header-placeholder",
+    () => {
       setActiveHeaderLink();
-      applyLanguage(currentLang);
-    })
-    .catch((err) => console.error("Header/Footer load error:", err));
+      applyLanguage(getTempleLang());
+    },
+  );
 
-  initSlider();
-  renderUpcomingPoojais();
+  loadPartial(
+    ["Footer.html", "footer.html", "./Footer.html", "./footer.html"],
+    "footer-placeholder",
+    () => {
+      applyLanguage(getTempleLang());
+    },
+  );
+
+  applyLanguage(startLang);
+  if (typeof initSlider === "function") initSlider();
+  if (typeof renderUpcomingPoojais === "function") renderUpcomingPoojais();
+  if (typeof renderPoojaiPageContent === "function") renderPoojaiPageContent();
 });
-
-
-
-
-
-
 
 // 2. Language Toggle (Tamil & English)
 function toggleLanguage() {
-  currentLang = currentLang === "en" ? "ta" : "en";
-  localStorage.setItem("templeLang", currentLang);
-  applyLanguage(currentLang);
-  renderUpcomingPoojais();
+  window.templeActiveLang = getTempleLang() === "en" ? "ta" : "en";
+  localStorage.setItem("templeLang", window.templeActiveLang);
+  applyLanguage(window.templeActiveLang);
+  if (typeof renderUpcomingPoojais === "function") renderUpcomingPoojais();
+  if (typeof renderPoojaiPageContent === "function") renderPoojaiPageContent();
 }
 
 function applyLanguage(lang) {
+  const activeLang = lang === "en" ? "en" : "ta";
+  window.templeActiveLang = activeLang;
+  document.documentElement.lang = activeLang;
+
   const elements = document.querySelectorAll("[data-en][data-ta]");
   elements.forEach((el) => {
-    el.textContent = el.getAttribute(`data-${lang}`);
+    const val = el.getAttribute(`data-${activeLang}`);
+    if (val !== null) {
+      el.textContent = val;
+    }
   });
 
   const langBtn = document.getElementById("langToggle");
   if (langBtn) {
-    langBtn.textContent = lang === "en" ? "தமிழ்" : "English";
+    langBtn.textContent = activeLang === "en" ? "தமிழ்" : "English";
   }
 }
 
