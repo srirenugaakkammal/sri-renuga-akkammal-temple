@@ -242,7 +242,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-//poojai page
+// poojai page
 
 const poojaisData = [
   {
@@ -264,7 +264,7 @@ const poojaisData = [
     dayEn: "Thursday",
     dayTa: "வியாழக்கிழமை",
     time: "7.00 PM",
-    urumaiyalargal: "R.Veerappanaicker, M.Sivakumar, I.Mohan",
+    urumaiyalargal: "R.Veerappanaicker, M.Sivakumar, A.Mohan",
     urumaiyalargalTa: "ஆர்.வீரப்பநாயக்கர், எம்.சிவகுமார், ஐ.மோகன்",
   },
   {
@@ -399,7 +399,7 @@ const poojaisData = [
     dayEn: "Sunday",
     dayTa: "ஞாயிற்றுக்கிழமை",
     time: "7.00 PM",
-    urumaiyalargal: "V.Thrirumoorthy, V.Veerappanaicker, M.Sivakumar, I.Mohan",
+    urumaiyalargal: "V.Thrirumoorthy, V.Veerappanaicker, M.Sivakumar, A.Mohan",
     urumaiyalargalTa:
       "வி.திருமூர்த்தி, வி.வீரப்பநாயக்கர், எம்.சிவகுமார், ஐ.மோகன்",
   },
@@ -423,7 +423,15 @@ function formatEnglishDate(dateStr) {
 }
 
 function getCurrentLang() {
-  return localStorage.getItem("templeLang") || "en";
+  const saved = localStorage.getItem("templeLang");
+  if (saved === "en" || saved === "ta") {
+    return saved;
+  }
+  const htmlLang = document.documentElement.lang;
+  if (htmlLang === "en" || htmlLang === "ta") {
+    return htmlLang;
+  }
+  return "ta";
 }
 
 function getPoojaiUrumaiText(item, lang) {
@@ -678,18 +686,49 @@ function renderPoojaiPageContent() {
   });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+function initPoojaiLanguageSync() {
   renderPoojaiPageContent();
-  setTimeout(renderPoojaiPageContent, 300);
+  setTimeout(renderPoojaiPageContent, 150);
+  setTimeout(renderPoojaiPageContent, 600);
 
   document.addEventListener("click", (e) => {
-    if (e.target && e.target.id === "langToggle") {
-      setTimeout(renderPoojaiPageContent, 50);
+    const toggleBtn = e.target && e.target.closest("#langToggle, .lang-btn");
+    if (toggleBtn) {
+      setTimeout(renderPoojaiPageContent, 30);
+      setTimeout(renderPoojaiPageContent, 180);
     }
   });
-});
 
+  window.addEventListener("storage", (e) => {
+    if (e.key === "templeLang") {
+      renderPoojaiPageContent();
+    }
+  });
 
+  window.addEventListener("languageChanged", renderPoojaiPageContent);
+  window.addEventListener("templeLangChange", renderPoojaiPageContent);
+
+  if (document.documentElement) {
+    const observer = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        if (m.type === "attributes" && m.attributeName === "lang") {
+          renderPoojaiPageContent();
+          break;
+        }
+      }
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"],
+    });
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initPoojaiLanguageSync);
+} else {
+  initPoojaiLanguageSync();
+}
 
 
 
