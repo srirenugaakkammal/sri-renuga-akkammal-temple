@@ -242,7 +242,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-// poojai page
+//poojai page
 
 const poojaisData = [
   {
@@ -423,15 +423,7 @@ function formatEnglishDate(dateStr) {
 }
 
 function getCurrentLang() {
-  const saved = localStorage.getItem("templeLang");
-  if (saved === "en" || saved === "ta") {
-    return saved;
-  }
-  const htmlLang = document.documentElement.lang;
-  if (htmlLang === "en" || htmlLang === "ta") {
-    return htmlLang;
-  }
-  return "ta";
+  return localStorage.getItem("templeLang") || "en";
 }
 
 function getPoojaiUrumaiText(item, lang) {
@@ -686,49 +678,19 @@ function renderPoojaiPageContent() {
   });
 }
 
-function initPoojaiLanguageSync() {
+document.addEventListener("DOMContentLoaded", () => {
   renderPoojaiPageContent();
-  setTimeout(renderPoojaiPageContent, 150);
-  setTimeout(renderPoojaiPageContent, 600);
+  setTimeout(renderPoojaiPageContent, 300);
 
   document.addEventListener("click", (e) => {
-    const toggleBtn = e.target && e.target.closest("#langToggle, .lang-btn");
-    if (toggleBtn) {
-      setTimeout(renderPoojaiPageContent, 30);
-      setTimeout(renderPoojaiPageContent, 180);
+    if (e.target && e.target.id === "langToggle") {
+      setTimeout(renderPoojaiPageContent, 50);
     }
   });
+});
 
-  window.addEventListener("storage", (e) => {
-    if (e.key === "templeLang") {
-      renderPoojaiPageContent();
-    }
-  });
 
-  window.addEventListener("languageChanged", renderPoojaiPageContent);
-  window.addEventListener("templeLangChange", renderPoojaiPageContent);
 
-  if (document.documentElement) {
-    const observer = new MutationObserver((mutations) => {
-      for (const m of mutations) {
-        if (m.type === "attributes" && m.attributeName === "lang") {
-          renderPoojaiPageContent();
-          break;
-        }
-      }
-    });
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["lang"],
-    });
-  }
-}
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initPoojaiLanguageSync);
-} else {
-  initPoojaiLanguageSync();
-}
 
 
 
