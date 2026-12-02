@@ -733,7 +733,7 @@ if (document.readyState === "loading") {
 
 
 
-//Aboutus Page
+// Aboutus Page
 const templeHistoryData = [
   {
     titleEn: "Early Years & Past Divisions",
@@ -834,7 +834,7 @@ const templeHistoryData = [
       "With the vision of taking information about our Sri Renuga Akkammal Temple to People of our Kulam, it was decided to develop a dedicated website exclusively for the temple. Accordingly, the new temple website is officially launched on 2 December 2026. The website will feature the temple's history, important temple-related information, pooja details, monthly Pournami Pooja schedules, festivals, photographs, announcements, and other important updates.",
     ],
     paragraphsTa: [
-   "நமது ஸ்ரீ ரேணுகா அக்கம்மாள் திருக்கோவிலைப் பற்றிய தகவல்கள் நமது குல மக்கள் அனைவரும் தெரிந்து கொள்ள வேண்டும் என்ற நோக்கில், கோவிலுக்கெனத் தனியாக ஓர் இணையதளம் (Website) உருவாக்க முடிவு செய்யப்பட்டது. அதன்படி, 2026ஆம் ஆண்டு டிசம்பர் மாதம் 2ஆம் தேதி கோவிலுக்கான புதிய இணையதளம் தொடங்கப்பட்டது. இந்த இணையதளத்தில் கோவிலின் வரலாறு, கோவில் தொடர்பான முக்கியத் தகவல்கள், பூஜை விவரங்கள், மாதாந்திர பௌர்ணமி பூஜை நாட்கள், விழாக்கள், புகைப்படங்கள் மற்றும் அறிவிப்புகள் உள்ளிட்ட அனைத்து விவரங்களும் இடம்பெற உள்ளன.",
+      "நமது ஸ்ரீ ரேணுகா அக்கம்மாள் திருக்கோவிலைப் பற்றிய தகவல்கள் நமது குல மக்கள் அனைவரும் தெரிந்து கொள்ள வேண்டும் என்ற நோக்கில், கோவிலுக்கெனத் தனியாக ஓர் இணையதளம் (Website) உருவாக்க முடிவு செய்யப்பட்டது. அதன்படி, 2026ஆம் ஆண்டு டிசம்பர் மாதம் 2ஆம் தேதி கோவிலுக்கான புதிய இணையதளம் தொடங்கப்பட்டது. இந்த இணையதளத்தில் கோவிலின் வரலாறு, கோவில் தொடர்பான முக்கியத் தகவல்கள், பூஜை விவரங்கள், மாதாந்திர பௌர்ணமி பூஜை நாட்கள், விழாக்கள், புகைப்படங்கள் மற்றும் அறிவிப்புகள் உள்ளிட்ட அனைத்து விவரங்களும் இடம்பெற உள்ளன.",
     ],
   },
   {
@@ -900,7 +900,18 @@ const otherVillageFamiliesList = [
 ];
 
 function getAboutLang() {
-  return localStorage.getItem("templeLang") || "en";
+  if (window.templeActiveLang === "en" || window.templeActiveLang === "ta") {
+    return window.templeActiveLang;
+  }
+  const saved = localStorage.getItem("templeLang");
+  if (saved === "en" || saved === "ta") {
+    return saved;
+  }
+  const htmlLang = document.documentElement.lang;
+  if (htmlLang === "en" || htmlLang === "ta") {
+    return htmlLang;
+  }
+  return "ta";
 }
 
 function renderAboutPage() {
@@ -916,12 +927,12 @@ function renderAboutPage() {
       const block = document.createElement("div");
       block.className = "history-block";
       block.innerHTML = `
-                        <div class="history-step-num">${String(index + 1).padStart(2, "0")}</div>
-                        <div class="history-content">
-                            <h3>${title}</h3>
-                            ${paras.map((p) => `<p>${p}</p>`).join("")}
-                        </div>
-                    `;
+        <div class="history-step-num">${String(index + 1).padStart(2, "0")}</div>
+        <div class="history-content">
+          <h3>${title}</h3>
+          ${paras.map((p) => `<p>${p}</p>`).join("")}
+        </div>
+      `;
       historyContainer.appendChild(block);
     });
   }
@@ -946,25 +957,54 @@ function renderFamilyCards(containerId, list, lang, icon) {
     const card = document.createElement("div");
     card.className = "family-line-card";
     card.innerHTML = `
-                    <span class="family-index">${String(idx + 1).padStart(2, "0")}</span>
-                    <span class="family-icon">${icon}</span>
-                    <span class="family-name">${nameText}</span>
-                `;
+      <span class="family-index">${String(idx + 1).padStart(2, "0")}</span>
+      <span class="family-icon">${icon}</span>
+      <span class="family-name">${nameText}</span>
+    `;
     box.appendChild(card);
   });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+function initAboutLanguageSync() {
   renderAboutPage();
-  setTimeout(renderAboutPage, 300);
+  setTimeout(renderAboutPage, 150);
+  setTimeout(renderAboutPage, 600);
 
   document.addEventListener("click", (e) => {
-    if (e.target && e.target.id === "langToggle") {
-      setTimeout(renderAboutPage, 50);
+    const toggleBtn = e.target && e.target.closest("#langToggle, .lang-btn");
+    if (toggleBtn) {
+      setTimeout(renderAboutPage, 30);
+      setTimeout(renderAboutPage, 180);
     }
   });
-});
 
+  window.addEventListener("storage", (e) => {
+    if (e.key === "templeLang") {
+      renderAboutPage();
+    }
+  });
+
+  if (document.documentElement) {
+    const observer = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        if (m.type === "attributes" && m.attributeName === "lang") {
+          renderAboutPage();
+          break;
+        }
+      }
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"],
+    });
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initAboutLanguageSync);
+} else {
+  initAboutLanguageSync();
+}
 
 
 
