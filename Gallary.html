@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-en="Gallery | Sri Renuga Akkammal Temple" data-ta="புகைப்பட தொகுப்பு | ஸ்ரீ ரேணுகா அக்கம்மாள் திருக்கோவில்">
+    Gallery | Sri Renuga Akkammal Temple
+  </title>
+  <link rel="stylesheet" href="Style.css" />
+  <link rel="stylesheet" href="Gallery.css" />
+</head>
+<body>
+  <div id="header-placeholder"></div>
+
+  <main class="gallery-page">
+    <section class="gallery-wrap">
+      <div class="container">
+        <div class="gallery-filters" role="tablist" aria-label="Gallery Filter">
+          <button
+            type="button"
+            class="gallery-filter-btn active"
+            data-filter="all"
+            data-en="All"
+            data-ta="அனைத்தும்"
+          >All</button>
+          <button
+            type="button"
+            class="gallery-filter-btn"
+            data-filter="kumbabhishekam"
+            data-en="Kumbabhishekam"
+            data-ta="கும்பாபிஷேகம்"
+          >Kumbabhishekam</button>
+          <button
+            type="button"
+            class="gallery-filter-btn"
+            data-filter="poojai"
+            data-en="Poojais"
+            data-ta="பூஜைகள்"
+          >Poojais</button>
+          <button
+            type="button"
+            class="gallery-filter-btn"
+            data-filter="temple"
+            data-en="Temple"
+            data-ta="கோவில்"
+          >Temple</button>
+          <button
+            type="button"
+            class="gallery-filter-btn"
+            data-filter="place"
+            data-en="Place"
+            data-ta="ஊர்"
+          >Temple</button>
+        </div>
+
+        <div class="gallery-photos-grid" id="galleryPhotosGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Simple Full Image Preview -->
+  <div class="gallery-modal" id="galleryModal" aria-hidden="true">
+    <div class="gallery-modal-bg" id="galleryModalBg"></div>
+    <div class="gallery-modal-box">
+      <button type="button" class="gallery-modal-close" id="galleryModalClose" aria-label="Close">&times;</button>
+      <img id="galleryModalImg" src="" alt="" />
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="Header-Footer.js"></script>
+  <script src="Script.js"></script>
+  <script src="Gallery.js"></script>
+</body>
+</html>

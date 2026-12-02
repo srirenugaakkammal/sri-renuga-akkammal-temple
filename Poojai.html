@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ta">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sri Renuga Akkammal Temple | Poojai Schedule</title>
+    <link rel="stylesheet" href="Style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="header-placeholder"></div>
+
+    <!-- 1st: Small Intro Section -->
+    <section class="poojai-page-intro">
+      <div class="container">
+        <span
+          class="poojai-intro-badge"
+          data-en="SACRED WORSHIP SCHEDULE"
+          data-ta="பூஜை &amp; வழிபாட்டு விபரங்கள்"
+          >SACRED WORSHIP SCHEDULE</span
+        >
+        <h2
+          data-en="Temple Poojais &amp; Ubayadharar Details"
+          data-ta="கோவில் பூஜைகள் &amp; பூஜை உரிமையாளர்கள்"
+        >
+          Temple Poojais &amp; Ubayadharar Details
+        </h2>
+        <p
+          data-en="Traditional poojais and special rituals of Sri Renuga Akkammal Temple along with scheduled dates, timings, and poojai urumaiyalargal."
+          data-ta="ஸ்ரீ ரேணுகா அக்கம்மாள் திருக்கோவிலில் நடைபெறும் பூஜைகள், தேதிகள், நேரங்கள் மற்றும் பூஜை உரிமையாளர்களின் விபரங்கள்."
+        >
+          Traditional poojais and special rituals of Sri Renuga Akkammal Temple
+          along with scheduled dates, timings, and poojai urumaiyalargal.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2nd: Big Featured Card for Next Upcoming Poojai -->
+    <section class="featured-poojai-section">
+      <div class="container">
+        <div class="featured-poojai-card" id="featuredUpcomingPoojai">
+          <!-- Populated automatically by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3rd: Filter Bar + All Poojai Cards -->
+    <section class="all-poojais-section">
+      <div class="container">
+        <div class="poojai-toolbar">
+          <div>
+            <span
+              class="schedule-list-badge"
+              data-en="COMPLETE SCHEDULE"
+              data-ta="முழு பட்டியல்"
+              >COMPLETE SCHEDULE</span
+            >
+            <h3 data-en="All Temple Poojais" data-ta="அனைத்து பூஜை விபரங்கள்">
+              All Temple Poojais
+            </h3>
+          </div>
+
+          <div class="filter-buttons">
+            <button
+              class="filter-btn active"
+              data-filter="all"
+              onclick="setPoojaiFilter('all', this)"
+              data-en="All Poojais"
+              data-ta="அனைத்தும்"
+            >
+              All Poojais
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="upcoming"
+              onclick="setPoojaiFilter('upcoming', this)"
+              data-en="Upcoming"
+              data-ta="வரவிருப்பவை"
+            >
+              Upcoming
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="completed"
+              onclick="setPoojaiFilter('completed', this)"
+              data-en="Completed"
+              data-ta="நிறைவடைந்தவை"
+            >
+              Completed
+            </button>
+          </div>
+        </div>
+
+        <div class="poojai-cards-grid" id="allPoojaiCardsContainer">
+          <!-- Individual Poojai cards rendered here -->
+        </div>
+      </div>
+    </section>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="Script.js"></script>
+    <script src="Header-Footer.js"></script>
+  </body>
+</html>

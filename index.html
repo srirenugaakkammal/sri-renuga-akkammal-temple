@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ta">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sri Renuga Akkammal Temple | Home</title>
+    <link rel="stylesheet" href="Style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="header-placeholder"></div>
+
+    <!-- 1st Section: Hero Carousel -->
+    <!-- 1st Section: Welcome Card Only -->
+    <section class="welcome-section">
+      <div class="container">
+        <div class="welcome-card">
+          <span
+            class="devotional-tag"
+            data-en="Galiyar Kulam • Kula Deivam"
+            data-ta="காலியார் குலம் • குலதெய்வம்"
+            >Galiyar Kulam • Kula Deivam</span
+          >
+
+          <h2
+            data-en="Sri Renuga Akkammal Thirukovil Welcomes You Warmly"
+            data-ta="ஸ்ரீ ரேணுகா அக்கம்மாள் திருக்கோவில் தங்களை அன்புடன் வரவேற்கிறது"
+          >
+            Sri Renuga Akkammal Thirukovil Welcomes You Warmly
+          </h2>
+
+          <p
+            data-en="We warmly welcome you to the Sri Renuka Akkammal Temple, the ancestral deity (kula deivam) temple of the Galiyar kulam (Thaloori kotram), located in Kondamanaikkanpatti."
+            data-ta="கொண்டமநாயக்கன்பட்டில் அமைந்துள்ள காலியார் குல (தாளூரி கோத்திரம்) குலதெய்வ கோவிலான ஸ்ரீ ரேணுகா அக்கம்மாள் கோவிலுக்கு தங்களை அன்புடன் வரவேற்கிறோம்."
+          >
+            We warmly welcome you to the Sri Renuka Akkammal Temple, the
+            ancestral deity (kula deivam) temple of the Galiyar Kulam (Thaloori
+            gotram), located in Kondamanaikkanpatti.
+          </p>
+
+          <div class="hero-btns">
+            <a
+              href="Poojai.html"
+              class="btn-gold"
+              data-en="View Poojai Schedule"
+              data-ta="பூஜை விபரங்கள்"
+              >View Poojai Schedule</a
+            >
+            <a
+              href="Aboutus.html"
+              class="btn-outline"
+              data-en="Temple History"
+              data-ta="கோவில் வரலாறு"
+              >Temple History</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2nd Section: Image Slides Only (Six 4:3 Images) -->
+    <section class="slides-section">
+      <div class="container">
+        <div class="hero-slider" id="heroSlider">
+          <!-- Slide 1: Kondamanayakkanpatti Name Board -->
+          <div class="slide active">
+            <img
+              src="images/Kondamanayyakanpatti name board.jpeg"
+              alt="Kondamanayakkanpatti Name Board"
+              class="slide-img"
+            />
+          </div>
+
+          <!-- Slide 2: Sri Renuga Akkammal Temple Day View -->
+          <div class="slide">
+            <img
+              src="images/Sri Renuga Akkammal Temple Day View.jpeg"
+              alt="Sri Renuga Akkammal Temple Day View"
+              class="slide-img"
+            />
+          </div>
+
+          <!-- Slide 3: Sri Renuga Akkammal Temple Night View -->
+          <div class="slide">
+            <img
+              src="images/Sri Renuga Akkammal Temple Night View.png"
+              alt="Sri Renuga Akkammal Temple Night View"
+              class="slide-img"
+            />
+          </div>
+
+          <!-- Slide 4: Sri Renuga Akkammal God Image -->
+          <div class="slide">
+            <img
+              src="images/Sri Renuga Akkammal Image.png"
+              alt="Sri Renuga Akkammal"
+              class="slide-img"
+            />
+          </div>
+
+          <!-- Slide 5: Sri Renuga Akkammal Logo -->
+          <div class="slide">
+            <img
+              src="images/Sri Renuga Akkammal Logo.png"
+              alt="Sri Renuga Akkammal Temple Logo"
+              class="slide-img logo-slide-img"
+            />
+          </div>
+
+          <!-- Slide 6: Sri Ezhumalaiyan God Image -->
+          <div class="slide">
+            <img
+              src="images/Kondamanayyakanpatti name board.jpeg"
+              alt="Sri Ezhumalaiyan"
+              class="slide-img"
+            />
+          </div>
+
+          <button
+            type="button"
+            class="slider-arrow prev"
+            onclick="changeSlide(-1)"
+          >
+            &#10094;
+          </button>
+          <button
+            type="button"
+            class="slider-arrow next"
+            onclick="changeSlide(1)"
+          >
+            &#10095;
+          </button>
+          <div class="slider-dots" id="sliderDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2nd Section: Small Stats Cards -->
+    <section class="stats-section" id="statsSection">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card stat-anim" style="--delay: 0ms">
+            <div class="stat-top-bar"></div>
+            <div class="stat-card-body">
+              <div class="stat-icon">🏛️</div>
+              <div class="stat-info">
+                <h3 data-count="30" data-suffix-en="+" data-suffix-ta="+">
+                  0+
+                </h3>
+                <p data-en="Devotee Families" data-ta="பக்தர் குடும்பங்கள்">
+                  Devotee Families
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-card stat-anim" style="--delay: 110ms">
+            <div class="stat-top-bar"></div>
+            <div class="stat-card-body">
+              <div class="stat-icon">🙏</div>
+              <div class="stat-info">
+                <h3 data-count="100" data-suffix-en="+" data-suffix-ta="+">
+                  0+
+                </h3>
+                <p data-en="Active Devotees" data-ta="ஊர் பொதுமக்கள்">
+                  Active Devotees
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-card stat-anim" style="--delay: 220ms">
+            <div class="stat-top-bar"></div>
+            <div class="stat-card-body">
+              <div class="stat-icon">🪔</div>
+              <div class="stat-info">
+                <h3 data-count="12" data-suffix-en="+" data-suffix-ta="+">
+                  0+
+                </h3>
+                <p data-en="Annual Poojais" data-ta="வருடாந்திர பூஜைகள்">
+                  Annual Poojais
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-card stat-anim" style="--delay: 330ms">
+            <div class="stat-top-bar"></div>
+            <div class="stat-card-body">
+              <div class="stat-icon">✨</div>
+              <div class="stat-info">
+                <h3
+                  data-count="50"
+                  data-suffix-en="+ Yrs"
+                  data-suffix-ta="+ ஆண்டுகள்"
+                >
+                  0+ Yrs
+                </h3>
+                <p data-en="Sacred Heritage" data-ta="பாரம்பரிய வரலாறு">
+                  Sacred Heritage
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3rd Section: About Section (Clickable to Aboutus.html) -->
+    <section class="about-section">
+      <div class="container">
+        <div
+          class="about-clickable-card"
+          onclick="window.location.href = 'Aboutus.html'"
+          title="Click to read full history"
+        >
+          <div class="about-img-box">
+            <img
+              src="images/sri renuga akkammal logo.jpeg"
+              alt="Sri Renuga Akkammal Temple"
+            />
+          </div>
+          <div class="about-text-box">
+            <span
+              class="about-story-badge"
+              data-en="ABOUT OUR TEMPLE"
+              data-ta="கோவில் வரலாறு"
+              >ABOUT OUR TEMPLE</span
+            >
+            <h2
+              data-en="Divine Heritage of Sri Renuga Akkammal"
+              data-ta="ஸ்ரீ ரேணுகா அக்கம்மாள் திருக்கோவில் பெருமை"
+            >
+              Divine Heritage of Sri Renuga Akkammal
+            </h2>
+            <p
+              data-en="Sri Renuga Akkammal Temple, located in Kondamanayakkanpatti, is the ancestral family deity temple (Kuladeivam Temple) of the Galiyar Kulam (Thaaluri Gothram). After remaining divided for many years, the villagers came together in 2023 and initiated the construction of a new temple. The Kumbabhishekam ceremony was grandly celebrated on 14 and 15 September 2024. Following this, the 48-day Mandala Pooja and monthly Pournami Poojas have been continuously conducted. The unity of the villagers and their devotion to God serve as the foundation for the growth and glory of this temple."
+              data-ta="கொண்டமநாயக்கன்பட்டியில் அமைந்துள்ள ஸ்ரீ ரேணுகா அக்கம்மாள் திருக்கோவில், காலியார் குல (தாளூரி கோத்திரம்) மக்களின் குலதெய்வத் திருக்கோவிலாகும். பல ஆண்டுகளாகப் பிரிந்திருந்த ஊர் மக்கள் 2023ஆம் ஆண்டு ஒன்றிணைந்து புதிய கோவில் கட்டுமானப் பணிகளைத் தொடங்கினர். 2024 செப்டம்பர் 14, 15 ஆகிய தேதிகளில் கும்பாபிஷேகம் வெகு சிறப்பாக நடைபெற்றது. அதனைத் தொடர்ந்து 48 நாள் மண்டல பூஜைகளும், மாதந்தோறும் பௌர்ணமி பூஜைகளும் தொடர்ந்து நடைபெற்று வருகின்றன. ஊர் மக்களின் ஒற்றுமையும் இறை நம்பிக்கையும் இக்கோவிலின் வளர்ச்சிக்கும் சிறப்புக்கும் அடித்தளமாக விளங்குகின்றன."
+            >
+              Sri Renuga Akkammal Temple, located in Kondamanayakkanpatti, is
+              the ancestral family deity temple (Kuladeivam Temple) of the
+              Galiyar Kula (Thaaluri Gothram). After remaining divided for many
+              years, the villagers came together in 2023 and initiated the
+              construction of a new temple. The Kumbabhishekam ceremony was
+              grandly celebrated on 14 and 15 September 2024. Following this,
+              the 48-day Mandala Pooja and monthly Pournami Poojas have been
+              continuously conducted. The unity of the villagers and their
+              devotion to God serve as the foundation for the growth and glory
+              of this temple.
+            </p>
+            <span
+              class="read-more-link"
+              data-en="Read Full Temple History →"
+              data-ta="முழு வரலாற்றை படிக்க →"
+              >Read Full Temple History →</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4th Section: Auto-Updating Upcoming Poojais -->
+    <section class="poojai-section">
+      <div class="container">
+        <div class="section-header">
+          <span
+            class="section-subtitle"
+            data-en="DIVINE CALENDAR"
+            data-ta="வழிபாட்டு நாட்கள்"
+            >DIVINE CALENDAR</span
+          >
+          <h2
+            data-en="Upcoming Poojais & Festivals"
+            data-ta="வரவிருக்கும் பூஜைகள் & திருவிழாக்கள்"
+          >
+            Upcoming Poojais & Festivals
+          </h2>
+          <p
+            data-en="Automatically updated schedule of upcoming temple rituals and special abhishekams"
+            data-ta="தேதி வாரியாக தானாக புதுப்பிக்கப்படும் கோவில் சிறப்பு பூஜை விபரங்கள்"
+          >
+            Automatically updated schedule of upcoming temple rituals and
+            special abhishekams
+          </p>
+        </div>
+
+        <div class="poojai-grid" id="upcomingPoojaiContainer">
+          <!-- JavaScript automatically populates upcoming date-wise poojais here -->
+        </div>
+
+        <div class="center-btn-box">
+          <a
+            href="Poojai.html"
+            class="btn-primary"
+            data-en="View All Poojais"
+            data-ta="அனைத்து பூஜைகளையும் காண்க"
+            >View All Poojais</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- 5th Section: Gallery Preview -->
+    <section class="gallery-section">
+      <div class="container">
+        <div class="section-header">
+          <span
+            class="section-subtitle"
+            data-en="SACRED MOMENTS"
+            data-ta="புனித தருணங்கள்"
+            >SACRED MOMENTS</span
+          >
+          <h2 data-en="Temple Gallery" data-ta="கோவில் புகைப்பட தொகுப்பு">
+            Temple Gallery
+          </h2>
+        </div>
+
+        <div class="gallery-grid">
+          <div
+            class="gallery-item"
+            onclick="window.location.href = 'Gallary.html'"
+          >
+            <img
+              src="/images/Kondamanayyakanpatti name board.jpeg"
+              alt="Kondamanayyakanpatti name board"
+            />
+            <div class="gallery-overlay">
+              <span
+                data-en="Kondamanayakkanpatti name board"
+                data-ta="கொண்டமநாயக்கன்பட்டி பெயர் பலகை"
+                >Kondamanayyakanpatti name board</span
+              >
+            </div>
+          </div>
+          <div
+            class="gallery-item"
+            onclick="window.location.href = 'Gallary.html'"
+          >
+            <img
+              src="/images/Sri Renuga Akkammal Temple Day View.jpeg"
+              alt="Sri Renuga Akkammal Temple Day View"
+            />
+            <div class="gallery-overlay">
+              <span
+                data-en="Sri Renuga Akkammal Temple Day View"
+                data-ta="ஸ்ரீ ரேணுகா அக்கம்மாள் கோயில் - பகல் நேரக் காட்சி"
+                >Sri Renuga Akkammal Temple Day View</span
+              >
+            </div>
+          </div>
+          <div
+            class="gallery-item"
+            onclick="window.location.href = 'Gallary.html'"
+          >
+            <img
+              src="/images/Sri Renuga Akkammal Temple Night View.png"
+              alt="Festival Celebration"
+            />
+            <div class="gallery-overlay">
+              <span
+                data-en="Sri Renuga Akkammal Temple Night View.png"
+                data-ta="ஸ்ரீ ரேணுகா அக்கம்மாள் கோயில் இரவு நேரக் காட்சி"
+                >Sri Renuga Akkammal Temple Night View.png</span
+              >
+            </div>
+          </div>
+          <div
+            class="gallery-item"
+            onclick="window.location.href = 'Gallary.html'"
+          >
+            <img
+              src="/images/Sri Renuga Akkammal Image.png"
+              alt="Special Poojai"
+            />
+            <div class="gallery-overlay">
+              <span
+                data-en="Sri Renuga Akkammal Image"
+                data-ta="ஸ்ரீ ரேணுகா அக்கம்மாள் படம்"
+                >Sri Renuga Akkammal Image</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="center-btn-box">
+          <a
+            href="Gallary.html"
+            class="btn-primary"
+            data-en="View Full Gallery"
+            data-ta="முழு தொகுப்பைக் காண்க"
+            >View Full Gallery</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- 6th Section: Contact Us & Map -->
+    <section class="contact-section">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-details">
+            <span
+              class="contact-reach-badge"
+              data-en="REACH US"
+              data-ta="வழித்தடம் &amp; தொடர்பு"
+              >REACH US</span
+            >
+            <h2
+              data-en="Visit Sri Renuga Akkammal Temple"
+              data-ta="ஸ்ரீ ரேணுகா அக்கம்மாள் கோவிலுக்கு வருகை தர"
+            >
+              Visit Sri Renuga Akkammal Temple
+            </h2>
+
+            <div class="info-row">
+              <span class="info-icon">📍</span>
+              <div>
+                <h4 data-en="Temple Address" data-ta="கோவில் முகவரி">
+                  Temple Address
+                </h4>
+                <p
+                  data-en="Sri Renuga Akkammal Temple, Kondamanayakkanpatti, Dindigul District, Tamil Nadu - 624706"
+                  data-ta="ஸ்ரீ ரேணுகா அக்கம்மாள் கோவில், கொண்டமநாயக்கன்பட்டி, திண்டுக்கல் மாவட்டம், தமிழ்நாடு - 624706"
+                >
+                  Sri Renuga Akkammal Temple, Kondamanayakkanpatti, Dindigul
+                  District, Tamil Nadu - 624706
+                </p>
+              </div>
+            </div>
+
+            <a
+              href="Contactus.html"
+              class="btn-gold"
+              data-en="Contact Us & Directions"
+              data-ta="தொடர்பு கொள்ள & வழித்தடம்"
+              >Contact Us & Directions</a
+            >
+          </div>
+
+          <div class="contact-map">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1465.3315741863642!2d78.01947803707876!3d10.644207073597864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baa1b003d9045a5%3A0x104d8de46a474160!2sSri%20Renuga%20Akkammal%20Kovil%20(Galiyar%20Kuladeivam)!5e1!3m2!1sen!2sin!4v1796111776143!5m2!1sen!2sin"
+              width="100%"
+              height="100%"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="Script.js"></script>
+    <script src="Header-Footer.js"></script>
+  </body>
+</html>

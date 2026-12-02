@@ -1,0 +1,364 @@
+<style>
+  .site-footer {
+  background: linear-gradient(180deg, #2e050a 0%, #1b0205 100%);
+  color: #efe2e4;
+  padding-top: 60px;
+  border-top: 4px solid #d4af37;
+  font-family: "Poppins", "Noto Sans Tamil", sans-serif;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.footer-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20px 45px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr) minmax(0, 1.25fr) minmax(0, 1.15fr);
+  gap: 32px;
+}
+
+.footer-col {
+  min-width: 0;
+}
+
+.footer-brand-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.footer-mini-logo-img {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ffd700;
+  background: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.35);
+  flex-shrink: 0;
+}
+
+.footer-col h3,
+.footer-col h4 {
+  color: #ffd700;
+  font-family: "Cinzel", "Noto Sans Tamil", serif;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.footer-col h3 {
+  font-size: 17px;
+  margin: 0;
+  min-width: 0;
+}
+
+.footer-col h4 {
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.footer-col p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #e7d5d8;
+  margin-bottom: 10px;
+  overflow-wrap: break-word;
+}
+
+.footer-sub-note {
+  font-size: 12.5px !important;
+  color: #f5deb3 !important;
+  background: rgba(255, 215, 0, 0.08);
+  border-left: 3px solid #d4af37;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-top: 12px;
+  overflow-wrap: break-word;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+  min-width: 0;
+}
+
+.footer-col ul li a {
+  color: #e7d5d8;
+  text-decoration: none;
+  font-size: 14px;
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  transition:
+    color 0.25s ease,
+    padding-left 0.25s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #ffd700;
+  padding-left: 4px;
+}
+
+.pournami-highlight {
+  color: #ffd700 !important;
+  font-weight: 600;
+  font-size: 14.5px !important;
+  overflow-wrap: break-word;
+}
+
+.pournami-note-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: #ffe8a3;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.footer-map-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: #ffd700;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px dashed #d4af37;
+  padding-bottom: 2px;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  transition: opacity 0.25s ease;
+}
+
+.footer-map-link:hover {
+  opacity: 0.8;
+}
+
+.footer-bottom {
+  background: #140103;
+  text-align: center;
+  padding: 18px 20px;
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 13px;
+  color: #c5aaad;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 1024px) {
+  .site-footer {
+    padding-top: 48px;
+  }
+
+  .footer-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+    padding: 0 20px 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-footer {
+    padding-top: 40px;
+  }
+
+  .footer-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 0 16px 32px;
+  }
+
+  .footer-col h3 {
+    font-size: 16px;
+  }
+
+  .footer-col h4 {
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+
+  .footer-col p,
+  .footer-col ul li a {
+    font-size: 13.5px;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-footer {
+    padding-top: 32px;
+  }
+
+  .footer-container {
+    padding: 0 12px 26px;
+    gap: 20px;
+  }
+
+  .footer-brand-title {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .footer-mini-logo-img {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+  }
+
+  .footer-col h3 {
+    font-size: 15px;
+  }
+
+  .footer-col h4 {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .footer-col p,
+  .footer-col ul li a {
+    font-size: 13px;
+  }
+
+  .pournami-highlight {
+    font-size: 13.5px !important;
+  }
+
+  .pournami-note-box,
+  .footer-sub-note {
+    font-size: 12px !important;
+    padding: 8px 10px;
+  }
+
+  .footer-bottom {
+    padding: 14px 12px;
+  }
+
+  .footer-bottom p {
+    font-size: 12px;
+  }
+}
+</style>
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <div class="footer-brand-title">
+        <img
+          src="images/sri renuga akkammal logo.jpeg"
+          alt="Sri Renuga Akkammal Thirukovil Logo"
+          class="footer-mini-logo-img"
+        />
+        <h3
+          data-en="Sri Renuga Akkammal Thirukovil"
+          data-ta="ஸ்ரீ ரேணுகா அக்கம்மாள் திருக்கோவில்"
+        >
+          Sri Renuga Akkammal Thirukovil
+        </h3>
+      </div>
+      <p
+        data-en="The family deity (kula deivam) of the Galiyar kulam (Thaloori gotram), located in Kondamanayakkanpatti."
+        data-ta="கொண்டமநாயக்கன்பட்டியில் அமைந்துள்ள காலியார் குல (தாளூரி கோத்திரம்) குல தெய்வம்."
+      >
+        The family deity (kula deivam) of the Galiyar kulam (Thaloori gotram),
+        located in Kondamanayakkanpatti.
+      </p>
+      <p
+        class="footer-sub-note"
+        data-en="Annual Thai 1st Periya Kumbidu & Purattasi 3rd Saturday special poojais are also celebrated with village unity."
+        data-ta="ஒவ்வொரு ஆண்டும் தை 1 பெரிய கும்பிடு மற்றும் புரட்டாசி 3ம் சனிக்கிழமை சிறப்பு பூஜைகளும் ஊர் ஒற்றுமையுடன் நடைபெறும்."
+      >
+        Annual Thai 1st Periya Kumbidu & Purattasi 3rd Saturday special poojais
+        are also celebrated with village unity.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4 data-en="Quick Links" data-ta="விரைவு இணைப்புகள்">Quick Links</h4>
+      <ul>
+        <li><a href="index.html" data-en="Home" data-ta="முகப்பு">Home</a></li>
+        <li>
+          <a href="Aboutus.html" data-en="About Temple" data-ta="கோவில் பற்றி"
+            >About Temple</a
+          >
+        </li>
+        <li>
+          <a href="Poojai.html" data-en="Poojais" data-ta="பூஜைகள்">Poojais</a>
+        </li>
+        <li>
+          <a href="Gallary.html" data-en="Gallery" data-ta="புகைப்படங்கள்"
+            >Gallery</a
+          >
+        </li>
+        <li>
+          <a href="Contactus.html" data-en="Contact" data-ta="தொடர்பு"
+            >Contact</a
+          >
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4 data-en="Pournami Poojai" data-ta="பௌர்ணமி பூஜை">Pournami Poojai</h4>
+      <p
+        class="pournami-highlight"
+        data-en="Poojais are held on all Pournami days."
+        data-ta="அனைத்து பௌர்ணமிக்கும் பூஜை நடைபெறுகிறது."
+      >
+        Poojais are held on all Pournami days.
+      </p>
+      <p data-en="Time: Night 7.00 PM" data-ta="நேரம்: இரவு 7.00 மணி">
+        Time: Night 7.00 PM
+      </p>
+      <div
+        class="pournami-note-box"
+        data-en="Note: Pournami poojais are held here on the day prior to Pournami."
+        data-ta="குறிப்பு: பௌர்ணமிக்கு முதல் நாள் இங்கு பௌர்ணமி பூஜைகள் நடைபெறுகின்றன."
+      >
+        குறிப்பு: பௌர்ணமிக்கு முதல் நாள் இங்கு பௌர்ணமி பூஜைகள் நடைபெறுகின்றன.
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4 data-en="Location" data-ta="இடம் / முகவரி">Location</h4>
+      <p
+        data-en="Sri Renuga Akkammal Temple, Kondamanayakkanpatti, Guziliamparai Taluk, Dindigul 624 706."
+        data-ta="ஸ்ரீ ரேணுகா அக்கம்மாள் கோவில், கொண்டமநாயக்கன்பட்டி, குஜிலியம்பாறை வட்டம், திண்டுக்கல் 624 706."
+      >
+        Sri Renuga Akkammal Temple, Kondamanayakkanpatti, Guziliamparai Taluk,
+        Dindigul 624 706.
+      </p>
+      <a
+        href="Contactus.html"
+        class="footer-map-link"
+        data-en="View Map & Directions →"
+        data-ta="வரைபடம் & வழித்தடம் →"
+      >
+        View Map & Directions →
+      </a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p
+      data-en="© 2026 Sri Renuga Akkammal Temple. All Rights Reserved."
+      data-ta="© 2026 ஸ்ரீ ரேணுகா அக்கம்மாள் திருக்கோவில். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
+    >
+      © 2026 Sri Renuga Akkammal Temple. All Rights Reserved.
+    </p>
+  </div>
+</footer>

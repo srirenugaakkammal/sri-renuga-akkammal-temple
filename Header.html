@@ -1,0 +1,372 @@
+<style>
+.site-header {
+    position: sticky;
+    top: 28px;
+    z-index: 1000;
+    padding: 0 20px;
+    width: 100%;
+    max-width: 100%;
+    font-family: 'Poppins', 'Noto Sans Tamil', sans-serif;
+}
+
+.header-container {
+    max-width: 1180px;
+    width: 100%;
+    margin: 20px auto;
+    padding: 10px 18px 10px 22px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(92, 10, 20, 0.78), rgba(64, 6, 13, 0.68));
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(255, 215, 0, 0.42);
+    box-shadow:
+        0 18px 38px rgba(24, 2, 5, 0.34),
+        inset 0 1px 0 rgba(255, 232, 130, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-width: 0;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+.header-logo-img {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 14px;
+    object-fit: cover;
+    background: rgba(255, 251, 240, 0.95);
+    border: 1px solid rgba(255, 215, 0, 0.75);
+    padding: 0;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.logo-area:hover .header-logo-img {
+    transform: translateY(-1px) scale(1.03);
+    border-color: #FFD700;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+.logo-text h1 {
+    font-family: 'Cinzel', 'Noto Sans Tamil', serif;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #FFD700;
+    line-height: 1.25;
+    margin: 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    overflow-wrap: break-word;
+}
+
+.logo-text span {
+    font-size: 11px;
+    font-weight: 500;
+    color: #FFF4E0;
+    letter-spacing: 0.8px;
+    line-height: 1.25;
+    margin-top: 2px;
+    overflow-wrap: break-word;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 215, 0, 0.16);
+    min-width: 0;
+}
+
+.nav-links a {
+    color: #FFF8F0;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 13.5px;
+    position: relative;
+    padding: 8px 15px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    transition: all 0.22s ease;
+}
+
+.nav-links a:hover {
+    color: #FFD700;
+    background: rgba(255, 215, 0, 0.12);
+    border-color: rgba(255, 215, 0, 0.28);
+}
+
+.nav-links a.active {
+    color: #FFD700;
+    font-weight: 700;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.22), rgba(212, 175, 55, 0.1));
+    border: 1px solid rgba(255, 215, 0, 0.65);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.nav-links a.active::after {
+    display: none;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.lang-btn {
+    background: linear-gradient(135deg, #FFD700, #E5A93C);
+    color: #4A070F;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    padding: 8px 16px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lang-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.38);
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: rgba(255, 215, 0, 0.14);
+    border: 1px solid rgba(255, 215, 0, 0.55);
+    color: #ffffff;
+    font-size: 18px;
+    padding: 6px 12px;
+    border-radius: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+    line-height: 1.2;
+    backdrop-filter: blur(10px);
+}
+
+@media (max-width: 1080px) {
+    .header-container {
+        gap: 12px;
+        padding: 10px 14px 10px 16px;
+    }
+    .nav-links {
+        gap: 2px;
+        padding: 3px;
+    }
+    .nav-links a {
+        padding: 7px 10px;
+        font-size: 12.5px;
+    }
+    .logo-text h1 {
+        font-size: 15px;
+    }
+    .logo-text span {
+        font-size: 10px;
+        letter-spacing: 0.3px;
+    }
+    .lang-btn {
+        padding: 7px 13px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 820px) {
+    .site-header {
+        top: 14px;
+        padding: 0 12px;
+    }
+    .header-container {
+        margin: 10px auto;
+        border-radius: 20px;
+        padding: 9px 14px;
+        gap: 10px;
+    }
+    .logo-area {
+        gap: 10px;
+    }
+    .header-logo-img {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        border-radius: 12px;
+    }
+    .logo-text h1 {
+        font-size: 14.5px;
+    }
+    .logo-text span {
+        font-size: 10.5px;
+        letter-spacing: 0.4px;
+    }
+    .header-actions {
+        gap: 8px;
+    }
+    .lang-btn {
+        padding: 7px 13px;
+        font-size: 12px;
+        border-radius: 12px;
+    }
+    .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 12px;
+        font-size: 17px;
+        border-radius: 12px;
+    }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 12px;
+        right: 12px;
+        width: auto;
+        background: rgba(74, 7, 15, 0.95);
+        backdrop-filter: blur(20px) saturate(160%);
+        -webkit-backdrop-filter: blur(20px) saturate(160%);
+        padding: 12px;
+        gap: 6px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 215, 0, 0.45);
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+        z-index: 1001;
+    }
+    .nav-links.open {
+        display: flex;
+    }
+    .nav-links a {
+        padding: 10px 14px;
+        font-size: 14px;
+        white-space: normal;
+    }
+    .nav-links a.active::after {
+        display: none;
+    }
+}
+
+@media (max-width: 420px) {
+    .site-header {
+        top: 10px;
+        padding: 0 10px;
+    }
+    .header-container {
+        margin: 8px auto;
+        padding: 8px 10px;
+        gap: 6px;
+        border-radius: 18px;
+    }
+    .logo-area {
+        gap: 8px;
+    }
+    .header-logo-img {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        border-radius: 10px;
+    }
+    .logo-text h1 {
+        font-size: 12px;
+        line-height: 1.2;
+    }
+    .logo-text span {
+        font-size: 9px;
+        letter-spacing: 0.2px;
+    }
+    .header-actions {
+        gap: 5px;
+    }
+    .lang-btn {
+        padding: 5px 9px;
+        font-size: 11px;
+        border-radius: 10px;
+    }
+    .mobile-menu-btn {
+        padding: 5px 8px;
+        font-size: 15px;
+        border-radius: 10px;
+    }
+    .nav-links {
+        left: 10px;
+        right: 10px;
+        padding: 8px;
+    }
+}
+</style>
+
+<header class="site-header">
+    <div class="header-container">
+        <a href="index.html" class="logo-area">
+            <img
+                src="images/sri renuga akkammal logo.jpeg"
+                alt="Sri Renuga Akkammal Temple Logo"
+                class="header-logo-img"
+            />
+            <div class="logo-text">
+                <h1 data-en="Sri Renuga Akkammal" data-ta="ஸ்ரீ ரேணுகா அக்கம்மாள்">Sri Renuga Akkammal</h1>
+                <span data-en="Temple" data-ta="திருக்கோவில்">Divine Temple</span>
+            </div>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html" data-en="Home" data-ta="முகப்பு">Home</a>
+            <a href="Aboutus.html" data-en="About Us" data-ta="கோவில் வரலாறு">About Us</a>
+            <a href="Poojai.html" data-en="Poojais" data-ta="பூஜைகள்">Poojais</a>
+            <a href="Gallary.html" data-en="Gallery" data-ta="புகைப்படங்கள்">Gallery</a>
+            <a href="Contactus.html" data-en="Contact Us" data-ta="தொடர்புக்கு">Contact Us</a>
+        </nav>
+
+        <div class="header-actions">
+            <button id="langToggle" class="lang-btn" onclick="toggleLanguage()">தமிழ்</button>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </div>
+</header>
+
+<script>
+(function highlightCurrentNavMenu() {
+    function applyActiveState() {
+        const links = document.querySelectorAll("#navLinks a");
+        if (!links.length) return;
+
+        let currentFile = decodeURIComponent(window.location.pathname.split("/").pop() || "").toLowerCase();
+        if (!currentFile || currentFile === "/") {
+            currentFile = "home.html";
+        }
+
+        links.forEach((link) => {
+            const targetFile = decodeURIComponent((link.getAttribute("href") || "").split("/").pop() || "").toLowerCase();
+            link.classList.toggle("active", targetFile === currentFile);
+        });
+    }
+
+    applyActiveState();
+    setTimeout(applyActiveState, 150);
+    setTimeout(applyActiveState, 500);
+    window.addEventListener("popstate", applyActiveState);
+})();
+</script>
