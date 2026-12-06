@@ -721,8 +721,9 @@ svg {
   border: 1.5px solid #e6be4c;
   border-radius: 12px;
   box-shadow: 0 8px 18px rgba(59, 4, 11, 0.22);
-  transform: rotate(-1.5deg);
+  transform: rotate(-1.5deg) translateZ(0);
   transform-origin: center center;
+  backface-visibility: hidden;
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -731,19 +732,23 @@ svg {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  padding: 11px 14px;
+  padding: 11px 0;
 }
 
 .poojai-track {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   width: max-content;
   will-change: transform;
-  animation: poojaiScroll 24s linear infinite;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  animation: poojaiScroll 28s linear infinite !important;
 }
 
 .poojai-grp {
-  display: inline-flex;
+  display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 24px;
   padding-right: 24px;
@@ -768,10 +773,10 @@ svg {
 
 @keyframes poojaiScroll {
   0% {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -784,36 +789,21 @@ svg {
 
   .poojai-bar {
     border-radius: 10px;
-    transform: rotate(-1.2deg);
+    transform: rotate(-1.2deg) translateZ(0);
   }
 
   .poojai-view {
-    padding: 9px 10px;
+    padding: 9px 0;
   }
 
   .poojai-msg {
     font-size: 12px;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
   .poojai-track {
-    animation: none;
-    width: 100%;
-  }
-
-  .poojai-grp {
-    white-space: normal;
-    flex-wrap: wrap;
-    padding-right: 0;
-    gap: 8px;
-  }
-
-  .poojai-grp[aria-hidden="true"] {
-    display: none;
+    animation-duration: 22s !important;
   }
 }
-
 .poojai-section {
   padding: 90px 0;
   background:
