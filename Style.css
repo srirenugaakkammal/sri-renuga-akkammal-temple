@@ -703,6 +703,117 @@ svg {
 }
 
 /* Upcoming Poojai Section */
+
+.poojai-ticker {
+  position: relative;
+  width: min(1240px, 94%);
+  margin: 14px auto 16px;
+  padding: 16px 0;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+.poojai-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: linear-gradient(115deg, #3b040b 0%, #5c0a14 52%, #75111e 100%);
+  border: 1.5px solid #e6be4c;
+  border-radius: 12px;
+  box-shadow: 0 8px 18px rgba(59, 4, 11, 0.22);
+  transform: rotate(-1.5deg);
+  transform-origin: center center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.poojai-view {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 11px 14px;
+}
+
+.poojai-track {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: poojaiScroll 24s linear infinite;
+}
+
+.poojai-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  padding-right: 24px;
+  white-space: nowrap;
+}
+
+.poojai-ticker:hover .poojai-track {
+  animation-play-state: paused;
+}
+
+.poojai-msg {
+  color: #fff3c4;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.poojai-dot {
+  color: #ffd700;
+  font-size: 15px;
+  line-height: 1;
+}
+
+@keyframes poojaiScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 480px) {
+  .poojai-ticker {
+    width: 95%;
+    margin: 10px auto 12px;
+    padding: 12px 0;
+  }
+
+  .poojai-bar {
+    border-radius: 10px;
+    transform: rotate(-1.2deg);
+  }
+
+  .poojai-view {
+    padding: 9px 10px;
+  }
+
+  .poojai-msg {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poojai-track {
+    animation: none;
+    width: 100%;
+  }
+
+  .poojai-grp {
+    white-space: normal;
+    flex-wrap: wrap;
+    padding-right: 0;
+    gap: 8px;
+  }
+
+  .poojai-grp[aria-hidden="true"] {
+    display: none;
+  }
+}
+
 .poojai-section {
   padding: 90px 0;
   background:
