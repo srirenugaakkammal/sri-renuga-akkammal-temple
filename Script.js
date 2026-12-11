@@ -856,7 +856,7 @@ const templeHistoryData = [
 const templeFamiliesList = [
   {
     en: "V.Veerakumar(Oor Naicker) Family",
-    ta: "வி.வீரகுமார் (ஊர் நாயக்கர்) குடும்பம்",
+    ta: "வி.வீரக்குமார் (ஊர் நாயக்கர்) குடும்பம்",
   },
   { en: "R.Perumalsamy Family", ta: "ஆர்.பெருமாள்சாமி குடும்பம்" },
   { en: "S.Kasthuri Family", ta: "எஸ்.கஸ்தூரி குடும்பம்" },
@@ -893,10 +893,11 @@ const otherVillageFamiliesList = [
   { en: "P Ramachandran Family", ta: "பி.ராமச்சந்திரன் குடும்பம்" },
   { en: "C Balraj Family", ta: "சி.பால்ராஜ் குடும்பம்" },
   { en: "Ellappan Family", ta: "எல்லப்பன் குடும்பம்" },
-  { en: "Ramuthai Family", ta: "ராமுத்தாய் குடும்பம்" },
+  { en: "E Ramuthai Family", ta: "இ ராமுத்தாய் குடும்பம்" },
   { en: "Rangasamy Family", ta: "ரங்கசாமி குடும்பம்" },
-  { en: "Kannaian Family", ta: "கண்ணையன் குடும்பம்" },
-  { en: "Naraindu Family", ta: "நாராயண்டு குடும்பம்" },
+  { en: "A Veeramani Family", ta: "எ வீரமணி குடும்பம்" },
+  { en: "V Naraindu Family", ta: "வி நாராயண்டு குடும்பம்" },
+  { en: "Muthusamy Family", ta: "முத்துசாமி குடும்பம்" },
 ];
 
 function getAboutLang() {
