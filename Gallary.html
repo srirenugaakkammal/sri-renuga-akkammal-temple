@@ -1,74 +1,153 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ta">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gallery | Sri Renuga Akkammal Temple | Gallery
-  </title>
-  <link rel="icon" type="image/png" href="images/Sri Renuga Akkammal Logo BG 512 px.png">
-  <link rel="stylesheet" href="Style.css?v=1.2" />
-</head>
-<body>
-  <div id="header-placeholder"></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Gallery | Sri Renuga Akkammal Temple</title>
+    <meta
+      name="description"
+      content="Photo gallery of Sri Renuga Akkammal Temple, Kondamanayakkanpatti – kumbabhishekam, poojais, the temple and the village."
+    />
+    <meta name="theme-color" content="#2a050c" />
+    <link rel="canonical" href="https://srirenugaakkammal.in/Gallary.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sri Renuga Akkammal Temple" />
+    <meta property="og:title" content="Gallery | Sri Renuga Akkammal Temple" />
+    <meta
+      property="og:description"
+      content="Photo gallery of Sri Renuga Akkammal Temple, Kondamanayakkanpatti – kumbabhishekam, poojais, the temple and the village."
+    />
+    <meta
+      property="og:url"
+      content="https://srirenugaakkammal.in/Gallary.html"
+    />
+    <meta
+      property="og:image"
+      content="https://srirenugaakkammal.in/images/Sri%20Renuga%20Akkammal%20Logo.png"
+    />
+    <meta property="og:locale" content="ta_IN" />
+    <meta property="og:locale:alternate" content="en_IN" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="images/Sri%20Renuga%20Akkammal%20Logo%20BG%20512%20px.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="Style.css?v=3.0" />
+  </head>
+  <body>
+    <div id="header-placeholder"></div>
 
-  <main class="gallery-page">
-    <section class="gallery-wrap">
-      <div class="container">
-        <div class="gallery-filters" role="tablist" aria-label="Gallery Filter">
-          <button
-            type="button"
-            class="gallery-filter-btn active"
-            data-filter="all"
-            data-en="All"
-            data-ta="அனைத்தும்"
-          >All</button>
-          <button
-            type="button"
-            class="gallery-filter-btn"
-            data-filter="kumbabhishekam"
-            data-en="Kumbabhishekam"
-            data-ta="கும்பாபிஷேகம்"
-          >Kumbabhishekam</button>
-          <button
-            type="button"
-            class="gallery-filter-btn"
-            data-filter="poojai"
-            data-en="Poojais"
-            data-ta="பூஜைகள்"
-          >Poojais</button>
-          <button
-            type="button"
-            class="gallery-filter-btn"
-            data-filter="temple"
-            data-en="Temple"
-            data-ta="கோவில்"
-          >Temple</button>
-          <button
-            type="button"
-            class="gallery-filter-btn"
-            data-filter="place"
-            data-en="Place"
-            data-ta="ஊர்"
-          >Temple</button>
+    <main id="main">
+      <section class="gallery-hero">
+        <div class="container">
+          <span
+            class="section-subtitle"
+            data-en="SACRED MOMENTS"
+            data-ta="புனித தருணங்கள்"
+            >SACRED MOMENTS</span
+          >
+          <h1 data-en="Temple Gallery" data-ta="கோவில் புகைப்பட தொகுப்பு">
+            Temple Gallery
+          </h1>
         </div>
+      </section>
 
-        <div class="gallery-photos-grid" id="galleryPhotosGrid"></div>
+      <section class="gallery-wrap">
+        <div class="container">
+          <div class="gallery-filters" role="group" aria-label="Gallery filter">
+            <button
+              type="button"
+              class="gallery-filter-btn active"
+              aria-pressed="true"
+              data-filter="all"
+              data-en="All"
+              data-ta="அனைத்தும்"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              class="gallery-filter-btn"
+              aria-pressed="false"
+              data-filter="kumbabhishekam"
+              data-en="Kumbabhishekam"
+              data-ta="கும்பாபிஷேகம்"
+            >
+              Kumbabhishekam
+            </button>
+            <button
+              type="button"
+              class="gallery-filter-btn"
+              aria-pressed="false"
+              data-filter="poojai"
+              data-en="Poojais"
+              data-ta="பூஜைகள்"
+            >
+              Poojais
+            </button>
+            <button
+              type="button"
+              class="gallery-filter-btn"
+              aria-pressed="false"
+              data-filter="temple"
+              data-en="Temple"
+              data-ta="கோவில்"
+            >
+              Temple
+            </button>
+            <button
+              type="button"
+              class="gallery-filter-btn"
+              aria-pressed="false"
+              data-filter="place"
+              data-en="Place"
+              data-ta="ஊர்"
+            >
+              Place
+            </button>
+          </div>
+
+          <div class="gallery-photos-grid" id="galleryPhotosGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Full image preview -->
+    <div
+      class="gallery-modal"
+      id="galleryModal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Photo preview"
+      aria-hidden="true"
+    >
+      <div class="gallery-modal-bg" id="galleryModalBg"></div>
+      <div class="gallery-modal-box">
+        <button
+          type="button"
+          class="gallery-modal-close"
+          id="galleryModalClose"
+          aria-label="Close"
+        >
+          &times;
+        </button>
+        <img id="galleryModalImg" src="" alt="" />
       </div>
-    </section>
-  </main>
-
-  <!-- Simple Full Image Preview -->
-  <div class="gallery-modal" id="galleryModal" aria-hidden="true">
-    <div class="gallery-modal-bg" id="galleryModalBg"></div>
-    <div class="gallery-modal-box">
-      <button type="button" class="gallery-modal-close" id="galleryModalClose" aria-label="Close">&times;</button>
-      <img id="galleryModalImg" src="" alt="" />
     </div>
-  </div>
 
-  <div id="footer-placeholder"></div>
+    <div id="footer-placeholder"></div>
 
-  <script src="Header-Footer.js?v=1.3"></script>
-  <script src="Script.js?v=1.2"></script>
-</body>
+    <script src="Data.js?v=3.0"></script>
+    <script src="Script.js?v=3.0"></script>
+    <script src="Header-Footer.js?v=3.0"></script>
+  </body>
 </html>
