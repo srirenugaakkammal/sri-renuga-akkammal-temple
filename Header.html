@@ -315,9 +315,15 @@
     }
 
     .insta-icon {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
+      display: block !important;
+      width: 18px !important;
+      height: 18px !important;
+      min-width: 18px !important;
+      min-height: 18px !important;
+      color: currentColor !important;
+      stroke: currentColor !important;
+      fill: none !important;
+      flex-shrink: 0 !important;
     }
 
     .insta-nav-item.active {
@@ -388,8 +394,10 @@
     }
 
     .insta-icon {
-      width: 16px;
-      height: 16px;
+      width: 16px !important;
+      height: 16px !important;
+      min-width: 16px !important;
+      min-height: 16px !important;
     }
   }
 </style>
