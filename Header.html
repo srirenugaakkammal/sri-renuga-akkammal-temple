@@ -434,29 +434,32 @@
 </nav>
 
 <script>
-  (function highlightCurrentNavMenu() {
-    function applyActiveState() {
-      const links = document.querySelectorAll("#navLinks a, #bottomNav a");
-      if (!links.length) return;
+(function () {
+function setActiveHeaderLink() {
+  const links = document.querySelectorAll("#navLinks a, #bottomNav a");
+  if (!links.length) return;
 
-      let currentFile = decodeURIComponent(
-        window.location.pathname.split("/").pop() || "",
-      ).toLowerCase();
-      if (!currentFile || currentFile === "/") {
-        currentFile = "index.html";
-      }
+  // Normalise: lowercase, drop query/hash, drop ".html", treat index/home/empty as "index"
+  const normalize = (path) => {
+    let name = decodeURIComponent((path || "").split("?")[0].split("#")[0])
+      .split("/")
+      .filter(Boolean)
+      .pop() || "";
+    name = name.toLowerCase().replace(/\.html?$/, "");
+    if (name === "" || name === "home") name = "index";
+    return name;
+  };
 
-      links.forEach((link) => {
-        const targetFile = decodeURIComponent(
-          (link.getAttribute("href") || "").split("/").pop() || "",
-        ).toLowerCase();
-        link.classList.toggle("active", targetFile === currentFile);
-      });
-    }
+  const current = normalize(window.location.pathname);
 
-    applyActiveState();
-    setTimeout(applyActiveState, 150);
-    setTimeout(applyActiveState, 500);
-    window.addEventListener("popstate", applyActiveState);
-  })();
+  links.forEach((link) => {
+    link.classList.toggle("active", normalize(link.getAttribute("href")) === current);
+  });
+}
+
+  setActiveHeaderLink();
+  setTimeout(setActiveHeaderLink, 150);
+  setTimeout(setActiveHeaderLink, 500);
+  window.addEventListener("popstate", setActiveHeaderLink);
+})();
 </script>
