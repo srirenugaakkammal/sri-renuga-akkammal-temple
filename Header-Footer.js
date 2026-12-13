@@ -1,4 +1,3 @@
-// 1. Load Header.html and Footer.html dynamically
 window.templeActiveLang =
   localStorage.getItem("templeLang") === "en" ? "en" : "ta";
 
@@ -17,7 +16,7 @@ function normalizePageName(rawPath) {
 }
 
 function setActiveHeaderLink() {
-  const links = document.querySelectorAll("#navLinks a");
+  const links = document.querySelectorAll("#navLinks a, #instaBottomNav a");
   if (!links.length) return;
 
   const currentPage = normalizePageName(window.location.pathname);
@@ -96,7 +95,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (typeof renderPoojaiPageContent === "function") renderPoojaiPageContent();
 });
 
-// 2. Language Toggle (Tamil & English)
+window.addEventListener("popstate", setActiveHeaderLink);
+
 function toggleLanguage() {
   window.templeActiveLang = getTempleLang() === "en" ? "ta" : "en";
   localStorage.setItem("templeLang", window.templeActiveLang);
@@ -114,7 +114,12 @@ function applyLanguage(lang) {
   elements.forEach((el) => {
     const val = el.getAttribute(`data-${activeLang}`);
     if (val !== null) {
-      el.textContent = val;
+      const labelTarget = el.classList.contains("insta-nav-item")
+        ? el.querySelector("span")
+        : el;
+      if (labelTarget) {
+        labelTarget.textContent = val;
+      }
     }
   });
 
@@ -124,7 +129,6 @@ function applyLanguage(lang) {
   }
 }
 
-// Mobile Menu Toggle
 function toggleMobileMenu() {
   const nav = document.getElementById("navLinks");
   if (nav) nav.classList.toggle("open");
