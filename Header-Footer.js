@@ -12,7 +12,15 @@ function normalizePageName(rawPath) {
 
   if (!clean) return "index";
   const lastSegment = clean.split("/").pop() || "index";
-  return lastSegment.replace(/\.html?$/, "") || "index";
+  const baseName = lastSegment.replace(/\.html?$/, "") || "index";
+
+  if (baseName === "gallery" || baseName === "gallary") return "gallery";
+  if (baseName === "contactus" || baseName === "contact") return "contact";
+  if (baseName === "aboutus" || baseName === "about") return "about";
+  if (baseName === "poojai" || baseName === "poojais") return "poojai";
+  if (baseName === "index" || baseName === "home") return "index";
+
+  return baseName;
 }
 
 function setActiveHeaderLink() {
@@ -29,11 +37,7 @@ function setActiveHeaderLink() {
     }
 
     const linkPage = normalizePageName(href);
-    const isHomeMatch =
-      (currentPage === "index" || currentPage === "home") &&
-      (linkPage === "index" || linkPage === "home");
-
-    link.classList.toggle("active", linkPage === currentPage || isHomeMatch);
+    link.classList.toggle("active", linkPage === currentPage);
   });
 }
 
