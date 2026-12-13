@@ -98,9 +98,10 @@ document.addEventListener("DOMContentLoaded", () => {
 window.addEventListener("popstate", setActiveHeaderLink);
 
 function toggleLanguage() {
-  window.templeActiveLang = getTempleLang() === "en" ? "ta" : "en";
-  localStorage.setItem("templeLang", window.templeActiveLang);
-  applyLanguage(window.templeActiveLang);
+  const nextLang = getTempleLang() === "en" ? "ta" : "en";
+  window.templeActiveLang = nextLang;
+  localStorage.setItem("templeLang", nextLang);
+  applyLanguage(nextLang);
   if (typeof renderUpcomingPoojais === "function") renderUpcomingPoojais();
   if (typeof renderPoojaiPageContent === "function") renderPoojaiPageContent();
 }
@@ -125,7 +126,11 @@ function applyLanguage(lang) {
 
   const langBtn = document.getElementById("langToggle");
   if (langBtn) {
-    langBtn.textContent = activeLang === "en" ? "தமிழ்" : "English";
+    langBtn.textContent = activeLang === "ta" ? "English" : "தமிழ்";
+    langBtn.setAttribute(
+      "aria-label",
+      activeLang === "ta" ? "Switch to English" : "தமிழுக்கு மாற்றவும்",
+    );
   }
 }
 
