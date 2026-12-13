@@ -255,7 +255,7 @@
       display: none !important;
     }
 
-    .insta-bottom-nav {
+    #instaBottomNav.insta-bottom-nav {
       position: fixed;
       left: 0;
       right: 0;
@@ -286,22 +286,22 @@
       box-sizing: border-box;
     }
 
-    .insta-nav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      width: 100%;
-      min-width: 0;
-      text-decoration: none;
-      color: rgba(255, 244, 224, 0.82);
-      font-size: 10.5px;
-      font-weight: 600;
-      line-height: 1.2;
-      padding: 5px 2px;
-      border-radius: 12px;
-      box-sizing: border-box;
+    #instaBottomNav.insta-bottom-nav > a.insta-nav-item {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 4px !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      text-decoration: none !important;
+      color: rgba(255, 244, 224, 0.82) !important;
+      font-size: 10.5px !important;
+      font-weight: 600 !important;
+      line-height: 1.2 !important;
+      padding: 5px 2px !important;
+      border-radius: 12px !important;
+      box-sizing: border-box !important;
       transition:
         color 0.2s ease,
         background-color 0.2s ease,
@@ -309,7 +309,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .insta-nav-item span {
+    #instaBottomNav.insta-bottom-nav > a.insta-nav-item span {
       display: block;
       white-space: nowrap;
       overflow: hidden;
@@ -319,7 +319,7 @@
       text-align: center;
     }
 
-    .insta-icon {
+    #instaBottomNav.insta-bottom-nav > a.insta-nav-item .insta-icon {
       display: block !important;
       width: 22px !important;
       height: 22px !important;
@@ -334,21 +334,23 @@
         filter 0.22s ease;
     }
 
-    .insta-nav-item.active {
-      color: #ffd700;
-      font-weight: 700;
+    #instaBottomNav.insta-bottom-nav > a.insta-nav-item.active {
+      color: #ffd700 !important;
+      font-weight: 700 !important;
       background: linear-gradient(
         180deg,
-        rgba(255, 215, 0, 0.18),
-        rgba(255, 215, 0, 0.06)
-      );
-      box-shadow: inset 0 0 0 1px rgba(255, 215, 0, 0.35);
+        rgba(255, 215, 0, 0.2),
+        rgba(255, 215, 0, 0.07)
+      ) !important;
+      box-shadow: inset 0 0 0 1px rgba(255, 215, 0, 0.4) !important;
     }
 
-    .insta-nav-item.active .insta-icon {
-      stroke-width: 2.5;
-      transform: translateY(-1px) scale(1.08);
-      filter: drop-shadow(0 0 7px rgba(255, 215, 0, 0.55));
+    #instaBottomNav.insta-bottom-nav > a.insta-nav-item.active .insta-icon {
+      color: #ffd700 !important;
+      stroke: #ffd700 !important;
+      stroke-width: 2.5 !important;
+      transform: translateY(-1px) scale(1.08) !important;
+      filter: drop-shadow(0 0 7px rgba(255, 215, 0, 0.55)) !important;
     }
   }
 
@@ -400,20 +402,20 @@
       border-radius: 10px;
     }
 
-    .insta-bottom-nav {
+    #instaBottomNav.insta-bottom-nav {
       padding: 6px 2px calc(6px + env(safe-area-inset-bottom));
       gap: 1px;
     }
 
-    .insta-nav-item {
-      font-size: 9.5px;
+    #instaBottomNav.insta-bottom-nav > a.insta-nav-item {
+      font-size: 9.5px !important;
       letter-spacing: -0.15px;
-      gap: 3px;
-      padding: 5px 1px;
-      border-radius: 10px;
+      gap: 3px !important;
+      padding: 5px 1px !important;
+      border-radius: 10px !important;
     }
 
-    .insta-icon {
+    #instaBottomNav.insta-bottom-nav > a.insta-nav-item .insta-icon {
       width: 20px !important;
       height: 20px !important;
       min-width: 20px !important;
