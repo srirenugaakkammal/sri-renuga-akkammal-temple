@@ -3,19 +3,21 @@ function setActiveHeaderLink() {
   const links = document.querySelectorAll("#navLinks a, #bottomNav a");
   if (!links.length) return;
 
-  let currentFile = decodeURIComponent(
-    window.location.pathname.split("/").pop() || "",
-  ).toLowerCase();
+  // Normalise: lowercase, drop query/hash, drop ".html", treat index/home/empty as "index"
+  const normalize = (path) => {
+    let name = decodeURIComponent((path || "").split("?")[0].split("#")[0])
+      .split("/")
+      .filter(Boolean)
+      .pop() || "";
+    name = name.toLowerCase().replace(/\.html?$/, "");
+    if (name === "" || name === "home") name = "index";
+    return name;
+  };
 
-  if (!currentFile || currentFile === "/") {
-    currentFile = "index.html";
-  }
+  const current = normalize(window.location.pathname);
 
   links.forEach((link) => {
-    const hrefFile = decodeURIComponent(
-      (link.getAttribute("href") || "").split("/").pop() || "",
-    ).toLowerCase();
-    link.classList.toggle("active", hrefFile === currentFile);
+    link.classList.toggle("active", normalize(link.getAttribute("href")) === current);
   });
 }
 
