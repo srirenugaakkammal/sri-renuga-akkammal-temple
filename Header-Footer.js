@@ -53,7 +53,7 @@ function loadPartial(urls, placeholderId, onLoaded) {
       return;
     }
 
-    fetch(list[index])
+    fetch(list[index], { cache: "no-store" })
       .then((res) => {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.text();
@@ -67,6 +67,12 @@ function loadPartial(urls, placeholderId, onLoaded) {
   }
 
   tryNext(0);
+}
+
+function refreshDynamicComponents() {
+  if (typeof initSlider === "function") initSlider();
+  if (typeof renderUpcomingPoojais === "function") renderUpcomingPoojais();
+  if (typeof renderPoojaiPageContent === "function") renderPoojaiPageContent();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -90,20 +96,25 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   applyLanguage(startLang);
-  if (typeof initSlider === "function") initSlider();
-  if (typeof renderUpcomingPoojais === "function") renderUpcomingPoojais();
-  if (typeof renderPoojaiPageContent === "function") renderPoojaiPageContent();
+  refreshDynamicComponents();
 });
 
-window.addEventListener("popstate", setActiveHeaderLink);
+window.addEventListener("load", () => {
+  setActiveHeaderLink();
+  applyLanguage(getTempleLang());
+});
+
+window.addEventListener("popstate", () => {
+  setActiveHeaderLink();
+  applyLanguage(getTempleLang());
+});
 
 function toggleLanguage() {
   const nextLang = getTempleLang() === "en" ? "ta" : "en";
   window.templeActiveLang = nextLang;
   localStorage.setItem("templeLang", nextLang);
   applyLanguage(nextLang);
-  if (typeof renderUpcomingPoojais === "function") renderUpcomingPoojais();
-  if (typeof renderPoojaiPageContent === "function") renderPoojaiPageContent();
+  refreshDynamicComponents();
 }
 
 function applyLanguage(lang) {
