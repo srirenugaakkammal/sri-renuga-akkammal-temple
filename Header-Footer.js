@@ -50,6 +50,7 @@ function injectHtml(placeholderId, html, onLoaded) {
 
 function loadPartial(urls, placeholderId, onLoaded) {
   const list = Array.isArray(urls) ? urls : [urls];
+  const cacheBust = Date.now();
 
   function tryNext(index) {
     if (index >= list.length) {
@@ -57,7 +58,11 @@ function loadPartial(urls, placeholderId, onLoaded) {
       return;
     }
 
-    fetch(list[index], { cache: "no-store" })
+    const baseUrl = list[index];
+    const separator = baseUrl.includes("?") ? "&" : "?";
+    const finalUrl = `${baseUrl}${separator}t=${cacheBust}`;
+
+    fetch(finalUrl, { cache: "no-store" })
       .then((res) => {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.text();
