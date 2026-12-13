@@ -1278,10 +1278,10 @@ a {
   font-size: 15px;
   line-height: 1.85;
   color: var(--cream);
+  text-align: justify;
   overflow-wrap: break-word;
-   text-align: justify;
-   text-justify: inter-word;
 }
+
 
 .read-more-link {
   display: inline-block;
