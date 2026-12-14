@@ -562,3 +562,152 @@ const PJ_SVG = {
   /* used by Header-Footer.js after Header.html / Footer.html are injected */
   window.Temple = { applyLanguage: () => applyLanguage(currentLang), setActiveHeaderLink };
 })();
+
+
+/* =========================================
+   INSTAGRAM STYLE HORIZONTAL PAGE SWIPE
+   Sri Renuga Akkammal Temple
+========================================= */
+
+(function () {
+    "use strict";
+
+    // Website pages in navigation order
+    const pages = [
+        "index.html",
+        "Poojai.html",
+        "Aboutus.html",
+        "Gallary.html",
+        "Contactus.html"
+    ];
+
+    // Mobile only
+    const mobileWidth = 768;
+
+    // Swipe settings
+    const minSwipeDistance = 75;
+    const verticalTolerance = 80;
+
+    let startX = 0;
+    let startY = 0;
+    let startTime = 0;
+    let tracking = false;
+
+    // Find current page
+    function getCurrentPageIndex() {
+        const path = window.location.pathname;
+        const filename = path.endsWith("/")
+            ? "index.html"
+            : path.split("/").pop();
+
+        return pages.findIndex(
+            page => page.toLowerCase() === filename.toLowerCase()
+        );
+    }
+
+    // Navigate between pages
+    function navigatePage(direction) {
+        const currentIndex = getCurrentPageIndex();
+
+        if (currentIndex === -1) return;
+
+        const nextIndex = currentIndex + direction;
+
+        // Do not loop beyond first or last page
+        if (nextIndex < 0 || nextIndex >= pages.length) {
+            return;
+        }
+
+        window.location.href = pages[nextIndex];
+    }
+
+    // Ignore interactive and horizontal scrolling areas
+    function shouldIgnoreSwipe(target) {
+        if (!(target instanceof Element)) return true;
+
+        return !!target.closest(
+            'a, button, input, textarea, select, ' +
+            '[contenteditable="true"], iframe, video, audio, ' +
+            '[data-no-page-swipe], .swiper, .carousel, .slider, ' +
+            '.horizontal-scroll, [data-horizontal-scroll]'
+        );
+    }
+
+    // Check if an element belongs to a horizontal scroller
+    function insideHorizontalScroller(target) {
+        let element = target;
+
+        while (element && element !== document.body) {
+            const style = window.getComputedStyle(element);
+
+            if (
+                /(auto|scroll)/.test(style.overflowX) &&
+                element.scrollWidth > element.clientWidth + 5
+            ) {
+                return true;
+            }
+
+            element = element.parentElement;
+        }
+
+        return false;
+    }
+
+    // Touch start
+    document.addEventListener("pointerdown", function (event) {
+
+        if (window.innerWidth > mobileWidth) return;
+        if (event.pointerType !== "touch") return;
+
+        if (shouldIgnoreSwipe(event.target)) return;
+        if (insideHorizontalScroller(event.target)) return;
+
+        startX = event.clientX;
+        startY = event.clientY;
+        startTime = Date.now();
+
+        tracking = true;
+
+    }, { passive: true });
+
+    // Touch end
+    document.addEventListener("pointerup", function (event) {
+
+        if (!tracking) return;
+
+        tracking = false;
+
+        if (window.innerWidth > mobileWidth) return;
+
+        const diffX = event.clientX - startX;
+        const diffY = event.clientY - startY;
+
+        const elapsed = Date.now() - startTime;
+
+        // Ignore vertical scrolling
+        if (Math.abs(diffY) > verticalTolerance) return;
+
+        // Ignore small movements
+        if (Math.abs(diffX) < minSwipeDistance) return;
+
+        // Ignore slow accidental drags
+        if (elapsed > 1000) return;
+
+        // Swipe left = Next page
+        if (diffX < 0) {
+            navigatePage(1);
+        }
+
+        // Swipe right = Previous page
+        else {
+            navigatePage(-1);
+        }
+
+    }, { passive: true });
+
+    // Reset when touch is cancelled
+    document.addEventListener("pointercancel", function () {
+        tracking = false;
+    }, { passive: true });
+
+})();
