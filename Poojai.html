@@ -44,7 +44,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="Style.css?v=3.0" />
+    <link rel="stylesheet" href="Style.css?v=3.1" />
   </head>
   <body>
     <div id="header-placeholder"></div>
@@ -152,39 +152,53 @@
               </h3>
             </div>
 
-            <div class="filter-buttons">
-              <button
-                class="filter-btn active"
-                type="button"
-                aria-pressed="true"
-                data-filter="all"
-                data-en="All Poojais"
-                data-ta="அனைத்தும்"
-              >
-                All Poojais
-              </button>
-              <button
-                class="filter-btn"
-                type="button"
-                aria-pressed="false"
-                data-filter="upcoming"
-                data-en="Upcoming"
-                data-ta="வரவிருப்பவை"
-              >
-                Upcoming
-              </button>
-              <button
-                class="filter-btn"
-                type="button"
-                aria-pressed="false"
-                data-filter="completed"
-                data-en="Completed"
-                data-ta="நிறைவடைந்தவை"
-              >
-                Completed
-              </button>
+            <div class="poojai-controls">
+              <div class="poojai-search">
+                <svg class="poojai-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="11" cy="11" r="6.5" />
+                  <path d="M16 16l4.5 4.5" />
+                </svg>
+                <input
+                  id="poojaiSearch"
+                  type="text"
+                  inputmode="search"
+                  enterkeyhint="search"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="Search poojai, pournami or urumaiyalargal name…"
+                  aria-label="Search poojais"
+                  data-en="Search poojai, pournami or urumaiyalargal name…"
+                  data-ta="பூஜை, பௌர்ணமி அல்லது உரிமையாளர் பெயரைத் தேடுங்கள்…"
+                />
+                <button
+                  id="poojaiSearchClear"
+                  class="poojai-search-clear"
+                  type="button"
+                  aria-label="Clear search"
+                  hidden
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div class="filter-buttons" role="group" aria-label="Poojai filter">
+                <button class="filter-btn active" type="button" aria-pressed="true" data-filter="all">
+                  <span data-en="All Poojais" data-ta="அனைத்தும்">All Poojais</span>
+                  <em class="filter-count"></em>
+                </button>
+                <button class="filter-btn" type="button" aria-pressed="false" data-filter="upcoming">
+                  <span data-en="Upcoming" data-ta="வரவிருப்பவை">Upcoming</span>
+                  <em class="filter-count"></em>
+                </button>
+                <button class="filter-btn" type="button" aria-pressed="false" data-filter="completed">
+                  <span data-en="Completed" data-ta="நிறைவடைந்தவை">Completed</span>
+                  <em class="filter-count"></em>
+                </button>
+              </div>
             </div>
           </div>
+
+          <p class="poojai-result-count" id="poojaiResultCount" aria-live="polite"></p>
 
           <div class="poojai-cards-grid" id="allPoojaiCardsContainer">
             <!-- Individual Poojai cards rendered here -->
@@ -196,7 +210,7 @@
     <div id="footer-placeholder"></div>
 
     <script src="Data.js?v=3.0"></script>
-    <script src="Script.js?v=3.0"></script>
+    <script src="Script.js?v=3.1"></script>
     <script src="Header-Footer.js?v=3.0"></script>
   </body>
 </html>
