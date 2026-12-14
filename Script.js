@@ -193,7 +193,52 @@
      4. POOJAI CARDS  (home preview + Poojai page)
      ===================================================================== */
   let activeFilter = "all";
+  let searchQuery = "";
   let pjUid = 0;
+
+  /* ---- search helpers (poojai page) ---- */
+  // lower-case, unify Tamil spelling variants, turn "R.Veerappanaicker" into "r veerappanaicker"
+  function normText(str) {
+    return String(str || "")
+      .normalize("NFC")
+      .toLowerCase()
+      .replace(/பவுர்ணமி/g, "பௌர்ணமி")
+      .replace(/[.,;:_\-\/()]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  // everything a visitor could type to find a poojai (both languages, always)
+  function poojaiSearchText(item) {
+    const d = parseLocalDate(item.date);
+    return normText([
+      item.titleEn, item.titleTa,
+      item.urumaiyalargal, item.urumaiyalargalTa,
+      item.dayEn, item.dayTa,
+      item.dateTa, item.time,
+      d.toLocaleString("en-US", { month: "long" }),
+    ].join(" ")) + " " + formatEnglishDate(item.date); // full date kept as dd.mm.yyyy
+  }
+
+  // split the typed text into words; a full date (19.02.2027, 19/2/2027, 2027-02-19) stays one word
+  function searchTokens(raw) {
+    const tokens = [];
+    let rest = String(raw || "");
+    const pad = (n) => String(n).padStart(2, "0");
+    rest = rest.replace(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b|\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b/g,
+      (m, y1, m1, d1, d2, m2, y2) => {
+        tokens.push(y1 ? `${pad(d1)}.${pad(m1)}.${y1}` : `${pad(d2)}.${pad(m2)}.${y2}`);
+        return " ";
+      });
+    const q = normText(rest);
+    return q ? tokens.concat(q.split(" ")) : tokens;
+  }
+
+  function matchesSearch(item, tokens) {
+    if (!tokens.length) return true;
+    const text = poojaiSearchText(item);
+    return tokens.every((t) => text.includes(t));
+  }
 
   function parseLocalDate(str) {
     if (!str) return new Date(0);
@@ -349,12 +394,46 @@ const PJ_SVG = {
     }
 
     if (gridBox) {
-      const filtered = sorted.filter((item) =>
+      const tokens = searchTokens(searchQuery);
+      const q = tokens.length > 0;
+      const found = sorted.filter((item) => matchesSearch(item, tokens));
+      const filtered = found.filter((item) =>
         activeFilter === "upcoming" ? isUp(item) : activeFilter === "completed" ? !isUp(item) : true);
+
+      // counts on the filter buttons follow the current search
+      const counts = { all: found.length, upcoming: found.filter(isUp).length, completed: found.filter((i) => !isUp(i)).length };
+      $$(".filter-btn[data-filter]").forEach((b) => {
+        const c = $(".filter-count", b);
+        if (c) c.textContent = counts[b.getAttribute("data-filter")] ?? "";
+      });
+
+      const info = $("#poojaiResultCount");
+      if (info) {
+        const n = filtered.length;
+        info.textContent = q
+          ? lang === "en" ? `${n} poojai${n === 1 ? "" : "s"} found` : `${n} பூஜை விபரங்கள் கண்டறியப்பட்டன`
+          : "";
+      }
+
       gridBox.innerHTML = filtered.length
         ? filtered.map((item) => buildPoojaiCardHTML(item, lang, { isUpcoming: isUp(item) })).join("")
-        : `<p class="empty-poojai-msg">${lang === "en" ? "No poojais found for this filter." : "இந்த தேர்வில் பூஜைகள் எதுவும் இல்லை."}</p>`;
+        : `<p class="empty-poojai-msg">${
+            q
+              ? lang === "en"
+                ? `No poojais found for “${esc(searchQuery.trim())}”. Try another name.`
+                : `“${esc(searchQuery.trim())}” க்கான பூஜைகள் எதுவும் இல்லை. வேறு பெயரில் தேடுங்கள்.`
+              : lang === "en" ? "No poojais found for this filter." : "இந்த தேர்வில் பூஜைகள் எதுவும் இல்லை."
+          }</p>`;
     }
+  }
+
+  function setPoojaiSearch(value) {
+    searchQuery = value || "";
+    const input = $("#poojaiSearch");
+    if (input && input.value !== searchQuery) input.value = searchQuery;
+    const clear = $("#poojaiSearchClear");
+    if (clear) clear.hidden = !searchQuery;
+    renderPoojais();
   }
 
   function setPoojaiFilter(btn) {
@@ -523,6 +602,13 @@ const PJ_SVG = {
     const pj = t.closest(".filter-btn[data-filter]");
     if (pj) { setPoojaiFilter(pj); return; }
 
+    if (t.closest("#poojaiSearchClear")) {
+      setPoojaiSearch("");
+      const box = $("#poojaiSearch");
+      if (box) box.focus();
+      return;
+    }
+
     const gf = t.closest(".gallery-filter-btn");
     if (gf) {
       galleryFilter = gf.getAttribute("data-filter") || "all";
@@ -543,8 +629,17 @@ const PJ_SVG = {
     if (t.closest(".close-chart-btn") || t.id === "busChartModal") closeBusChart();
   });
 
+  document.addEventListener("input", (e) => {
+    const t = e.target;
+    if (t instanceof Element && t.id === "poojaiSearch") setPoojaiSearch(t.value);
+  });
+
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { closeGalleryPhoto(); closeBusChart(); }
+    if (e.key === "Escape") {
+      const box = $("#poojaiSearch");
+      if (box && document.activeElement === box && box.value) { setPoojaiSearch(""); return; }
+      closeGalleryPhoto(); closeBusChart();
+    }
   });
 
   function boot() {
