@@ -564,6 +564,7 @@ const PJ_SVG = {
 })();
 
 
+
 /* =========================================
    INSTAGRAM STYLE HORIZONTAL PAGE SWIPE
    Sri Renuga Akkammal Temple
@@ -572,21 +573,17 @@ const PJ_SVG = {
 (function () {
     "use strict";
 
-    // Website pages in navigation order
     const pages = [
-    "index.html",
-    "Aboutus.html",
-    "Poojai.html",
-    "Gallary.html",
-    "Contactus.html"
-];
+        "index.html",
+        "Aboutus.html",
+        "Poojai.html",
+        "Gallary.html",
+        "Contactus.html"
+    ];
 
-    // Mobile only
     const mobileWidth = 768;
-
-    // Swipe settings
     const minSwipeDistance = 75;
-    const verticalTolerance = 80;
+    const maxSwipeTime = 1000;
 
     let startX = 0;
     let startY = 0;
@@ -595,17 +592,22 @@ const PJ_SVG = {
 
     // Find current page
     function getCurrentPageIndex() {
-        const path = window.location.pathname;
-        const filename = path.endsWith("/")
-            ? "index.html"
-            : path.split("/").pop();
+        let filename = window.location.pathname
+            .split("/")
+            .pop();
+
+        if (!filename || filename === "") {
+            filename = "index.html";
+        }
+
+        filename = decodeURIComponent(filename).toLowerCase();
 
         return pages.findIndex(
-            page => page.toLowerCase() === filename.toLowerCase()
+            page => page.toLowerCase() === filename
         );
     }
 
-    // Navigate between pages
+    // Navigate to previous or next page
     function navigatePage(direction) {
         const currentIndex = getCurrentPageIndex();
 
@@ -613,7 +615,6 @@ const PJ_SVG = {
 
         const nextIndex = currentIndex + direction;
 
-        // Do not loop beyond first or last page
         if (nextIndex < 0 || nextIndex >= pages.length) {
             return;
         }
@@ -621,27 +622,34 @@ const PJ_SVG = {
         window.location.href = pages[nextIndex];
     }
 
-    // Ignore interactive and horizontal scrolling areas
+    // Ignore only actual interactive controls
     function shouldIgnoreSwipe(target) {
         if (!(target instanceof Element)) return true;
 
         return !!target.closest(
-            'a, button, input, textarea, select, ' +
+            'button, input, textarea, select, ' +
             '[contenteditable="true"], iframe, video, audio, ' +
-            '[data-no-page-swipe], .swiper, .carousel, .slider, ' +
-            '.horizontal-scroll, [data-horizontal-scroll]'
+            '[data-no-page-swipe], .swiper, .carousel, .slider'
         );
     }
 
-    // Check if an element belongs to a horizontal scroller
+    // Check horizontal scrolling areas
     function insideHorizontalScroller(target) {
         let element = target;
 
         while (element && element !== document.body) {
-            const style = window.getComputedStyle(element);
+            if (
+                element.hasAttribute("data-horizontal-scroll") ||
+                element.classList.contains("horizontal-scroll")
+            ) {
+                return true;
+            }
+
+            const style = getComputedStyle(element);
 
             if (
-                /(auto|scroll)/.test(style.overflowX) &&
+                (style.overflowX === "auto" ||
+                 style.overflowX === "scroll") &&
                 element.scrollWidth > element.clientWidth + 5
             ) {
                 return true;
@@ -654,16 +662,24 @@ const PJ_SVG = {
     }
 
     // Touch start
-    document.addEventListener("pointerdown", function (event) {
+    document.addEventListener("touchstart", function (event) {
 
         if (window.innerWidth > mobileWidth) return;
-        if (event.pointerType !== "touch") return;
 
-        if (shouldIgnoreSwipe(event.target)) return;
-        if (insideHorizontalScroller(event.target)) return;
+        if (!event.touches || event.touches.length !== 1) {
+            tracking = false;
+            return;
+        }
 
-        startX = event.clientX;
-        startY = event.clientY;
+        const target = event.target;
+
+        if (shouldIgnoreSwipe(target)) return;
+        if (insideHorizontalScroller(target)) return;
+
+        const touch = event.touches[0];
+
+        startX = touch.clientX;
+        startY = touch.clientY;
         startTime = Date.now();
 
         tracking = true;
@@ -671,27 +687,29 @@ const PJ_SVG = {
     }, { passive: true });
 
     // Touch end
-    document.addEventListener("pointerup", function (event) {
+    document.addEventListener("touchend", function (event) {
 
         if (!tracking) return;
 
         tracking = false;
 
         if (window.innerWidth > mobileWidth) return;
+        if (!event.changedTouches || event.changedTouches.length === 0) return;
 
-        const diffX = event.clientX - startX;
-        const diffY = event.clientY - startY;
+        const touch = event.changedTouches[0];
 
+        const diffX = touch.clientX - startX;
+        const diffY = touch.clientY - startY;
         const elapsed = Date.now() - startTime;
 
-        // Ignore vertical scrolling
-        if (Math.abs(diffY) > verticalTolerance) return;
+        // Ignore vertical movement
+        if (Math.abs(diffY) > Math.abs(diffX)) return;
 
-        // Ignore small movements
+        // Minimum horizontal swipe distance
         if (Math.abs(diffX) < minSwipeDistance) return;
 
-        // Ignore slow accidental drags
-        if (elapsed > 1000) return;
+        // Ignore slow accidental movement
+        if (elapsed > maxSwipeTime) return;
 
         // Swipe left = Next page
         if (diffX < 0) {
@@ -705,9 +723,10 @@ const PJ_SVG = {
 
     }, { passive: true });
 
-    // Reset when touch is cancelled
-    document.addEventListener("pointercancel", function () {
+    // Reset tracking
+    document.addEventListener("touchcancel", function () {
         tracking = false;
     }, { passive: true });
 
 })();
+           
