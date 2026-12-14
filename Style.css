@@ -2088,6 +2088,131 @@ a {
   padding-top: 14px;
 }
 
+/* search + filter controls */
+.poojai-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  width: 100%;
+}
+
+.poojai-search {
+  position: relative;
+  flex: 1 1 340px;
+  max-width: 520px;
+}
+
+.poojai-search-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--gold, #e8c26b);
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.poojai-search input {
+  width: 100%;
+  padding: 13px 48px 13px 50px;
+  border-radius: 999px;
+  font-family: var(--font-ta);
+  font-size: 16px;
+  color: var(--cream);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(232, 194, 107, 0.3);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.poojai-search input::placeholder {
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+.poojai-search input:focus {
+  border-color: var(--gold-hi, #ffdf9a);
+  box-shadow: 0 0 0 3px rgba(232, 194, 107, 0.22);
+}
+
+.poojai-search-clear {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--gold-hi, #ffdf9a);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(232, 194, 107, 0.3);
+  transition: all 0.2s ease;
+}
+
+.poojai-search-clear[hidden] {
+  display: none;
+}
+
+.poojai-search-clear:hover {
+  background: var(--gold, #e8c26b);
+  color: var(--maroon-900, #2a050c);
+}
+
+.poojai-controls .filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.filter-count {
+  min-width: 24px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-family: var(--font-ta);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+  text-align: center;
+  color: var(--gold-hi, #ffdf9a);
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.filter-count:empty {
+  display: none;
+}
+
+.poojai-result-count {
+  min-height: 22px;
+  margin: -14px 0 12px;
+  font-family: var(--font-ta);
+  font-size: 15px;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .poojai-search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .poojai-controls .filter-btn {
+    padding: 9px 14px;
+    gap: 7px;
+  }
+}
+
 .empty-poojai-msg {
   grid-column: 1 / -1;
   text-align: center;
