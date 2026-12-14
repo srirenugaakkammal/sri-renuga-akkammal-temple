@@ -565,6 +565,7 @@ const PJ_SVG = {
 
 
 
+
 /* =========================================
    INSTAGRAM STYLE HORIZONTAL PAGE SWIPE
    Sri Renuga Akkammal Temple
@@ -573,14 +574,16 @@ const PJ_SVG = {
 (function () {
     "use strict";
 
+    // Website navigation order
     const pages = [
-        "index.html",
-        "Aboutus.html",
-        "Poojai.html",
-        "Gallary.html",
-        "Contactus.html"
+        "/",
+        "/Aboutus",
+        "/Poojai",
+        "/Gallary",
+        "/Contactus"
     ];
 
+    // Settings
     const mobileWidth = 768;
     const minSwipeDistance = 75;
     const maxSwipeTime = 1000;
@@ -589,25 +592,22 @@ const PJ_SVG = {
     let startY = 0;
     let startTime = 0;
     let tracking = false;
+    let startTarget = null;
 
-    // Find current page
+    // Detect current page using URL
     function getCurrentPageIndex() {
-        let filename = window.location.pathname
-            .split("/")
-            .pop();
+        let path = window.location.pathname
+            .replace(/\/+$/, "")
+            .toLowerCase();
 
-        if (!filename || filename === "") {
-            filename = "index.html";
-        }
+        if (path === "") path = "/";
 
-        filename = decodeURIComponent(filename).toLowerCase();
-
-        return pages.findIndex(
-            page => page.toLowerCase() === filename
-        );
+        return pages.findIndex(function (page) {
+            return page.toLowerCase() === path;
+        });
     }
 
-    // Navigate to previous or next page
+    // Navigate to next or previous page
     function navigatePage(direction) {
         const currentIndex = getCurrentPageIndex();
 
@@ -622,7 +622,7 @@ const PJ_SVG = {
         window.location.href = pages[nextIndex];
     }
 
-    // Ignore only actual interactive controls
+    // Ignore interactive elements and sliders
     function shouldIgnoreSwipe(target) {
         if (!(target instanceof Element)) return true;
 
@@ -633,7 +633,7 @@ const PJ_SVG = {
         );
     }
 
-    // Check horizontal scrolling areas
+    // Detect horizontal scrolling containers
     function insideHorizontalScroller(target) {
         let element = target;
 
@@ -645,7 +645,7 @@ const PJ_SVG = {
                 return true;
             }
 
-            const style = getComputedStyle(element);
+            const style = window.getComputedStyle(element);
 
             if (
                 (style.overflowX === "auto" ||
@@ -666,7 +666,7 @@ const PJ_SVG = {
 
         if (window.innerWidth > mobileWidth) return;
 
-        if (!event.touches || event.touches.length !== 1) {
+        if (event.touches.length !== 1) {
             tracking = false;
             return;
         }
@@ -681,6 +681,7 @@ const PJ_SVG = {
         startX = touch.clientX;
         startY = touch.clientY;
         startTime = Date.now();
+        startTarget = target;
 
         tracking = true;
 
@@ -694,7 +695,8 @@ const PJ_SVG = {
         tracking = false;
 
         if (window.innerWidth > mobileWidth) return;
-        if (!event.changedTouches || event.changedTouches.length === 0) return;
+
+        if (!event.changedTouches.length) return;
 
         const touch = event.changedTouches[0];
 
@@ -705,28 +707,30 @@ const PJ_SVG = {
         // Ignore vertical movement
         if (Math.abs(diffY) > Math.abs(diffX)) return;
 
-        // Minimum horizontal swipe distance
+        // Minimum swipe distance
         if (Math.abs(diffX) < minSwipeDistance) return;
 
-        // Ignore slow accidental movement
+        // Ignore slow movement
         if (elapsed > maxSwipeTime) return;
 
-        // Swipe left = Next page
+        // Ignore if swipe started in an excluded area
+        if (shouldIgnoreSwipe(startTarget)) return;
+
+        // Left swipe = Next page
         if (diffX < 0) {
             navigatePage(1);
         }
 
-        // Swipe right = Previous page
+        // Right swipe = Previous page
         else {
             navigatePage(-1);
         }
 
     }, { passive: true });
 
-    // Reset tracking
+    // Reset touch tracking
     document.addEventListener("touchcancel", function () {
         tracking = false;
     }, { passive: true });
 
 })();
-           
