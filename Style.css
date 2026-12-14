@@ -2949,3 +2949,17 @@ a {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+
+/* =====================================
+   MOBILE HORIZONTAL PAGE SWIPE
+   Sri Renuga Akkammal Temple
+===================================== */
+
+@media (max-width: 768px) {
+    html,
+    body {
+        touch-action: pan-y pinch-zoom;
+    }
+}
