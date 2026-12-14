@@ -574,12 +574,12 @@ const PJ_SVG = {
 
     // Website pages in navigation order
     const pages = [
-        "index.html",
-        "Poojai.html",
-        "Aboutus.html",
-        "Gallary.html",
-        "Contactus.html"
-    ];
+    "index.html",
+    "Aboutus.html",
+    "Poojai.html",
+    "Gallary.html",
+    "Contactus.html"
+];
 
     // Mobile only
     const mobileWidth = 768;
