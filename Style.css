@@ -4260,3 +4260,45 @@ html.sx-on .sx-reveal.in {
     animation: none;
   }
 }
+
+
+
+
+/* Temporary Website Development Mode */
+
+body.maintenance-mode > * {
+  display: none !important;
+}
+
+body.maintenance-mode #maintenance-screen {
+  display: flex !important;
+}
+
+#maintenance-screen {
+  display: none;
+  min-height: 75vh;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 20px;
+  background: #fff8ed;
+}
+
+.maintenance-content {
+  max-width: 500px;
+}
+
+.maintenance-content h1 {
+  color: #79502b;
+  font-size: 28px;
+}
+
+.maintenance-content h2 {
+  color: #a16b32;
+  font-size: 23px;
+}
+
+.maintenance-content p {
+  color: #665344;
+  line-height: 1.8;
+}
