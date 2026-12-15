@@ -194,8 +194,6 @@
      ===================================================================== */
   let activeFilter = "all";
   let searchQuery = "";
-  let activeMonth = "all";                                  // month chip ("all" or "YYYY-MM")
-  let activeView = store.get("templePoojaiView") === "timeline" ? "timeline" : "grid";
   let calMonth = null;                                      // month shown in the mini calendar
   let firstGridRender = true;                               // scroll-reveal only on the first paint
   let searchTimer = 0;
@@ -335,59 +333,52 @@
     return item.isNote ? [] : raw.split(",").map((n) => n.trim()).filter(Boolean);
   }
 
-  function shareURL(item, lang) {
-    const title = lang === "en" ? item.titleEn : item.titleTa;
-    const day = lang === "en" ? item.dayEn : item.dayTa;
-    const names = ownerNames(item, lang).join(", ");
-    const page = location.href.split(/[?#]/)[0];
-    const lines = [`🙏 ${title}`, `📅 ${formatEnglishDate(item.date)} (${day})`, `⏰ ${item.time}`];
-    if (names) lines.push(`👥 ${names}`);
-    lines.push(`📍 ${TEMPLE_PLACE}`, `🔗 ${page}`);
-    return "https://wa.me/?text=" + encodeURIComponent(lines.join("\n"));
+  /* ---- WhatsApp group message (always Tamil) ----
+     wording follows how far away the poojai is:
+       2+ days  -> வருகின்ற    tomorrow -> நாளை    same day -> இன்று */
+  function waWhen(item) {
+    const days = Math.round((parseLocalDate(item.date) - todayStart()) / 86400000);
+    return days >= 2 ? "வருகின்ற" : days === 1 ? "நாளை" : "இன்று";
   }
 
-  function downloadICS(item) {
-    const lang = currentLang;
-    const start = poojaiStart(item);
-    const stamp = (t) => new Date(t).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-    const clean = (v) => String(v).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
-    const title = lang === "en" ? item.titleEn : item.titleTa;
-    const names = ownerNames(item, lang).join(", ");
-    const ics = [
-      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Sri Renuga Akkammal Temple//Poojai//EN", "CALSCALE:GREGORIAN",
-      "BEGIN:VEVENT",
-      `UID:${item.date}-poojai@srirenugaakkammal`,
-      `DTSTAMP:${stamp(Date.now())}`,
-      `DTSTART:${stamp(start)}`,
-      `DTEND:${stamp(start + 2 * 3600000)}`,
-      `SUMMARY:${clean("🙏 " + title)}`,
-      `LOCATION:${clean(TEMPLE_PLACE)}`,
-      `DESCRIPTION:${clean(names ? (lang === "en" ? "Poojai urumaiyalargal: " : "உரிமையாளர்கள்: ") + names : title)}`,
-      "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", `DESCRIPTION:${clean(title)}`, "END:VALARM",
-      "BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", `DESCRIPTION:${clean(title)}`, "END:VALARM",
-      "END:VEVENT", "END:VCALENDAR",
-    ].join("\r\n");
-    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `poojai-${item.date}.ics`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
-    pjToast(lang === "en" ? "Calendar file ready — open it to save the reminder 📅" : "நாட்காட்டி கோப்பு தயார் — திறந்து நினைவூட்டலை சேமிக்கவும் 📅");
+  function waTimeTa(time) {
+    const m = /(\d{1,2})[.:](\d{2})\s*(AM|PM)/i.exec(time || "");
+    if (!m) return "இரவு 7.00";
+    const h12 = Number(m[1]);
+    const h24 = (h12 % 12) + (m[3].toUpperCase() === "PM" ? 12 : 0);
+    const part = h24 < 4 ? "இரவு" : h24 < 12 ? "காலை" : h24 < 15 ? "மதியம்" : h24 < 18 ? "மாலை" : "இரவு";
+    return `${part} ${h12}.${m[2]}`;
   }
 
-  function addToCalendar(i) {
-    const item = typeof poojaisData !== "undefined" ? poojaisData[i] : null;
-    if (item) downloadICS(item);
+  function waMessage(item) {
+    let title = String(item.titleTa || "").trim();
+    const month = String(item.dateTa || "").trim().split(/\s+/)[0];
+    if (month && !title.includes(month)) title = month + " " + title;     // "பெரிய கும்பிடு" -> "தை பெரிய கும்பிடு"
+    const base = title.replace(/\s*பூஜை$/, "");
+    const d = parseLocalDate(item.date);
+    const slash = String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear();
+    const icon = isPournami(item) ? "🌕" : "🪔";
+    return [
+      "அன்பான காலியார் குலதாயாதிகளுக்கு வணக்கம், 🙏",
+      "",
+      `${waWhen(item)} ${slash} ${item.dayTa} அன்று ${waTimeTa(item.time)} மணியளவில் ஶ்ரீ ரேணுகா அக்கம்மாள் கோவிலில் ${base} பூஜை நடைபெறவுள்ளது. 🛕`,
+      "",
+      `📅 தேதி: ${formatEnglishDate(item.date)}`,
+      `${icon} பூஜை: ${base}`,
+      "",
+      "எனவே, இப்பூஜையில் அனைத்து தாயாதிகளும் குடும்பத்துடன் தவறாமல் கலந்து கொண்டு அருள் பெறுமாறு அன்புடன் கேட்டுக்கொள்கிறோம். 🙏",
+    ].join("\n");
+  }
+
+  function shareURL(item) {
+    return "https://wa.me/?text=" + encodeURIComponent(waMessage(item));
   }
 
   /* scroll a poojai card into view (clears any filter that hides it) and flash it */
   function goToPoojai(date) {
     let el = document.getElementById("pj-" + date);
     if (!el) {
-      searchQuery = ""; activeFilter = "all"; activeMonth = "all";
+      searchQuery = ""; activeFilter = "all";
       const input = $("#poojaiSearch"); if (input) input.value = "";
       const clear = $("#poojaiSearchClear"); if (clear) clear.hidden = true;
       $$(".filter-btn[data-filter]").forEach((b) => {
@@ -424,29 +415,6 @@
       entries.forEach((en) => { if (en.isIntersecting) { done(en.target); io.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
     els.forEach((el) => io.observe(el));
-  }
-
-  /* ---- month chips ---- */
-  function renderMonthChips(sorted, visible, lang) {
-    const box = $("#poojaiMonthChips");
-    if (!box) return;
-    const keys = [...new Set(sorted.map(monthKey))];
-    const multiYear = new Set(keys.map((k) => k.slice(0, 4))).size > 1;
-    const counts = {};
-    visible.forEach((i) => { counts[monthKey(i)] = (counts[monthKey(i)] || 0) + 1; });
-    if (box.dataset.lang !== lang) {               // rebuild only when the language changes
-      box.dataset.lang = lang;
-      box.innerHTML = [`<button type="button" class="month-chip" data-month="all">${lang === "en" ? "All months" : "அனைத்து மாதங்கள்"}</button>`]
-        .concat(keys.map((k) => `<button type="button" class="month-chip" data-month="${k}">${esc(monthName(k, lang, multiYear))}</button>`))
-        .join("");
-    }
-    $$(".month-chip", box).forEach((b) => {
-      const k = b.getAttribute("data-month");
-      const on = k === activeMonth;
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.classList.toggle("is-empty", k !== "all" && !counts[k]);
-    });
   }
 
   /* ---- mini calendar ---- */
@@ -541,20 +509,6 @@
     box.hidden = false;
   }
 
-  function buildTimelineHTML(list, lang, optsFor) {
-    let last = "", out = '<div class="pj-timeline">';
-    list.forEach((item, i) => {
-      const key = monthKey(item);
-      if (key !== last) {
-        last = key;
-        out += `<h4 class="pj-tl-month"><span>${esc(monthName(key, lang, true, true))}</span></h4>`;
-      }
-      const o = optsFor(item, i);
-      out += `<div class="pj-tl-item${o.isUpcoming ? "" : " is-done"}"><span class="pj-tl-node" aria-hidden="true">${parseLocalDate(item.date).getDate()}</span>${buildPoojaiCardHTML(item, lang, o)}</div>`;
-    });
-    return out + "</div>";
-  }
-
   function parseLocalDate(str) {
     if (!str) return new Date(0);
     const [y, m, d] = str.split("-").map(Number);
@@ -639,7 +593,6 @@ const PJ_SVG = {
     return `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="pjm${id}" cx="38%" cy="36%" r="70%"><stop offset="0" stop-color="#fffdf2"/><stop offset=".65" stop-color="#ffe9a8"/><stop offset="1" stop-color="#e2b559"/></radialGradient></defs><circle cx="12" cy="12" r="8.4" fill="url(#pjm${id})"/><circle cx="9.2" cy="10" r="1.5" fill="#c99a3d" opacity=".3"/><circle cx="14.6" cy="14.2" r="2" fill="#c99a3d" opacity=".26"/><circle cx="14.2" cy="8.6" r="1" fill="#c99a3d" opacity=".3"/></svg>`;
   };
   const PJ_STAR = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3-6.3-2.2 6.3-2.2z" fill="#ffe08a" stroke="#c99a3d" stroke-width="1" stroke-linejoin="round"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="#ffe08a" opacity=".8"/></svg>`;
-  const PJ_CAL_PLUS = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M12 12.6v4.8M9.6 15h4.8"/></svg>`;
   const PJ_WA = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.4c.3 3 2.6 5.5 5.9 6.4l1.3-1.6-2-1-1 .8a5 5 0 0 1-2.2-2.2l.8-1-1-2z" fill="currentColor"/></svg>`;
 
   function buildPoojaiCardHTML(item, lang, opts = {}) {
@@ -675,8 +628,7 @@ const PJ_SVG = {
     const canAct = rich && isUpcoming && !item.isNote;
     const actions = canAct
       ? `<div class="pj-actions">
-          <button type="button" class="pj-act" data-pj-cal="${poojaisData.indexOf(item)}">${PJ_CAL_PLUS}<span>${lang === "en" ? "Add to Calendar" : "நாட்காட்டியில் சேர்"}</span></button>
-          <a class="pj-act pj-act-wa" href="${esc(shareURL(item, lang))}" target="_blank" rel="noopener noreferrer">${PJ_WA}<span>${lang === "en" ? "Share on WhatsApp" : "WhatsApp-ல் பகிர்"}</span></a>
+          <a class="pj-act pj-act-wa" data-pj-wa="${poojaisData.indexOf(item)}" href="${esc(shareURL(item))}" target="_blank" rel="noopener noreferrer" aria-label="${lang === "en" ? "Share on WhatsApp" : "WhatsApp-ல் பகிர்"}">${PJ_WA}<span>${lang === "en" ? "Share on WhatsApp" : "WhatsApp-ல் பகிர்"}</span></a>
         </div>`
       : "";
 
@@ -753,30 +705,23 @@ const PJ_SVG = {
       const q = tokens.length > 0;
       const statusPass = (item) => (activeFilter === "upcoming" ? isUp(item) : activeFilter === "completed" ? !isUp(item) : true);
       const bySearch = sorted.filter((item) => matchesSearch(item, tokens));
-      const byMonth = activeMonth === "all" ? bySearch : bySearch.filter((item) => monthKey(item) === activeMonth);
-      const filtered = byMonth.filter(statusPass);
+      const filtered = bySearch.filter(statusPass);
 
-      // counts on the status buttons follow search + month; month chips follow search + status
-      const counts = { all: byMonth.length, upcoming: byMonth.filter(isUp).length, completed: byMonth.filter((i) => !isUp(i)).length };
+      // counts on the status buttons follow the search
+      const counts = { all: bySearch.length, upcoming: bySearch.filter(isUp).length, completed: bySearch.filter((i) => !isUp(i)).length };
       $$(".filter-btn[data-filter]").forEach((b) => {
         const c = $(".filter-count", b);
         if (c) c.textContent = counts[b.getAttribute("data-filter")] ?? "";
       });
-      renderMonthChips(sorted, bySearch.filter(statusPass), lang);
       renderOwnerResult(sorted, tokens, lang, isUp);
 
-      $$(".view-btn[data-view]").forEach((b) => {
-        const on = b.getAttribute("data-view") === activeView;
-        b.classList.toggle("active", on);
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-      });
       const hint = $("#poojaiHint");
       if (hint) hint.hidden = q;
 
       const info = $("#poojaiResultCount");
       if (info) {
         const n = filtered.length;
-        info.textContent = q || activeMonth !== "all"
+        info.textContent = q
           ? lang === "en" ? `${n} poojai${n === 1 ? "" : "s"} found` : `${n} பூஜை விபரங்கள் கண்டறியப்பட்டன`
           : "";
       }
@@ -784,7 +729,6 @@ const PJ_SVG = {
       const reveal = firstGridRender && filtered.length > 0;
       const optsFor = (item, i) => ({ isUpcoming: isUp(item), tokens, domId: "pj-" + item.date, reveal, delay: (i % 3) * 90 });
 
-      gridBox.classList.toggle("is-timeline", activeView === "timeline");
       gridBox.innerHTML = !filtered.length
         ? `<p class="empty-poojai-msg">${
             q
@@ -793,9 +737,7 @@ const PJ_SVG = {
                 : `“${esc(searchQuery.trim())}” க்கான பூஜைகள் எதுவும் இல்லை. வேறு பெயரில் தேடுங்கள்.`
               : lang === "en" ? "No poojais found for this filter." : "இந்த தேர்வில் பூஜைகள் எதுவும் இல்லை."
           }</p>`
-        : activeView === "timeline"
-          ? buildTimelineHTML(filtered, lang, optsFor)
-          : filtered.map((item, i) => buildPoojaiCardHTML(item, lang, optsFor(item, i))).join("");
+        : filtered.map((item, i) => buildPoojaiCardHTML(item, lang, optsFor(item, i))).join("");
 
       if (reveal) { firstGridRender = false; observeReveals(gridBox); }
 
@@ -999,23 +941,6 @@ const PJ_SVG = {
       return;
     }
 
-    const mc = t.closest(".month-chip[data-month]");
-    if (mc) {
-      activeMonth = mc.getAttribute("data-month") || "all";
-      const wrap = mc.parentElement;
-      if (wrap) wrap.scrollTo({ left: mc.offsetLeft - (wrap.clientWidth - mc.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
-      renderPoojais();
-      return;
-    }
-
-    const vb = t.closest(".view-btn[data-view]");
-    if (vb) {
-      activeView = vb.getAttribute("data-view") === "timeline" ? "timeline" : "grid";
-      store.set("templePoojaiView", activeView);
-      renderPoojais();
-      return;
-    }
-
     if (t.closest("#pjCalToggle")) { toggleCalendar(); return; }
 
     const cn = t.closest("[data-cal]");
@@ -1024,8 +949,13 @@ const PJ_SVG = {
     const go = t.closest("[data-go]");
     if (go) { goToPoojai(go.getAttribute("data-go")); return; }
 
-    const ics = t.closest("[data-pj-cal]");
-    if (ics) { addToCalendar(parseInt(ics.getAttribute("data-pj-cal"), 10)); return; }
+    // WhatsApp: rebuild the message at click time so "வருகின்ற / நாளை / இன்று" is always right
+    const wa = t.closest("[data-pj-wa]");
+    if (wa) {
+      const item = typeof poojaisData !== "undefined" ? poojaisData[parseInt(wa.getAttribute("data-pj-wa"), 10)] : null;
+      if (item) wa.href = shareURL(item);
+      return; // let the link open normally
+    }
 
     const gf = t.closest(".gallery-filter-btn");
     if (gf) {
