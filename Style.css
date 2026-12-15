@@ -3980,3 +3980,283 @@ mark.pj-hl {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* =====================================================================
+   HOME PAGE EXTRAS
+   welcome sparks + next-poojai chip, today strip, gold dividers,
+   scroll reveal, photo lightbox
+   ===================================================================== */
+
+/* ---------- welcome card: rising gold sparks ---------- */
+.wl-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wl-fx i {
+  position: absolute;
+  bottom: -10px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 232, 170, 0.95) 0%, rgba(232, 194, 107, 0.5) 45%, transparent 72%);
+  opacity: 0;
+  animation: pjRise var(--t) linear var(--dl) infinite;
+}
+
+.welcome-card > *:not(.wl-fx) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- "next poojai" chip ---------- */
+.wl-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  margin: 6px auto 22px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-family: var(--font-ta);
+  font-size: 14.5px;
+  line-height: 1.45;
+  text-align: left;
+  text-decoration: none;
+  color: var(--cream);
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--gold-line);
+  box-shadow: 0 0 0 0 rgba(232, 194, 107, 0.45);
+  animation: wlChip 2.8s ease-out infinite;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.wl-next[hidden] {
+  display: none;
+}
+
+.wl-next:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-hi);
+}
+
+.wl-next b {
+  color: var(--gold-hi);
+}
+
+.wl-next em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--gold-hi);
+}
+
+.wl-dot,
+.ts-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffb347;
+  box-shadow: 0 0 10px 2px rgba(255, 179, 71, 0.8);
+}
+
+@keyframes wlChip {
+  0% {
+    box-shadow: 0 0 0 0 rgba(232, 194, 107, 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 14px rgba(232, 194, 107, 0);
+  }
+}
+
+/* ---------- today's poojai strip (only on a poojai day) ---------- */
+.today-strip {
+  display: block;
+  width: min(1180px, 92%);
+  margin: 14px auto 0;
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--ink-on-gold);
+  background: var(--gold-grad);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.ts-in {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 18px;
+  font-family: var(--font-ta);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ts-dot {
+  background: #8a1f2c;
+  box-shadow: 0 0 0 0 rgba(138, 31, 44, 0.6);
+  animation: tsPulse 1.6s ease-out infinite;
+}
+
+.ts-msg {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ts-go {
+  flex: none;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: #fff1cf;
+  background: #5a0f1b;
+}
+
+@keyframes tsPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(138, 31, 44, 0.6);
+  }
+  80%,
+  100% {
+    box-shadow: 0 0 0 10px rgba(138, 31, 44, 0);
+  }
+}
+
+/* ---------- gold lotus divider between sections ---------- */
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: min(560px, 80%);
+  margin: 6px auto 14px;
+}
+
+.gold-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold) 70%);
+}
+
+.gold-divider span:last-child {
+  background: linear-gradient(270deg, transparent, var(--gold) 70%);
+}
+
+.gold-divider svg {
+  width: 44px;
+  height: 26px;
+  flex: none;
+  filter: drop-shadow(0 0 6px rgba(232, 194, 107, 0.5));
+}
+
+/* ---------- sections fade up as they scroll into view ---------- */
+html.sx-on .sx-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+html.sx-on .sx-reveal.in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s ease var(--sd, 0ms), transform 0.7s cubic-bezier(0.22, 0.8, 0.3, 1) var(--sd, 0ms);
+}
+
+/* ---------- photo lightbox: previous / next / caption ---------- */
+.gallery-item:hover {
+  border-color: var(--gold-hi);
+  box-shadow: 0 0 0 1px rgba(255, 223, 154, 0.35), 0 14px 34px rgba(0, 0, 0, 0.45), 0 0 22px rgba(232, 194, 107, 0.3);
+}
+
+.gm-nav,
+.gm-cap {
+  display: none;
+}
+
+.gallery-modal.has-nav .gm-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-top: -23px;
+  padding: 0 0 4px;
+  font-size: 32px;
+  line-height: 1;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--gold-hi);
+  background: rgba(26, 3, 7, 0.75);
+  border: 1px solid var(--gold-line);
+}
+
+.gallery-modal.has-nav .gm-nav:hover {
+  background: rgba(110, 26, 40, 0.9);
+}
+
+.gm-prev {
+  left: 14px;
+}
+
+.gm-next {
+  right: 14px;
+}
+
+.gallery-modal.has-nav .gm-cap {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  z-index: 3;
+  display: block;
+  max-width: 90%;
+  margin: 0;
+  padding: 7px 16px;
+  transform: translateX(-50%);
+  font-family: var(--font-ta);
+  font-size: 14px;
+  text-align: center;
+  color: var(--cream);
+  background: rgba(26, 3, 7, 0.75);
+  border: 1px solid var(--gold-line-soft);
+  border-radius: 16px;
+}
+
+@media (max-width: 640px) {
+  .wl-next {
+    font-size: 13.5px;
+    padding: 8px 14px;
+  }
+
+  .ts-in {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .ts-go {
+    display: none;
+  }
+
+  .wl-fx i:nth-of-type(n + 6) {
+    display: none;
+  }
+
+  .gallery-modal.has-nav .gm-nav {
+    width: 40px;
+    height: 40px;
+    margin-top: -20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wl-fx i,
+  .wl-next,
+  .ts-dot {
+    animation: none;
+  }
+}
