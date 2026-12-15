@@ -41,7 +41,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="Style.css?v=3.3" />
+    <link rel="stylesheet" href="Style.css?v=3.4" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -360,10 +360,6 @@
 
           <div class="poojai-ticker" role="region" aria-label="Poojai notices">
             <div class="poojai-bar">
-              <div class="poojai-label">
-                <svg class="poojai-bell" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c1.9 2.4 2.8 4 2.3 5.6a2.5 2.5 0 0 1-4.6 0C9.2 6.8 10.1 5.2 12 2.8z" fill="#ff8a1f" class="poojai-flame"/><path d="M3.5 12.5h17c-.4 4.4-3.9 7.2-8.5 7.2s-8.1-2.8-8.5-7.2z" fill="#4a1810"/></svg>
-                <span data-en="NOTICE" data-ta="அறிவிப்பு">அறிவிப்பு</span>
-              </div>
               <div class="poojai-view">
                 <div class="poojai-track">
                   <div class="poojai-grp">
@@ -384,7 +380,11 @@
             </div>
           </div>
 
-          <div class="poojai-grid" id="upcomingPoojaiContainer">
+          <div class="featured-poojai-card" id="featuredUpcomingPoojai">
+            <!-- JavaScript fills the next upcoming poojai here -->
+          </div>
+
+          <div class="poojai-grid is-pair" id="upcomingPoojaiContainer">
             <!-- JavaScript automatically populates upcoming date-wise poojais here -->
           </div>
 
@@ -553,7 +553,7 @@
     <div id="footer-placeholder"></div>
 
     <script src="Data.js?v=3.0"></script>
-    <script src="Script.js?v=3.3"></script>
+    <script src="Script.js?v=3.4"></script>
     <script src="Header-Footer.js?v=3.0"></script>
   </body>
 </html>
