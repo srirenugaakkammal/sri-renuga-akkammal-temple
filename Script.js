@@ -350,11 +350,16 @@
     return `${part} ${h12}.${m[2]}`;
   }
 
-  function waMessage(item) {
+  // "பெரிய கும்பிடு பூஜை" -> "தை பெரிய கும்பிடு" (month added when the title has none, trailing "பூஜை" removed)
+  function poojaiNameTa(item) {
     let title = String(item.titleTa || "").trim();
     const month = String(item.dateTa || "").trim().split(/\s+/)[0];
-    if (month && !title.includes(month)) title = month + " " + title;     // "பெரிய கும்பிடு" -> "தை பெரிய கும்பிடு"
-    const base = title.replace(/\s*பூஜை$/, "");
+    if (month && !title.includes(month)) title = month + " " + title;
+    return title.replace(/\s*பூஜை$/, "");
+  }
+
+  function waMessage(item) {
+    const base = poojaiNameTa(item);
     const d = parseLocalDate(item.date);
     const slash = String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear();
     return [
@@ -874,7 +879,7 @@ const PJ_SVG = {
   function closeGalleryPhoto() {
     const modal = $("#galleryModal");
     if (!modal || !modal.classList.contains("open")) return;
-    modal.classList.remove("open");
+    modal.classList.remove("open", "has-nav");
     modal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("no-scroll");
     if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -920,9 +925,109 @@ const PJ_SVG = {
   /* =====================================================================
      8. EVENTS + BOOT
      ===================================================================== */
+  /* =====================================================================
+     HOME PAGE EXTRAS: next-poojai chip, today's-poojai strip, scroll reveal,
+     photo lightbox (previous / next / swipe)
+     ===================================================================== */
+  function renderWelcomeNext() {
+    const chip = $("#welcomeNextPoojai");
+    if (!chip || typeof poojaisData === "undefined") return;
+    const today = todayStart();
+    // a poojai that finished tonight is skipped, so the chip moves on to the next one
+    const next = [...poojaisData].filter((p) => !p.isNote && parseLocalDate(p.date) >= today && poojaiStart(p) + 4 * 3600000 > Date.now())
+      .sort((a, b) => parseLocalDate(a.date) - parseLocalDate(b.date))[0];
+    if (!next) { chip.hidden = true; return; }
+    const days = Math.round((parseLocalDate(next.date) - today) / 86400000);
+    const ta = currentLang === "ta";
+    const when = ta
+      ? (days === 0 ? "இன்று" : days === 1 ? "நாளை" : `இன்னும் ${days} நாள்`)
+      : (days === 0 ? "Today" : days === 1 ? "Tomorrow" : `in ${days} days`);
+    const name = ta ? `${poojaiNameTa(next)} பூஜை` : next.titleEn;
+    chip.innerHTML = `<i class="wl-dot" aria-hidden="true"></i><span><b>${ta ? "அடுத்த பூஜை" : "Next poojai"}:</b> ${esc(name)} · ${formatEnglishDate(next.date)} · <em>${when}</em></span>`;
+    chip.hidden = false;
+  }
+
+  function renderTodayStrip() {
+    if (!$(".welcome-section") || typeof poojaisData === "undefined") return;
+    let strip = $("#todayPoojaiStrip");
+    const now = Date.now();
+    const item = poojaisData.find((p) => !p.isNote && p.date === isoOf(new Date()));
+    if (!item) { if (strip) strip.remove(); return; }
+    const ta = currentLang === "ta";
+    const diff = poojaiStart(item) - now;
+    const name = ta ? `${poojaiNameTa(item)} பூஜை` : item.titleEn;
+    let msg;
+    if (diff > 0) msg = ta ? `இன்று ${name} — ${waTimeTa(item.time)} மணிக்கு` : `Today: ${name} at ${item.time}`;
+    else if (diff > -4 * 3600000) msg = ta ? `இப்போது ${name} நடைபெறுகிறது` : `${name} is being held now`;
+    else msg = ta ? `இன்றைய ${name} நிறைவடைந்தது. நன்றி!` : `Today's ${name} is complete. Thank you!`;
+    if (!strip) {
+      strip = document.createElement("a");
+      strip.id = "todayPoojaiStrip";
+      strip.className = "today-strip";
+      strip.href = "Poojai.html";
+      const main = $("#main") || $("main");
+      if (!main) return;
+      main.insertBefore(strip, main.firstChild);
+    }
+    strip.innerHTML = `<span class="ts-in"><i class="ts-dot" aria-hidden="true"></i><span class="ts-msg">🙏 ${esc(msg)}</span><span class="ts-go">${ta ? "விவரம்" : "Details"} →</span></span>`;
+  }
+
+  /* sections fade up once as they scroll into view (home page only) */
+  function initHomeReveal() {
+    if (!$(".welcome-section") || reduceMotion || !("IntersectionObserver" in window)) return;
+    const els = $$("main > section:not(.welcome-section):not(.slides-section):not(.stats-section) > .container > *");
+    if (!els.length) return;
+    document.documentElement.classList.add("sx-on");
+    const finish = (el) => {
+      const clean = () => { el.classList.remove("sx-reveal", "in"); el.style.removeProperty("--sd"); };
+      el.addEventListener("transitionend", (ev) => { if (ev.propertyName === "opacity") clean(); }, { once: true });
+      setTimeout(clean, 1600);
+      el.classList.add("in");
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { finish(en.target); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.04 });
+    els.forEach((el, k) => { el.classList.add("sx-reveal"); el.style.setProperty("--sd", (k % 3) * 80 + "ms"); io.observe(el); });
+  }
+
+  let hgList = [], hgIdx = 0;
+  function hgShow(n) {
+    if (!hgList.length) return;
+    hgIdx = (n + hgList.length) % hgList.length;
+    const it = hgList[hgIdx];
+    const img = $("#galleryModalImg");
+    if (img) { img.src = it.src; img.alt = it.alt; }
+    const cap = $("#galleryModalCap");
+    if (cap) cap.textContent = `${it.cap}  ·  ${hgIdx + 1} / ${hgList.length}`;
+  }
+  function openHomeGallery(anchor) {
+    const items = $$(".gallery-grid .gallery-item");
+    hgList = items.map((a) => {
+      const im = $("img", a), sp = $(".gallery-overlay span", a);
+      return { src: im ? (im.currentSrc || im.src) : "", alt: im ? im.alt : "", cap: sp ? sp.textContent.trim() : "" };
+    });
+    openGalleryPhoto("", "", anchor);
+    const modal = $("#galleryModal");
+    if (modal) modal.classList.add("has-nav");
+    hgShow(Math.max(0, items.indexOf(anchor)));
+  }
+  function initHomeLightbox() {
+    const modal = $("#galleryModal");
+    if (!modal || !$(".gallery-grid .gallery-item")) return;
+    let x0 = null;
+    modal.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    modal.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) hgShow(hgIdx + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+
   function renderAll() {
     renderPoojais();
     renderAbout();
+    renderWelcomeNext();
+    renderTodayStrip();
     // gallery captions have no language text, nothing to redo there
   }
 
@@ -931,6 +1036,12 @@ const PJ_SVG = {
     if (!(t instanceof Element)) return;
 
     if (t.closest("#langToggle")) { toggleLanguage(); return; }
+
+    // home page gallery: open the photo in a lightbox instead of leaving the page
+    const gi = t.closest(".gallery-grid .gallery-item");
+    if (gi && $("#galleryModal")) { e.preventDefault(); openHomeGallery(gi); return; }
+    const gm = t.closest("[data-gm]");
+    if (gm) { hgShow(hgIdx + (parseInt(gm.getAttribute("data-gm"), 10) || 1)); return; }
 
     const arrow = t.closest("[data-slide]");
     if (arrow) { changeSlide(parseInt(arrow.getAttribute("data-slide"), 10) || 1); startSlider(); return; }
@@ -998,6 +1109,8 @@ const PJ_SVG = {
       if (box && document.activeElement === box && box.value) { setPoojaiSearch(""); return; }
       closeGalleryPhoto(); closeBusChart();
     }
+    const gmOpen = $("#galleryModal.open.has-nav");
+    if (gmOpen && (e.key === "ArrowRight" || e.key === "ArrowLeft")) hgShow(hgIdx + (e.key === "ArrowRight" ? 1 : -1));
   });
 
   function boot() {
@@ -1008,6 +1121,8 @@ const PJ_SVG = {
     renderAll();
     renderGallery();
     initPoojaiFx();
+    initHomeReveal();
+    initHomeLightbox();
     document.addEventListener("visibilitychange", () => { if (!document.hidden) startCountdown(); });
   }
 
