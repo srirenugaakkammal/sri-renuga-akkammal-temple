@@ -357,16 +357,15 @@
     const base = title.replace(/\s*பூஜை$/, "");
     const d = parseLocalDate(item.date);
     const slash = String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear();
-    const icon = isPournami(item) ? "🌕" : "🪔";
     return [
-      "அன்பான காலியார் குலதாயாதிகளுக்கு வணக்கம், 🙏",
+      "அன்பான காலியார் குலதாயாதிகளுக்கு வணக்கம்,",
       "",
-      `${waWhen(item)} ${slash} ${item.dayTa} அன்று ${waTimeTa(item.time)} மணியளவில் ஶ்ரீ ரேணுகா அக்கம்மாள் கோவிலில் ${base} பூஜை நடைபெறவுள்ளது. 🛕`,
+      `${waWhen(item)} ${slash} ${item.dayTa} அன்று ${waTimeTa(item.time)} மணியளவில் ஶ்ரீ ரேணுகா அக்கம்மாள் கோவிலில் ${base} பூஜை நடைபெறவுள்ளது.`,
       "",
-      `📅 தேதி: ${formatEnglishDate(item.date)}`,
-      `${icon} பூஜை: ${base}`,
+      `தேதி: ${formatEnglishDate(item.date)}`,
+      `பூஜை: ${base}`,
       "",
-      "எனவே, இப்பூஜையில் அனைத்து தாயாதிகளும் குடும்பத்துடன் தவறாமல் கலந்து கொண்டு அருள் பெறுமாறு அன்புடன் கேட்டுக்கொள்கிறோம். 🙏",
+      "எனவே, இப்பூஜையில் அனைத்து தாயாதிகளும் குடும்பத்துடன் தவறாமல் கலந்து கொண்டு அருள் பெறுமாறு அன்புடன் கேட்டுக்கொள்கிறோம்.",
     ].join("\n");
   }
 
@@ -688,10 +687,15 @@ const PJ_SVG = {
     const upcoming = sorted.filter(isUp);
 
     if (homeBox) {
-      const list = upcoming.slice(0, 3);
+      // the very next poojai is the big featured card (see featuredBox below); the grid shows the two after it
+      const list = featuredBox ? upcoming.slice(1, 3) : upcoming.slice(0, 3);
+      homeBox.classList.toggle("is-pair", !!featuredBox);
+      homeBox.hidden = !!featuredBox && !list.length;
       homeBox.innerHTML = list.length
-        ? list.map((item, i) => buildPoojaiCardHTML(item, lang, { isUpcoming: true, featured: i === 0, rich: true })).join("")
-        : `<p class="empty-poojai-msg">${lang === "en" ? "No upcoming poojais scheduled right now." : "தற்போது வரவிருக்கும் பூஜைகள் எதுவும் இல்லை."}</p>`;
+        ? list.map((item) => buildPoojaiCardHTML(item, lang, { isUpcoming: true, featured: false, rich: true })).join("")
+        : featuredBox && upcoming.length
+          ? ""
+          : `<p class="empty-poojai-msg">${lang === "en" ? "No upcoming poojais scheduled right now." : "தற்போது வரவிருக்கும் பூஜைகள் எதுவும் இல்லை."}</p>`;
     }
 
     if (featuredBox) {
