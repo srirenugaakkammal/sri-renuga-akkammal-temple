@@ -371,7 +371,7 @@
   }
 
   function shareURL(item) {
-    return "https://wa.me/?text=" + encodeURIComponent(waMessage(item));
+    return "https://api.whatsapp.com/send?text=" + encodeURIComponent(waMessage(item));
   }
 
   /* scroll a poojai card into view (clears any filter that hides it) and flash it */
