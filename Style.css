@@ -2308,22 +2308,71 @@ a {
 
 .poojai-ticker {
   width: min(1180px, 92%);
-  margin: 14px auto 8px;
+  margin: 16px auto 10px;
 }
 
+/* temple "notice board": gold arrow label on the left, scrolling notices on the right */
 .poojai-bar {
-  border-radius: 999px;
-  background: linear-gradient(90deg, rgba(110, 26, 40, 0.75), rgba(70, 16, 26, 0.8));
-  border: 1px solid var(--gold-line);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 226, 160, 0.16);
-  padding: 4px 0;
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 12px 50%, rgba(255, 223, 154, 0.1) 0 2px, transparent 3px) 0 0 / 24px 100%,
+    linear-gradient(100deg, #4a0d19 0%, #2e0710 55%, #3d0913 100%);
+  border: 1px solid var(--gold);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 0 0 3px rgba(42, 5, 12, 0.9), inset 0 0 0 4px rgba(232, 194, 107, 0.35);
+}
+
+/* slow gold light sweeping across the board */
+.poojai-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 35%, rgba(255, 223, 154, 0.14) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: poojaiSheen 7s ease-in-out infinite;
+}
+
+.poojai-label {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 28px 0 16px;
+  font-family: var(--font-ta);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--ink-on-gold);
+  background: var(--gold-grad);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%);
+}
+
+.poojai-bell {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+.poojai-flame {
+  transform-origin: 12px 9px;
+  animation: poojaiFlame 1.6s ease-in-out infinite;
 }
 
 .poojai-view {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
   overflow: hidden;
-  border-radius: 999px;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  margin-left: -10px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 94%, transparent);
 }
 
 .poojai-track {
@@ -2343,18 +2392,42 @@ a {
   flex-shrink: 0;
 }
 
-.poojai-msg {
-  padding: 10px 18px;
-  font-family: var(--font-ta);
+.poojai-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 6px 12px 12px;
+}
+
+.poojai-ico {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
   font-size: 14px;
+  border-radius: 50%;
+  background: rgba(255, 223, 154, 0.12);
+  border: 1px solid var(--gold-line-soft);
+}
+
+.poojai-msg {
+  font-family: var(--font-ta);
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--gold-hi);
   white-space: nowrap;
 }
 
+/* little gold diamond between notices */
 .poojai-dot {
-  color: var(--gold);
-  font-size: 18px;
+  width: 8px;
+  height: 8px;
+  margin: 0 22px;
+  flex: none;
+  background: var(--gold-grad);
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px rgba(232, 194, 107, 0.7);
 }
 
 @keyframes poojaiScroll {
@@ -2366,9 +2439,45 @@ a {
   }
 }
 
+@keyframes poojaiSheen {
+  0%,
+  55% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes poojaiFlame {
+  0%,
+  100% {
+    transform: scale(1) rotate(-2deg);
+  }
+  50% {
+    transform: scale(1.12, 1.22) rotate(3deg);
+  }
+}
+
 /* ---------- Poojai Page - Notice Ticker : responsive ---------- */
 
+@media (max-width: 520px) {
+  .poojai-label {
+    padding: 0 22px 0 12px;
+    font-size: 12.5px;
+  }
+
+  .poojai-msg {
+    font-size: 13.5px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .poojai-bar::after,
+  .poojai-flame {
+    animation: none;
+  }
+
   .poojai-view {
     overflow-x: auto;
     -webkit-mask-image: none;
@@ -3194,56 +3303,6 @@ a {
   width: 100%;
 }
 
-.month-chips {
-  display: flex;
-  gap: 8px;
-  flex: 1 1 100%;
-  min-width: 0;
-  padding: 4px 2px 6px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  scroll-snap-type: x proximity;
-  -webkit-overflow-scrolling: touch;
-}
-
-.month-chips::-webkit-scrollbar {
-  display: none;
-}
-
-.month-chip {
-  flex: 0 0 auto;
-  scroll-snap-align: center;
-  padding: 8px 16px;
-  border-radius: 999px;
-  font-family: var(--font-ta);
-  font-size: 14.5px;
-  font-weight: 500;
-  line-height: 1.3;
-  color: var(--cream);
-  cursor: pointer;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(232, 194, 107, 0.28);
-  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, opacity 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.month-chip:hover {
-  border-color: var(--gold);
-  color: var(--gold-hi);
-}
-
-.month-chip.active {
-  color: #fff1cf;
-  font-weight: 700;
-  background: linear-gradient(135deg, #8a1f2c 0%, #5a0f1b 100%);
-  border-color: var(--gold-hi);
-  box-shadow: 0 0 0 1px rgba(255, 223, 154, 0.3), 0 0 16px rgba(232, 194, 107, 0.35);
-}
-
-.month-chip.is-empty:not(.active) {
-  opacity: 0.4;
-}
-
 .view-toggle {
   display: inline-flex;
   gap: 2px;
@@ -3708,75 +3767,6 @@ mark.pj-hl {
   }
 }
 
-/* ---------- timeline view ---------- */
-.poojai-cards-grid.is-timeline {
-  display: block;
-  max-width: 860px;
-  margin: 0 auto;
-}
-
-.pj-timeline {
-  position: relative;
-  padding-left: 46px;
-}
-
-.pj-timeline::before {
-  content: "";
-  position: absolute;
-  top: 8px;
-  bottom: 8px;
-  left: 19px;
-  width: 2px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, rgba(232, 194, 107, 0), var(--gold) 6%, var(--gold-lo) 94%, rgba(232, 194, 107, 0));
-}
-
-.pj-tl-month {
-  position: relative;
-  z-index: 1;
-  margin: 4px 0 22px -46px;
-}
-
-.pj-tl-month span {
-  display: inline-block;
-  padding: 6px 18px;
-  border-radius: 999px;
-  font-family: var(--font-ta);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--ink-on-gold);
-  background: var(--gold-grad);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-}
-
-.pj-tl-item {
-  position: relative;
-  margin-bottom: 38px;
-}
-
-.pj-tl-node {
-  position: absolute;
-  top: 28px;
-  left: -46px;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  font-family: var(--font-en);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--ink-on-gold);
-  background: var(--gold-grad);
-  box-shadow: 0 0 0 5px rgba(42, 5, 12, 0.9), 0 0 16px rgba(232, 194, 107, 0.45);
-}
-
-.pj-tl-item.is-done .pj-tl-node {
-  color: var(--cream);
-  background: rgba(150, 120, 90, 0.9);
-  box-shadow: 0 0 0 5px rgba(42, 5, 12, 0.9);
-}
 
 /* ---------- featured (next) card: bigger, glowing, shimmering ---------- */
 .featured-poojai-card {
@@ -3921,8 +3911,7 @@ mark.pj-hl {
   transform: translate(-50%, 0);
 }
 
-.poojai-cards-grid .pj-card,
-.pj-tl-item .pj-card {
+.poojai-cards-grid .pj-card {
   scroll-margin-top: 120px;
 }
 
@@ -3971,30 +3960,6 @@ mark.pj-hl {
     font-size: 13.5px;
   }
 
-  .month-chips {
-    flex-basis: 100%;
-  }
-
-  .pj-timeline {
-    padding-left: 38px;
-  }
-
-  .pj-timeline::before {
-    left: 15px;
-  }
-
-  .pj-tl-month {
-    margin-left: -38px;
-  }
-
-  .pj-tl-node {
-    left: -38px;
-    width: 32px;
-    height: 32px;
-    font-size: 13px;
-    top: 30px;
-  }
-
   .pj-act {
     flex-basis: 100%;
   }
@@ -4024,4 +3989,17 @@ mark.pj-hl {
 
 .pj-cal {
   max-width: 360px;
+}
+
+/* ---------- WhatsApp share button on poojai cards ---------- */
+.pj-act-wa {
+  color: #fff;
+  border-color: rgba(37, 211, 102, 0.6);
+  background: linear-gradient(135deg, #1fa855 0%, #128c3e 100%);
+  box-shadow: 0 6px 16px rgba(18, 140, 62, 0.35);
+}
+
+.pj-act-wa:hover {
+  border-color: #6df0a2;
+  background: linear-gradient(135deg, #25d366 0%, #14983f 100%);
 }
