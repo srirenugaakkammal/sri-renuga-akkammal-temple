@@ -609,7 +609,7 @@ const PJ_SVG = {
     const attrs = (link ? ' href="Poojai.html"' : "") + (domId ? ` id="${domId}"` : "") + (reveal ? ` style="--d:${delay}ms"` : "");
 
     // extras only on the Poojai page (home page cards stay exactly as they were)
-    const rich = !link;
+    const rich = opts.rich !== undefined ? opts.rich : !link;
     const badge = rich
       ? isPournami(item)
         ? `<span class="pj-badge pj-badge-moon">${PJ_MOON()}${lang === "en" ? "Full Moon Poojai" : "பௌர்ணமி பூஜை"}</span>`
@@ -690,7 +690,7 @@ const PJ_SVG = {
     if (homeBox) {
       const list = upcoming.slice(0, 3);
       homeBox.innerHTML = list.length
-        ? list.map((item, i) => buildPoojaiCardHTML(item, lang, { isUpcoming: true, featured: i === 0, link: true })).join("")
+        ? list.map((item, i) => buildPoojaiCardHTML(item, lang, { isUpcoming: true, featured: i === 0, rich: true })).join("")
         : `<p class="empty-poojai-msg">${lang === "en" ? "No upcoming poojais scheduled right now." : "தற்போது வரவிருக்கும் பூஜைகள் எதுவும் இல்லை."}</p>`;
     }
 
