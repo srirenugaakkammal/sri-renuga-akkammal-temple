@@ -4003,3 +4003,9 @@ mark.pj-hl {
   border-color: #6df0a2;
   background: linear-gradient(135deg, #25d366 0%, #14983f 100%);
 }
+
+/* notice board inside the home page poojai section */
+.poojai-section .poojai-ticker {
+  width: 100%;
+  margin: 0 auto 28px;
+}
