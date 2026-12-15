@@ -194,6 +194,12 @@
      ===================================================================== */
   let activeFilter = "all";
   let searchQuery = "";
+  let activeMonth = "all";                                  // month chip ("all" or "YYYY-MM")
+  let activeView = store.get("templePoojaiView") === "timeline" ? "timeline" : "grid";
+  let calMonth = null;                                      // month shown in the mini calendar
+  let firstGridRender = true;                               // scroll-reveal only on the first paint
+  let searchTimer = 0;
+  let cdTimer = 0;
   let pjUid = 0;
 
   /* ---- search helpers (poojai page) ---- */
@@ -238,6 +244,315 @@
     if (!tokens.length) return true;
     const text = poojaiSearchText(item);
     return tokens.every((t) => text.includes(t));
+  }
+
+  /* ---- poojai page extras: highlight, dates, countdown, calendar, share ---- */
+  const TEMPLE_PLACE = "Sri Renuga Akkammal Temple, Kondamanayakkanpatti, Dindigul";
+
+  // wrap the searched words in <mark> (text is escaped first, so it is safe)
+  function hl(text, tokens) {
+    const raw = String(text == null ? "" : text);
+    const words = (tokens || []).filter((t) => t.length > 1 && !/^\d{2}\.\d{2}\.\d{4}$/.test(t));
+    if (!words.length) return esc(raw);
+    const re = new RegExp("(" + words.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi");
+    let out = "", last = 0, m;
+    while ((m = re.exec(raw))) {
+      if (!m[0]) { re.lastIndex++; continue; }
+      out += esc(raw.slice(last, m.index)) + '<mark class="pj-hl">' + esc(m[0]) + "</mark>";
+      last = m.index + m[0].length;
+    }
+    return out + esc(raw.slice(last));
+  }
+
+  const isoOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const monthKey = (item) => item.date.slice(0, 7);
+  const isPournami = (item) => /pournami|பௌர்ணமி|பவுர்ணமி/i.test(`${item.titleEn} ${item.titleTa}`);
+
+  function monthName(key, lang, withYear, long) {
+    const [y, m] = key.split("-").map(Number);
+    try {
+      return new Date(y, m - 1, 1).toLocaleString(lang === "en" ? "en-IN" : "ta-IN",
+        { month: long ? "long" : "short", ...(withYear ? { year: "numeric" } : {}) });
+    } catch (e) { return key; }
+  }
+
+  // poojai start time as a real moment (temple time is IST, UTC+5:30)
+  function poojaiStart(item) {
+    const m = /(\d{1,2})[.:](\d{2})\s*(AM|PM)/i.exec(item.time || "");
+    let h = 19, min = 0;
+    if (m) { h = (Number(m[1]) % 12) + (m[3].toUpperCase() === "PM" ? 12 : 0); min = Number(m[2]); }
+    const [y, mo, d] = item.date.split("-").map(Number);
+    return Date.UTC(y, mo - 1, d, h, min) - 330 * 60000;
+  }
+
+  function countdownParts(ms) {
+    const s = Math.max(0, Math.floor(ms / 1000));
+    return { d: String(Math.floor(s / 86400)), h: String(Math.floor((s % 86400) / 3600)).padStart(2, "0"),
+             m: String(Math.floor((s % 3600) / 60)).padStart(2, "0"), s: String(s % 60).padStart(2, "0") };
+  }
+
+  function startCountdown() {
+    clearInterval(cdTimer);
+    const box = $(".pj-countdown");
+    if (!box) return;
+    const ts = Number(box.dataset.ts);
+    const nodes = { d: $('[data-u="d"]', box), h: $('[data-u="h"]', box), m: $('[data-u="m"]', box), s: $('[data-u="s"]', box) };
+    const tick = () => {
+      if (document.hidden) return;                 // no work while the tab is in the background
+      const diff = ts - Date.now();
+      if (diff <= 0) {
+        const hoursAfter = -diff / 3600000;
+        box.innerHTML = `<p class="pj-cd-live">${hoursAfter < 4
+          ? (currentLang === "en" ? "🙏 Today's poojai is being held" : "🙏 இன்றைய பூஜை நடைபெறுகிறது")
+          : (currentLang === "en" ? "🙏 Today's poojai is complete. Thank you!" : "🙏 இன்றைய பூஜை நிறைவடைந்தது. நன்றி!")}</p>`;
+        clearInterval(cdTimer);
+        return;
+      }
+      const p = countdownParts(diff);
+      for (const k in nodes) if (nodes[k] && nodes[k].textContent !== p[k]) nodes[k].textContent = p[k];
+    };
+    tick();
+    cdTimer = setInterval(tick, 1000);
+  }
+
+  function pjToast(msg) {
+    let t = $("#pjToast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "pjToast";
+      t.className = "pj-toast";
+      t.setAttribute("role", "status");
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._h);
+    t._h = setTimeout(() => t.classList.remove("show"), 2800);
+  }
+
+  function ownerNames(item, lang) {
+    const raw = (lang === "ta" && item.urumaiyalargalTa && item.urumaiyalargalTa.trim()) || item.urumaiyalargal || "";
+    return item.isNote ? [] : raw.split(",").map((n) => n.trim()).filter(Boolean);
+  }
+
+  function shareURL(item, lang) {
+    const title = lang === "en" ? item.titleEn : item.titleTa;
+    const day = lang === "en" ? item.dayEn : item.dayTa;
+    const names = ownerNames(item, lang).join(", ");
+    const page = location.href.split(/[?#]/)[0];
+    const lines = [`🙏 ${title}`, `📅 ${formatEnglishDate(item.date)} (${day})`, `⏰ ${item.time}`];
+    if (names) lines.push(`👥 ${names}`);
+    lines.push(`📍 ${TEMPLE_PLACE}`, `🔗 ${page}`);
+    return "https://wa.me/?text=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  function downloadICS(item) {
+    const lang = currentLang;
+    const start = poojaiStart(item);
+    const stamp = (t) => new Date(t).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const clean = (v) => String(v).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+    const title = lang === "en" ? item.titleEn : item.titleTa;
+    const names = ownerNames(item, lang).join(", ");
+    const ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Sri Renuga Akkammal Temple//Poojai//EN", "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      `UID:${item.date}-poojai@srirenugaakkammal`,
+      `DTSTAMP:${stamp(Date.now())}`,
+      `DTSTART:${stamp(start)}`,
+      `DTEND:${stamp(start + 2 * 3600000)}`,
+      `SUMMARY:${clean("🙏 " + title)}`,
+      `LOCATION:${clean(TEMPLE_PLACE)}`,
+      `DESCRIPTION:${clean(names ? (lang === "en" ? "Poojai urumaiyalargal: " : "உரிமையாளர்கள்: ") + names : title)}`,
+      "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", `DESCRIPTION:${clean(title)}`, "END:VALARM",
+      "BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", `DESCRIPTION:${clean(title)}`, "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR",
+    ].join("\r\n");
+    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `poojai-${item.date}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    pjToast(lang === "en" ? "Calendar file ready — open it to save the reminder 📅" : "நாட்காட்டி கோப்பு தயார் — திறந்து நினைவூட்டலை சேமிக்கவும் 📅");
+  }
+
+  function addToCalendar(i) {
+    const item = typeof poojaisData !== "undefined" ? poojaisData[i] : null;
+    if (item) downloadICS(item);
+  }
+
+  /* scroll a poojai card into view (clears any filter that hides it) and flash it */
+  function goToPoojai(date) {
+    let el = document.getElementById("pj-" + date);
+    if (!el) {
+      searchQuery = ""; activeFilter = "all"; activeMonth = "all";
+      const input = $("#poojaiSearch"); if (input) input.value = "";
+      const clear = $("#poojaiSearchClear"); if (clear) clear.hidden = true;
+      $$(".filter-btn[data-filter]").forEach((b) => {
+        const on = b.getAttribute("data-filter") === "all";
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      renderPoojais();
+      el = document.getElementById("pj-" + date);
+    }
+    if (!el) return;
+    el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    el.classList.remove("pj-flash");
+    void el.offsetWidth;
+    el.classList.add("pj-flash");
+    setTimeout(() => el.classList.remove("pj-flash"), 1800);
+  }
+
+  /* cards fade up once, the first time the list is painted */
+  function observeReveals(root) {
+    const els = $$(".pj-reveal", root);
+    const done = (el) => {
+      const clean = (ev) => {
+        if (ev.propertyName !== "opacity") return;
+        el.classList.remove("pj-reveal", "in");
+        el.style.removeProperty("--d");
+        el.removeEventListener("transitionend", clean);
+      };
+      el.addEventListener("transitionend", clean);
+      el.classList.add("in");
+    };
+    if (!("IntersectionObserver" in window)) { els.forEach(done); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { done(en.target); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+    els.forEach((el) => io.observe(el));
+  }
+
+  /* ---- month chips ---- */
+  function renderMonthChips(sorted, visible, lang) {
+    const box = $("#poojaiMonthChips");
+    if (!box) return;
+    const keys = [...new Set(sorted.map(monthKey))];
+    const multiYear = new Set(keys.map((k) => k.slice(0, 4))).size > 1;
+    const counts = {};
+    visible.forEach((i) => { counts[monthKey(i)] = (counts[monthKey(i)] || 0) + 1; });
+    if (box.dataset.lang !== lang) {               // rebuild only when the language changes
+      box.dataset.lang = lang;
+      box.innerHTML = [`<button type="button" class="month-chip" data-month="all">${lang === "en" ? "All months" : "அனைத்து மாதங்கள்"}</button>`]
+        .concat(keys.map((k) => `<button type="button" class="month-chip" data-month="${k}">${esc(monthName(k, lang, multiYear))}</button>`))
+        .join("");
+    }
+    $$(".month-chip", box).forEach((b) => {
+      const k = b.getAttribute("data-month");
+      const on = k === activeMonth;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.classList.toggle("is-empty", k !== "all" && !counts[k]);
+    });
+  }
+
+  /* ---- mini calendar ---- */
+  function shiftMonth(key, n) {
+    const [y, m] = key.split("-").map(Number);
+    const d = new Date(y, m - 1 + n, 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  }
+
+  function renderCalendar() {
+    const box = $("#pjCal");
+    if (!box || typeof poojaisData === "undefined" || !poojaisData.length) return;
+    const lang = currentLang;
+    const keys = [...new Set(poojaisData.map(monthKey))].sort();
+    const todayIso = isoOf(todayStart());
+    if (!calMonth) calMonth = keys.find((k) => k >= todayIso.slice(0, 7)) || keys[keys.length - 1];
+    const [y, m] = calMonth.split("-").map(Number);
+    const lead = new Date(y, m - 1, 1).getDay();
+    const total = new Date(y, m, 0).getDate();
+    const byDate = {};
+    poojaisData.forEach((i) => { (byDate[i.date] = byDate[i.date] || []).push(i); });
+    const week = lang === "en" ? ["S", "M", "T", "W", "T", "F", "S"] : ["ஞா", "தி", "செ", "பு", "வி", "வெ", "ச"];
+
+    let cells = "";
+    for (let i = 0; i < lead; i++) cells += '<span class="pj-cal-day is-blank"></span>';
+    for (let d = 1; d <= total; d++) {
+      const iso = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      const list = byDate[iso];
+      const cls = ["pj-cal-day", list ? "has" : "", iso < todayIso ? "past" : "", iso === todayIso ? "is-today" : ""].filter(Boolean).join(" ");
+      if (list) {
+        const label = list.map((i) => (lang === "en" ? i.titleEn : i.titleTa)).join(", ");
+        cells += `<button type="button" class="${cls}" data-go="${iso}" title="${esc(label)}" aria-label="${esc(d + " - " + label)}"><span>${d}</span><i></i></button>`;
+      } else cells += `<span class="${cls}"><span>${d}</span></span>`;
+    }
+
+    box.innerHTML = `
+      <div class="pj-cal-head">
+        <button type="button" class="pj-cal-nav" data-cal="-1" aria-label="${lang === "en" ? "Previous month" : "முந்தைய மாதம்"}"${calMonth <= keys[0] ? " disabled" : ""}>‹</button>
+        <b>${esc(monthName(calMonth, lang, true, true))}</b>
+        <button type="button" class="pj-cal-nav" data-cal="1" aria-label="${lang === "en" ? "Next month" : "அடுத்த மாதம்"}"${calMonth >= keys[keys.length - 1] ? " disabled" : ""}>›</button>
+      </div>
+      <div class="pj-cal-week">${week.map((w) => `<span>${w}</span>`).join("")}</div>
+      <div class="pj-cal-days">${cells}</div>
+      <p class="pj-cal-legend"><i></i>${lang === "en" ? "Poojai day — tap to jump to the card" : "பூஜை நாள் — தொட்டால் அந்த அட்டைக்குச் செல்லும்"}</p>`;
+  }
+
+  function toggleCalendar() {
+    const panel = $("#pjCalPanel");
+    const btn = $("#pjCalToggle");
+    if (!panel) return;
+    const open = panel.getAttribute("data-open") !== "true";
+    panel.setAttribute("data-open", open ? "true" : "false");
+    if (btn) { btn.setAttribute("aria-expanded", open ? "true" : "false"); btn.classList.toggle("active", open); }
+    if (open) renderCalendar();
+  }
+
+  function navCalendar(n) {
+    if (!calMonth || typeof poojaisData === "undefined") return;
+    const keys = [...new Set(poojaisData.map(monthKey))].sort();
+    const next = shiftMonth(calMonth, n);
+    if (next < keys[0] || next > keys[keys.length - 1]) return;
+    calMonth = next;
+    renderCalendar();
+  }
+
+  /* ---- "your poojai" banner when the search matches an owner name ---- */
+  function renderOwnerResult(sorted, tokens, lang, isUp) {
+    const box = $("#poojaiOwnerResult");
+    if (!box) return;
+    const words = tokens.filter((t) => !/^\d{2}\.\d{2}\.\d{4}$/.test(t));
+    const rows = [];
+    if (words.length && words.join("").length >= 3) {
+      const today = todayStart();
+      sorted.forEach((item) => {
+        ownerNames(item, lang).forEach((n) => {
+          const nn = normText(n);
+          if (!words.every((w) => nn.includes(w))) return;
+          const days = Math.round((parseLocalDate(item.date) - today) / 86400000);
+          const left = !isUp(item) ? (lang === "en" ? "Completed" : "நிறைவடைந்தது")
+            : days === 0 ? (lang === "en" ? "Today" : "இன்று")
+            : days === 1 ? (lang === "en" ? "Tomorrow" : "நாளை")
+            : (lang === "en" ? `in ${days} days` : `${days} நாட்களில்`);
+          rows.push(`<li><button type="button" class="pj-or-row${isUp(item) ? "" : " is-done"}" data-go="${item.date}">
+            <span class="pj-or-name">🙏 ${hl(n, words)}</span>
+            <span class="pj-or-detail">${esc(lang === "en" ? item.titleEn : item.titleTa)} • ${esc(formatEnglishDate(item.date))} • ${esc(lang === "en" ? item.dayEn : item.dayTa)} • ${esc(item.time)}</span>
+            <span class="pj-or-left">${left}</span></button></li>`);
+        });
+      });
+    }
+    if (!rows.length || rows.length > 6) { box.hidden = true; box.innerHTML = ""; return; }
+    box.innerHTML = `<p class="pj-or-head">${lang === "en" ? "Your poojai" : "உங்கள் பூஜை"}</p><ul>${rows.join("")}</ul>`;
+    box.hidden = false;
+  }
+
+  function buildTimelineHTML(list, lang, optsFor) {
+    let last = "", out = '<div class="pj-timeline">';
+    list.forEach((item, i) => {
+      const key = monthKey(item);
+      if (key !== last) {
+        last = key;
+        out += `<h4 class="pj-tl-month"><span>${esc(monthName(key, lang, true, true))}</span></h4>`;
+      }
+      const o = optsFor(item, i);
+      out += `<div class="pj-tl-item${o.isUpcoming ? "" : " is-done"}"><span class="pj-tl-node" aria-hidden="true">${parseLocalDate(item.date).getDate()}</span>${buildPoojaiCardHTML(item, lang, o)}</div>`;
+    });
+    return out + "</div>";
   }
 
   function parseLocalDate(str) {
@@ -309,38 +624,77 @@ const PJ_SVG = {
       };
 }
 
-  function owners(item, lang) {
+  function owners(item, lang, tokens) {
     const raw = (lang === "ta" && item.urumaiyalargalTa && item.urumaiyalargalTa.trim()) || item.urumaiyalargal || "";
     if (!raw.trim()) {
       return `<span class="urumai-chip urumai-empty">${lang === "en" ? "Temple Common" : "கோவில் பொது"}</span>`;
     }
-    if (item.isNote) return `<span class="urumai-chip urumai-note">${esc(raw.trim())}</span>`;
+    if (item.isNote) return `<span class="urumai-chip urumai-note">${hl(raw.trim(), tokens)}</span>`;
     return raw.split(",").map((n) => n.trim()).filter(Boolean)
-      .map((n) => `<span class="urumai-chip">🙏 ${esc(n)}</span>`).join("");
+      .map((n) => `<span class="urumai-chip">🙏 ${hl(n, tokens)}</span>`).join("");
   }
 
+  const PJ_MOON = () => {
+    const id = ++pjUid;
+    return `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="pjm${id}" cx="38%" cy="36%" r="70%"><stop offset="0" stop-color="#fffdf2"/><stop offset=".65" stop-color="#ffe9a8"/><stop offset="1" stop-color="#e2b559"/></radialGradient></defs><circle cx="12" cy="12" r="8.4" fill="url(#pjm${id})"/><circle cx="9.2" cy="10" r="1.5" fill="#c99a3d" opacity=".3"/><circle cx="14.6" cy="14.2" r="2" fill="#c99a3d" opacity=".26"/><circle cx="14.2" cy="8.6" r="1" fill="#c99a3d" opacity=".3"/></svg>`;
+  };
+  const PJ_STAR = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3-6.3-2.2 6.3-2.2z" fill="#ffe08a" stroke="#c99a3d" stroke-width="1" stroke-linejoin="round"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="#ffe08a" opacity=".8"/></svg>`;
+  const PJ_CAL_PLUS = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M12 12.6v4.8M9.6 15h4.8"/></svg>`;
+  const PJ_WA = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.4c.3 3 2.6 5.5 5.9 6.4l1.3-1.6-2-1-1 .8a5 5 0 0 1-2.2-2.2l.8-1-1-2z" fill="currentColor"/></svg>`;
+
   function buildPoojaiCardHTML(item, lang, opts = {}) {
-    const { isUpcoming = true, featured = false, link = false } = opts;
+    const { isUpcoming = true, featured = false, link = false, spec = false, tokens = [], domId = "", reveal = false, delay = 0 } = opts;
     const L = getPoojaiLabels(lang);
     const title = lang === "en" ? item.titleEn : item.titleTa;
     const day = lang === "en" ? item.dayEn : item.dayTa;
     const engDate = formatEnglishDate(item.date);
     const ribbonText = !isUpcoming ? L.done : featured ? L.next : L.upcoming;
     const ribbonIcon = isUpcoming ? PJ_SVG.diyaSmall() : PJ_SVG.check();
-    const cls = ["poojai-card", "pj-card", isUpcoming ? "" : "pj-done", featured ? "pj-featured" : "", link ? "is-link" : ""]
-      .filter(Boolean).join(" ");
+    const cls = ["poojai-card", "pj-card", isUpcoming ? "" : "pj-done", featured ? "pj-featured" : "", spec ? "pj-spec" : "",
+                 link ? "is-link" : "", reveal ? "pj-reveal" : ""].filter(Boolean).join(" ");
     const tag = link ? "a" : "article";
-    const href = link ? ' href="Poojai.html"' : "";
+    const attrs = (link ? ' href="Poojai.html"' : "") + (domId ? ` id="${domId}"` : "") + (reveal ? ` style="--d:${delay}ms"` : "");
+
+    // extras only on the Poojai page (home page cards stay exactly as they were)
+    const rich = !link;
+    const badge = rich
+      ? isPournami(item)
+        ? `<span class="pj-badge pj-badge-moon">${PJ_MOON()}${lang === "en" ? "Full Moon Poojai" : "பௌர்ணமி பூஜை"}</span>`
+        : `<span class="pj-badge pj-badge-special">${PJ_STAR}${lang === "en" ? "Special Poojai" : "சிறப்பு பூஜை"}</span>`
+      : "";
+
+    let countdown = "";
+    if (spec && isUpcoming && !item.isNote) {
+      const ts = poojaiStart(item);
+      const p = countdownParts(ts - Date.now());
+      const lbl = lang === "en" ? ["Days", "Hours", "Min", "Sec"] : ["நாள்", "மணி", "நிமி", "வினாடி"];
+      countdown = `<div class="pj-countdown" data-ts="${ts}" role="timer" aria-label="${lang === "en" ? "Time left for the poojai" : "பூஜைக்கு மீதமுள்ள நேரம்"}">`
+        + ["d", "h", "m", "s"].map((k, i) => `<div class="pj-cd-box"><b data-u="${k}">${p[k]}</b><small>${lbl[i]}</small></div>`).join("") + "</div>";
+    }
+
+    const canAct = rich && isUpcoming && !item.isNote;
+    const actions = canAct
+      ? `<div class="pj-actions">
+          <button type="button" class="pj-act" data-pj-cal="${poojaisData.indexOf(item)}">${PJ_CAL_PLUS}<span>${lang === "en" ? "Add to Calendar" : "நாட்காட்டியில் சேர்"}</span></button>
+          <a class="pj-act pj-act-wa" href="${esc(shareURL(item, lang))}" target="_blank" rel="noopener noreferrer">${PJ_WA}<span>${lang === "en" ? "Share on WhatsApp" : "WhatsApp-ல் பகிர்"}</span></a>
+        </div>`
+      : "";
+
+    const sparks = spec ? '<i class="pj-spark" style="--x:-7px;--dl:0s"></i><i class="pj-spark" style="--x:3px;--dl:.9s"></i><i class="pj-spark" style="--x:11px;--dl:1.6s"></i>' : "";
+    const fx = spec ? '<span class="pj-glow" aria-hidden="true"></span><span class="pj-shine" aria-hidden="true"><i></i></span>' : "";
 
     return `
-    <${tag} class="${cls}"${href}>
+    <${tag} class="${cls}"${attrs}>
+      ${fx}
       <span class="pj-ribbon">${ribbonIcon}${ribbonText}</span>
       <span class="pj-date-pill">${PJ_SVG.cal("#4a1810")}${engDate}</span>
 
       <div class="pj-title-row">
-        <h4 class="pj-title">${esc(title)}</h4>
-        <span class="pj-diya">${PJ_SVG.diya()}</span>
+        <h4 class="pj-title">${hl(title, tokens)}</h4>
+        <span class="pj-diya">${PJ_SVG.diya()}${sparks}</span>
       </div>
+      ${badge}
+      ${countdown}
 
       <div class="pj-info-bar">
         <span class="pj-info-item">${PJ_SVG.cal("#e8c26b")}<span class="pj-info-text"><span class="pj-info-label">${L.date}:</span> <b class="nw">${engDate}</b></span></span>
@@ -361,9 +715,9 @@ const PJ_SVG = {
 
       <div class="pj-owners">
         <span class="pj-owners-label">${L.owners}:</span>
-        <div class="urumai-chips-wrap">${owners(item, lang)}</div>
+        <div class="urumai-chips-wrap">${owners(item, lang, tokens)}</div>
       </div>
-
+      ${actions}
       ${PJ_SVG.lotus()}
     </${tag}>`;
   }
@@ -390,40 +744,63 @@ const PJ_SVG = {
 
     if (featuredBox) {
       const next = upcoming[0] || sorted[sorted.length - 1]; // after the last date, show the most recent one
-      if (next) featuredBox.innerHTML = buildPoojaiCardHTML(next, lang, { isUpcoming: isUp(next), featured: true });
+      if (next) featuredBox.innerHTML = buildPoojaiCardHTML(next, lang, { isUpcoming: isUp(next), featured: true, spec: true });
+      startCountdown();
     }
 
     if (gridBox) {
       const tokens = searchTokens(searchQuery);
       const q = tokens.length > 0;
-      const found = sorted.filter((item) => matchesSearch(item, tokens));
-      const filtered = found.filter((item) =>
-        activeFilter === "upcoming" ? isUp(item) : activeFilter === "completed" ? !isUp(item) : true);
+      const statusPass = (item) => (activeFilter === "upcoming" ? isUp(item) : activeFilter === "completed" ? !isUp(item) : true);
+      const bySearch = sorted.filter((item) => matchesSearch(item, tokens));
+      const byMonth = activeMonth === "all" ? bySearch : bySearch.filter((item) => monthKey(item) === activeMonth);
+      const filtered = byMonth.filter(statusPass);
 
-      // counts on the filter buttons follow the current search
-      const counts = { all: found.length, upcoming: found.filter(isUp).length, completed: found.filter((i) => !isUp(i)).length };
+      // counts on the status buttons follow search + month; month chips follow search + status
+      const counts = { all: byMonth.length, upcoming: byMonth.filter(isUp).length, completed: byMonth.filter((i) => !isUp(i)).length };
       $$(".filter-btn[data-filter]").forEach((b) => {
         const c = $(".filter-count", b);
         if (c) c.textContent = counts[b.getAttribute("data-filter")] ?? "";
       });
+      renderMonthChips(sorted, bySearch.filter(statusPass), lang);
+      renderOwnerResult(sorted, tokens, lang, isUp);
+
+      $$(".view-btn[data-view]").forEach((b) => {
+        const on = b.getAttribute("data-view") === activeView;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      const hint = $("#poojaiHint");
+      if (hint) hint.hidden = q;
 
       const info = $("#poojaiResultCount");
       if (info) {
         const n = filtered.length;
-        info.textContent = q
+        info.textContent = q || activeMonth !== "all"
           ? lang === "en" ? `${n} poojai${n === 1 ? "" : "s"} found` : `${n} பூஜை விபரங்கள் கண்டறியப்பட்டன`
           : "";
       }
 
-      gridBox.innerHTML = filtered.length
-        ? filtered.map((item) => buildPoojaiCardHTML(item, lang, { isUpcoming: isUp(item) })).join("")
-        : `<p class="empty-poojai-msg">${
+      const reveal = firstGridRender && filtered.length > 0;
+      const optsFor = (item, i) => ({ isUpcoming: isUp(item), tokens, domId: "pj-" + item.date, reveal, delay: (i % 3) * 90 });
+
+      gridBox.classList.toggle("is-timeline", activeView === "timeline");
+      gridBox.innerHTML = !filtered.length
+        ? `<p class="empty-poojai-msg">${
             q
               ? lang === "en"
                 ? `No poojais found for “${esc(searchQuery.trim())}”. Try another name.`
                 : `“${esc(searchQuery.trim())}” க்கான பூஜைகள் எதுவும் இல்லை. வேறு பெயரில் தேடுங்கள்.`
               : lang === "en" ? "No poojais found for this filter." : "இந்த தேர்வில் பூஜைகள் எதுவும் இல்லை."
-          }</p>`;
+          }</p>`
+        : activeView === "timeline"
+          ? buildTimelineHTML(filtered, lang, optsFor)
+          : filtered.map((item, i) => buildPoojaiCardHTML(item, lang, optsFor(item, i))).join("");
+
+      if (reveal) { firstGridRender = false; observeReveals(gridBox); }
+
+      const panel = $("#pjCalPanel");
+      if (panel && panel.getAttribute("data-open") === "true") renderCalendar();
     }
   }
 
@@ -434,6 +811,19 @@ const PJ_SVG = {
     const clear = $("#poojaiSearchClear");
     if (clear) clear.hidden = !searchQuery;
     renderPoojais();
+  }
+
+  /* particles + featured-card animations pause while they are off screen */
+  function initPoojaiFx() {
+    if (!("IntersectionObserver" in window)) return;
+    const watch = (target, host) => {
+      if (!target || !host) return;
+      new IntersectionObserver(([en]) => host.classList.toggle("is-paused", !en.isIntersecting)).observe(target);
+    };
+    const fx = $(".pj-hero-fx");
+    if (fx) watch(fx.parentElement, fx);
+    const feat = $("#featuredUpcomingPoojai");
+    if (feat) watch(feat, feat);
   }
 
   function setPoojaiFilter(btn) {
@@ -609,6 +999,34 @@ const PJ_SVG = {
       return;
     }
 
+    const mc = t.closest(".month-chip[data-month]");
+    if (mc) {
+      activeMonth = mc.getAttribute("data-month") || "all";
+      const wrap = mc.parentElement;
+      if (wrap) wrap.scrollTo({ left: mc.offsetLeft - (wrap.clientWidth - mc.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
+      renderPoojais();
+      return;
+    }
+
+    const vb = t.closest(".view-btn[data-view]");
+    if (vb) {
+      activeView = vb.getAttribute("data-view") === "timeline" ? "timeline" : "grid";
+      store.set("templePoojaiView", activeView);
+      renderPoojais();
+      return;
+    }
+
+    if (t.closest("#pjCalToggle")) { toggleCalendar(); return; }
+
+    const cn = t.closest("[data-cal]");
+    if (cn) { navCalendar(parseInt(cn.getAttribute("data-cal"), 10) || 0); return; }
+
+    const go = t.closest("[data-go]");
+    if (go) { goToPoojai(go.getAttribute("data-go")); return; }
+
+    const ics = t.closest("[data-pj-cal]");
+    if (ics) { addToCalendar(parseInt(ics.getAttribute("data-pj-cal"), 10)); return; }
+
     const gf = t.closest(".gallery-filter-btn");
     if (gf) {
       galleryFilter = gf.getAttribute("data-filter") || "all";
@@ -631,7 +1049,13 @@ const PJ_SVG = {
 
   document.addEventListener("input", (e) => {
     const t = e.target;
-    if (t instanceof Element && t.id === "poojaiSearch") setPoojaiSearch(t.value);
+    if (t instanceof Element && t.id === "poojaiSearch") {
+      const v = t.value;
+      const clear = $("#poojaiSearchClear");
+      if (clear) clear.hidden = !v;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => setPoojaiSearch(v), 90); // wait a beat so typing stays smooth
+    }
   });
 
   document.addEventListener("keydown", (e) => {
@@ -649,6 +1073,8 @@ const PJ_SVG = {
     initBusImages();
     renderAll();
     renderGallery();
+    initPoojaiFx();
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) startCountdown(); });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
