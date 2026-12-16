@@ -5289,25 +5289,6 @@ html.ab-js .ab-step.ab-rev.in { transform: none; }
 .ab-card h3 { margin-bottom: 8px; font-family: var(--font-ta); font-size: clamp(17px, 2vw, 20px); line-height: 1.45; color: var(--gold-hi); }
 .ab-card p { font-family: var(--font-ta); font-size: 15px; line-height: 1.85; color: var(--cream); }
 .ab-card p + p { margin-top: 10px; }
-.ab-more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.4s ease, visibility 0s linear 0.4s; }
-.ab-more > div { overflow: hidden; }
-.ab-more.open { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.4s ease, visibility 0s; }
-.ab-more > div > p:first-child { margin-top: 10px; }
-.ab-more-btn {
-  margin-top: 12px;
-  min-height: 40px;
-  padding: 7px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--gold-line);
-  background: rgba(232, 194, 107, 0.08);
-  color: var(--gold-hi);
-  font-family: var(--font-ta);
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-.ab-more-btn:hover { background: rgba(232, 194, 107, 0.2); }
 
 /* ---------- 5. facts strip ---------- */
 .ab-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
