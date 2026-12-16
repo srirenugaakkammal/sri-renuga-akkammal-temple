@@ -32,6 +32,8 @@
     puliampatti: { en: "Puliampatti", ta: "புளியம்பட்டி" },
   };
   const stopName = (id) => STOP[id][lang()];
+  const FROM_TA = { dindigul: "திண்டுக்கல்லிலிருந்து", karur: "கரூரிலிருந்து", vedasandur: "வேடசந்தூரிலிருந்து", puliampatti: "புளியம்பட்டியிலிருந்து" };
+  const comingFrom = (id) => (lang() === "en" ? `Coming from ${STOP[id].en}` : `${FROM_TA[id]} வருகிறது`);
 
   /* ---------------- bus data (bus | time per stop, "-" = does not stop) ---------------- */
   const rows = (txt) =>
@@ -281,12 +283,13 @@ TNSTC TOWN|-|8.50 PM|9.00 PM|9.30 PM`),
       if (!f) return "";
       const diff = f.min - now;
       const when = nx.today ? inText(diff) : T("tomorrow", "நாளை");
-      const second = nx.second ? `<span class="cx-next-2">${T("Then", "அடுத்து")}: ${fmt(nx.second.min)}</span>` : "";
+      const second = nx.second ? `<span class="cx-next-2">${T("Then", "அடுத்து")}: <b>${fmt(nx.second.min)}</b> · ${nx.second.bus}</span>` : "";
       return `<div class="cx-next-card${nx.today && diff <= 30 ? " soon" : ""}">
         <span class="cx-next-to">${lang() === "en" ? `Towards <b>${stopName(it.to)}</b>` : `<b>${stopName(it.to)}</b> நோக்கி`}</span>
+        <span class="cx-next-from">${comingFrom(d.from)}</span>
+        <span class="cx-next-bus">${f.bus}</span>
         <span class="cx-next-time">${fmt(f.min)}</span>
         <span class="cx-next-in">${when}</span>
-        <span class="cx-next-bus">${f.bus}</span>
         ${second}
       </div>`;
     }).join("");
@@ -387,7 +390,7 @@ TNSTC TOWN|-|8.50 PM|9.00 PM|9.30 PM`),
     const head = d.cols.map((c) => `<th class="${c === "koombur" ? "kcol" : ""}">${stopName(c)}${c === "koombur" && d.derived ? " ~" : ""}</th>`).join("");
     const body = d.trips.map((tr, i) => {
       const km = toMin(tr.t[d.kIdx]);
-      const cls = i === nextRow ? "next" : km !== null && km < now ? "past" : "";
+      const cls = i === nextRow ? "next" : km === null || km < now ? "past" : "";
       return `<tr class="${cls}"><th scope="row">${tr.bus}${i === nextRow ? `<em>${T("Next", "அடுத்தது")}</em>` : ""}</th>${tr.t.map((x, c) => `<td class="${d.cols[c] === "koombur" ? "kcol" : ""}">${x || "—"}</td>`).join("")}</tr>`;
     }).join("");
     box.innerHTML = `
@@ -402,7 +405,7 @@ TNSTC TOWN|-|8.50 PM|9.00 PM|9.30 PM`),
         </table>
       </div>
       <div class="cx-tt-foot">
-        <p class="cx-fine">${d.derived ? T("~ Koombur time is approximate (Esanatham time ± 10 min). ", "~ கூம்பூர் நேரம் தோராயமானது (ஈசநத்தம் நேரம் ± 10 நிமிடம்). ") : ""}${T("Times are from the temple's bus chart. Please confirm with the bus conductor if needed.", "நேரங்கள் கோவிலின் பேருந்து அட்டவணையிலிருந்து எடுக்கப்பட்டவை. தேவைப்பட்டால் நடத்துநரிடம் உறுதிப்படுத்திக் கொள்ளவும்.")}</p>
+        <p class="cx-fine">${d.derived ? T("~ Koombur time is approximate (Esanatham time ± 10 min). ", "~ கூம்பூர் நேரம் தோராயமானது (ஈசநத்தம் நேரம் ± 10 நிமிடம்). ") : ""}${T("Faded rows have already passed Koombur or do not stop at Koombur. ", "மங்கலாக உள்ள வரிசைகள்: கூம்பூரைக் கடந்துவிட்ட அல்லது கூம்பூர் வழி செல்லாத பேருந்துகள். ")}${T("Times are from the temple's bus chart. Please confirm with the bus conductor if needed.", "நேரங்கள் கோவிலின் பேருந்து அட்டவணையிலிருந்து எடுக்கப்பட்டவை. தேவைப்பட்டால் நடத்துநரிடம் உறுதிப்படுத்திக் கொள்ளவும்.")}</p>
         <button type="button" class="zoom-chart-btn" data-chart-src="${d.chart}" data-chart-title="${stopName(d.from)} → ${stopName(d.to)}">${T("Original chart", "மூல அட்டவணை")}</button>
       </div>`;
     if (scrollToNext) {
