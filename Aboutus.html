@@ -2,10 +2,7 @@
 <html lang="ta">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>About Us | Sri Renuga Akkammal Temple</title>
     <meta
       name="description"
@@ -20,21 +17,11 @@
       property="og:description"
       content="History of Sri Renuga Akkammal Temple, Kondamanayakkanpatti – the Kuladeivam temple of the Galiyar Kulam (Thaloori Gotram) – and the families who worship here."
     />
-    <meta
-      property="og:url"
-      content="https://srirenugaakkammal.in/Aboutus.html"
-    />
-    <meta
-      property="og:image"
-      content="https://srirenugaakkammal.inimages/Sri%20Renuga%20Akkammal%20Logo.png"
-    />
+    <meta property="og:url" content="https://srirenugaakkammal.in/Aboutus.html" />
+    <meta property="og:image" content="https://srirenugaakkammal.in/images/Sri%20Renuga%20Akkammal%20Logo.png" />
     <meta property="og:locale" content="ta_IN" />
     <meta property="og:locale:alternate" content="en_IN" />
-    <link
-      rel="icon"
-      type="image/png"
-      href="images/Sri%20Renuga%20Akkammal%20Logo%20BG%20512%20px.png"
-    />
+    <link rel="icon" type="image/png" href="images/Sri%20Renuga%20Akkammal%20Logo%20BG%20512%20px.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -42,196 +29,249 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
     />
     <link rel="stylesheet" href="Style.css?v=3.0" />
+    <link rel="stylesheet" href="About.css?v=1.0" />
   </head>
   <body>
+    <!-- shared gold lotus (used by every divider) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="abLotusG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffe7a8" />
+          <stop offset="1" stop-color="#c9993f" />
+        </linearGradient>
+      </defs>
+      <symbol id="abLotus" viewBox="0 0 48 28">
+        <g fill="url(#abLotusG)">
+          <path d="M24 2c4.4 7 4.4 15 0 22-4.4-7-4.4-15 0-22z" />
+          <path d="M24 24C16 22.5 10.500 17 9 9c7 1 12.500 6.500 15 15z" opacity=".9" />
+          <path d="M24 24c8-1.500 13.500-7 15-15-7 1-12.500 6.500-15 15z" opacity=".9" />
+          <path d="M24 24C14 25.500 6 22.500 2 16.500c7-2 16 .500 22 7.500z" opacity=".7" />
+          <path d="M24 24c10 1.500 18-1.500 22-7.500-7-2-16 .500-22 7.500z" opacity=".7" />
+        </g>
+        <circle cx="24" cy="26" r="1.400" fill="#ffe7a8" />
+      </symbol>
+    </svg>
+
     <div id="header-placeholder"></div>
 
-    <main id="main">
-      <!-- Page Intro Header -->
-      <section class="about-page-hero">
+    <main id="main" class="ab-page">
+      <!-- ============ 1. HERO ============ -->
+      <section class="ab-hero" id="top">
+        <div class="pj-hero-fx" aria-hidden="true">
+          <svg class="pj-gopuram" viewBox="0 0 200 262" aria-hidden="true" focusable="false"><defs><linearGradient id="pjGop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset="1" stop-color="#b8862e"/></linearGradient></defs><g fill="url(#pjGop)"><path d="M20 262H180L176 246H24Z"/><rect x="40" y="206" width="120" height="40"/><path d="M40.0 206 H160.0 V202 H156.0 L152.0 182 H48.0 L44.0 202 H40.0Z"/><rect x="65.9" y="189" width="6" height="9" rx="3" fill="#2a050c" opacity=".38"/><rect x="97.0" y="189" width="6" height="9" rx="3" fill="#2a050c" opacity=".38"/><rect x="128.1" y="189" width="6" height="9" rx="3" fill="#2a050c" opacity=".38"/><path d="M47.0 182 H153.0 V178 H149.0 L145.0 158 H55.0 L51.0 178 H47.0Z"/><rect x="69.8" y="165" width="6" height="9" rx="3" fill="#2a050c" opacity=".38"/><rect x="97.0" y="165" width="6" height="9" rx="3" fill="#2a050c" opacity=".38"/><rect x="124.2" y="165" width="6" height="9" rx="3" fill="#2a050c" opacity=".38"/><path d="M54.0 158 H146.0 V154 H142.0 L138.0 134 H62.0 L58.0 154 H54.0Z"/><rect x="73.7" y="141" width="6" height="9" rx="3" fill="#2a050c" opacity=".38"/><rect x="97.0" y="141" width="6" height="9" rx="3" fill="#2a050c" opacity=".38"/><rect x="120.3" y="141" width="6" height="9" rx="3" fill="#2a050c" opacity=".38"/><path d="M61.0 134 H139.0 V130 H135.0 L131.0 110 H69.0 L65.0 130 H61.0Z"/><rect x="77.6" y="117" width="6" height="9" rx="3" fill="#2a050c" opacity=".38"/><rect x="97.0" y="117" width="6" height="9" rx="3" fill="#2a050c" opacity=".38"/><rect x="116.4" y="117" width="6" height="9" rx="3" fill="#2a050c" opacity=".38"/><path d="M68.0 110 H132.0 V106 H128.0 L124.0 86 H76.0 L72.0 106 H68.0Z"/><rect x="81.4" y="93" width="6" height="9" rx="3" fill="#2a050c" opacity=".38"/><rect x="97.0" y="93" width="6" height="9" rx="3" fill="#2a050c" opacity=".38"/><rect x="112.6" y="93" width="6" height="9" rx="3" fill="#2a050c" opacity=".38"/><path d="M75.0 86 H125.0 V82 H121.0 L117.0 62 H83.0 L79.0 82 H75.0Z"/><rect x="88.9" y="69" width="6" height="9" rx="3" fill="#2a050c" opacity=".38"/><rect x="105.1" y="69" width="6" height="9" rx="3" fill="#2a050c" opacity=".38"/><path d="M82.0 62 H118.0 V58 H114.0 L110.0 38 H90.0 L86.0 58 H82.0Z"/><rect x="91.6" y="45" width="6" height="9" rx="3" fill="#2a050c" opacity=".38"/><rect x="102.4" y="45" width="6" height="9" rx="3" fill="#2a050c" opacity=".38"/><path d="M86 40 Q100 22 114 40Z"/><path d="M100 8 C104 16 104 22 100 26 C96 22 96 16 100 8Z"/><path d="M90 20 c2 4 2 7 0 9 c-2-2-2-5 0-9z"/><path d="M110 20 c2 4 2 7 0 9 c-2-2-2-5 0-9z"/></g><path d="M88 246 V228 a12 12 0 0 1 24 0 V246Z" fill="#2a050c" opacity=".5"/></svg>
+          <i style="--x:8%;--s:5px;--t:11s;--dl:-2s;--dx:14px"></i><i style="--x:18%;--s:4px;--t:14s;--dl:-7s;--dx:-18px"></i><i style="--x:29%;--s:6px;--t:12s;--dl:-4s;--dx:22px"></i><i style="--x:41%;--s:4px;--t:15s;--dl:-10s;--dx:-12px"></i><i style="--x:53%;--s:5px;--t:10s;--dl:-1s;--dx:16px"></i><i style="--x:64%;--s:3px;--t:13s;--dl:-6s;--dx:-20px"></i><i style="--x:74%;--s:6px;--t:16s;--dl:-12s;--dx:12px"></i><i style="--x:83%;--s:4px;--t:11s;--dl:-5s;--dx:-14px"></i><i style="--x:91%;--s:5px;--t:14s;--dl:-9s;--dx:18px"></i><i style="--x:35%;--s:3px;--t:17s;--dl:-14s;--dx:10px"></i>
+        </div>
         <div class="container">
-          <span
-            class="about-hero-badge"
-            data-en="SACRED HERITAGE &amp; UNITY"
-            data-ta="புனித வரலாறு &amp; ஒற்றுமை"
-            >SACRED HERITAGE &amp; UNITY</span
-          >
-          <h1
-            data-en="About Sri Renuga Akkammal Temple"
-            data-ta="ஸ்ரீ ரேணுகா அக்கம்மாள் திருக்கோவில் வரலாறு"
-          >
-            About Sri Renuga Akkammal Temple
-          </h1>
-          <h4
-            data-en="Family deity (Kula Deivam) of the Galiyar Kulam (Thaloori Gotram)"
-            data-ta="காலியார் குல (தாளூரி கோத்திரம்) குலதெய்வம்"
-          >
-            Family deity (Kula Deivam) of the Galiyar Kulam (Thaloori Gotram)
-          </h4>
-          <p
-            class="temple-address-pill"
-            data-en="Kondamanayakkanpatti, Dindigul - 624 706."
-            data-ta="கொண்டமநாயக்கன்பட்டி, திண்டுக்கல் - 624 706."
-          >
-            Kondamanayakkanpatti, Dindigul - 624 706.
-          </p>
+          <span class="ab-eyebrow" data-en="SACRED HERITAGE &amp; UNITY" data-ta="புனித வரலாறு &amp; ஒற்றுமை">SACRED HERITAGE &amp; UNITY</span>
+          <h1 data-en="Sri Renuga Akkammal Temple" data-ta="ஸ்ரீ ரேணுகா அக்கம்மாள் திருக்கோவில்">Sri Renuga Akkammal Temple</h1>
+          <p class="ab-sub" data-en="Galiyar Kulam • Kuladeivam" data-ta="காலியார் குலம் • குலதெய்வம்">Galiyar Kulam • Kuladeivam</p>
+
+          <div class="ab-chips">
+            <div class="ab-chip">
+              <small data-en="Family Deity" data-ta="குலதெய்வம்">Family Deity</small>
+              <strong data-en="Sri Renuga Akkammal" data-ta="ஸ்ரீ ரேணுகா அக்கம்மாள்">Sri Renuga Akkammal</strong>
+            </div>
+            <div class="ab-chip">
+              <small data-en="Gotram" data-ta="கோத்திரம்">Gotram</small>
+              <strong data-en="Thaloori" data-ta="தாளூரி">Thaloori</strong>
+            </div>
+            <div class="ab-chip">
+              <small data-en="Village" data-ta="ஊர்">Village</small>
+              <strong data-en="Kondamanayakkanpatti" data-ta="கொண்டமநாயக்கன்பட்டி">Kondamanayakkanpatti</strong>
+            </div>
+            <div class="ab-chip">
+              <small data-en="Taluk / District" data-ta="தாலுகா / மாவட்டம்">Taluk / District</small>
+              <strong data-en="Guziliamparai · Dindigul" data-ta="குஜிலியம்பாறை · திண்டுக்கல்">Guziliamparai · Dindigul</strong>
+            </div>
+          </div>
+
+          <div class="ab-actions">
+            <a class="btn-gold" href="#history" data-en="Read the History" data-ta="வரலாறு படிக்க">Read the History</a>
+            <a class="btn-outline" href="#families" data-en="Families" data-ta="குடும்பங்கள்">Families</a>
+          </div>
         </div>
       </section>
 
-      <!-- 1st Section: Temple Image 1 & God Image 1 -->
-      <section class="visual-showcase-section">
-        <div class="container">
-          <div class="showcase-grid">
-            <div class="showcase-card">
-              <div class="showcase-img-wrap">
-                <img
-                  src="images/Kondamanayyakanpatti name board.jpeg"
-                  alt="Kondamanayakkanpatti village name board"
-                  fetchpriority="high"
-                  decoding="async"
-                />
-              </div>
-              <div class="showcase-caption">
-                <span
-                  class="showcase-badge"
-                  data-en="TEMPLE LOCATION"
-                  data-ta="திருக்கோவில் அமைவிடம்"
-                  >TEMPLE LOCATION</span
-                >
-                <h3
-                  data-en="Sri Renuga Akkammal Temple"
-                  data-ta="ஸ்ரீ ரேணுகா அக்கம்மாள் திருக்கோவில் அமைவிடம்"
-                >
-                  Sri Renuga Akkammal Temple
-                </h3>
-                <p
-                  data-en="The Sri Renuga Akkammal Temple, belonging to the Galiyar Kulam, is located in Kondamanayakkanpatti."
-                  data-ta="கொண்டமநாயக்கன்பட்டில் அமைந்துள்ளது காலியார் குல ஸ்ரீ ரேணுகா அக்கம்மாள் திருக்கோவில்."
-                >
-                  The Sri Renuga Akkammal Temple, belonging to the Galiyar
-                  Kulam, is located in Kondamanayakkanpatti.
-                </p>
-              </div>
-            </div>
+      <div class="ab-div" aria-hidden="true"><div class="gold-divider"><span></span><svg viewBox="0 0 48 28"><use href="#abLotus" /></svg><span></span></div></div>
 
-            <div class="showcase-card">
-              <div class="showcase-img-wrap">
-                <img
-                  src="images/Sri Renuga Akkammal Image.png"
-                  alt="Sri Renuga Akkammal deity"
-                  loading="lazy"
-                  decoding="async"
-                />
+      <!-- ============ 2. KOVIL PHOTO : DAY / NIGHT ============ -->
+      <section class="ab-sec ab-band-b" id="temple">
+        <div class="container">
+          <div class="ab-photo-grid">
+            <figure class="ab-photo ab-rev">
+              <div class="ab-frame">
+                <div class="ab-slider" id="abSlider" data-no-page-swipe>
+                  <img class="ab-img-day" src="images/Sri Renuga Akkammal Temple Day View.jpeg" alt="Sri Renuga Akkammal Temple – day view" width="1433" height="1098" decoding="async" fetchpriority="high" draggable="false" />
+                  <img class="ab-img-night" src="images/Sri Renuga Akkammal Temple Night View.png" alt="Sri Renuga Akkammal Temple – night view" width="1433" height="1098" loading="lazy" decoding="async" draggable="false" />
+                  <span class="ab-tag ab-tag-day" data-en="☀️ Day View" data-ta="☀️ பகல் தோற்றம்">☀️ Day View</span>
+                  <span class="ab-tag ab-tag-night" data-en="🌙 Night View" data-ta="🌙 இரவு தோற்றம்">🌙 Night View</span>
+                  <div class="ab-handle" role="slider" tabindex="0" aria-label="Day / Night view" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+                    <span class="ab-knob" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    </span>
+                  </div>
+                </div>
               </div>
-              <div class="showcase-caption">
-                <span
-                  class="showcase-badge"
-                  data-en="GALIYAR KULADEIVAM"
-                  data-ta="காலியார் குலதெய்வம்"
-                  >GALIYAR KULADEIVAM</span
-                >
-                <h3
-                  data-en="Sri Renuga Akkammal"
-                  data-ta="ஸ்ரீ ரேணுகா அக்கம்மாள்"
-                >
-                  Sri Renuga Akkammal
-                </h3>
-                <p
-                  data-en="A family deity (kuladeivam) who bestows grace, peace, prosperity, and protection upon devotees."
-                  data-ta="பக்தர்களுக்கு அருள், அமைதி, வளம் மற்றும் பாதுகாப்பை வழங்கும் குலதெய்வம்."
-                >
-                  A family deity (kuladeivam) who bestows grace, peace,
-                  prosperity, and protection upon devotees.
-                </p>
-              </div>
+              <figcaption data-en="Drag the golden handle – Day ↔ Night" data-ta="தங்கக் கைப்பிடியை இழுங்கள் – பகல் ↔ இரவு">Drag the golden handle – Day ↔ Night</figcaption>
+            </figure>
+
+            <div class="ab-photo-text ab-rev" style="--d: 120ms">
+              <span class="ab-eyebrow" data-en="TEMPLE LOCATION" data-ta="திருக்கோவில் அமைவிடம்">TEMPLE LOCATION</span>
+              <h2 data-en="The Identity of Our Village" data-ta="ஊரின் அடையாளம்">The Identity of Our Village</h2>
+              <p
+                data-en="The Sri Renuga Akkammal Temple, belonging to the Galiyar Kulam, is located in Kondamanayakkanpatti."
+                data-ta="கொண்டமநாயக்கன்பட்டில் அமைந்துள்ளது காலியார் குல ஸ்ரீ ரேணுகா அக்கம்மாள் திருக்கோவில்."
+              >
+                The Sri Renuga Akkammal Temple, belonging to the Galiyar Kulam, is located in Kondamanayakkanpatti.
+              </p>
+              <p
+                data-en="A family deity (kuladeivam) who bestows grace, peace, prosperity, and protection upon devotees."
+                data-ta="பக்தர்களுக்கு அருள், அமைதி, வளம் மற்றும் பாதுகாப்பை வழங்கும் குலதெய்வம்."
+              >
+                A family deity (kuladeivam) who bestows grace, peace, prosperity, and protection upon devotees.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 2nd Section: About Temple (Full Tamil & English History) -->
-      <section class="temple-history-section">
+      <div class="ab-div" aria-hidden="true"><div class="gold-divider"><span></span><svg viewBox="0 0 48 28"><use href="#abLotus" /></svg><span></span></div></div>
+
+      <!-- ============ 3. VARALAARU TIMELINE ============ -->
+      <section class="ab-sec ab-band-c" id="history">
         <div class="container">
-          <div class="history-header-box">
-            <span
-              class="temple-chronicle-badge"
-              data-en="TEMPLE CHRONICLE"
-              data-ta="கோவில் வரலாற்று பதிவுகள்"
-              >TEMPLE CHRONICLE</span
-            >
-            <h2
-              data-en="History of Sri Renuga Akkammal Temple"
-              data-ta="ஸ்ரீ ரேணுகா அக்கம்மாள் திருக்கோவில் வரலாறு"
-            >
-              History of Sri Renuga Akkammal Temple
-            </h2>
+          <div class="ab-head ab-rev">
+            <span class="ab-eyebrow" data-en="TEMPLE CHRONICLE" data-ta="கோவில் வரலாற்று பதிவுகள்">TEMPLE CHRONICLE</span>
+            <h2 data-en="History of Sri Renuga Akkammal Temple" data-ta="ஸ்ரீ ரேணுகா அக்கம்மாள் திருக்கோவில் வரலாறு">History of Sri Renuga Akkammal Temple</h2>
           </div>
 
-          <div class="history-timeline" id="templeHistoryContainer">
-            <!-- Populated dynamically in English & Tamil -->
-          </div>
-        </div>
-      </section>
-
-      <!-- 3rd Section: Families Belonging to This Temple (Line-by-line Separate Cards) -->
-      <section class="families-section temple-families-bg">
-        <div class="container">
-          <div class="section-header">
-            <span
-              class="section-subtitle"
-              data-en="TEMPLE DEVOTEE FAMILIES"
-              data-ta="கோவில் குடும்பங்கள்"
-              >TEMPLE DEVOTEE FAMILIES</span
-            >
-            <h2
-              data-en="Families belonging to the Galiyar Kulam"
-              data-ta="இந்த கோவிலுக்கு சேர்ந்த காலியார் குல குடும்பங்கள்"
-            >
-              Families belonging to the Galiyar Kulam associated with this
-              temple
-            </h2>
+          <blockquote class="ab-quote ab-rev">
+            <span class="ab-quote-mark" aria-hidden="true">“</span>
             <p
+              data-en="Where the family deity's grace dwells, the family flourishes – and where the village stands united, the temple shines."
+              data-ta="குலதெய்வத்தின் அருள் இருந்தால் குலம் தழைக்கும்; ஊர் ஒற்றுமையாக இருந்தால் கோவில் சிறக்கும்."
+            >
+              Where the family deity's grace dwells, the family flourishes – and where the village stands united, the temple shines.
+            </p>
+          </blockquote>
+
+          <div class="ab-tl" id="abTL">
+            <div class="ab-tl-line" aria-hidden="true"><div class="ab-tl-fill"></div></div>
+            <div class="ab-tl-steps" id="abTLSteps"><!-- rendered by About.js --></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="ab-div" aria-hidden="true"><div class="gold-divider"><span></span><svg viewBox="0 0 48 28"><use href="#abLotus" /></svg><span></span></div></div>
+
+      <!-- ============ 4. KOVIL FACTS STRIP ============ -->
+      <section class="ab-sec ab-band-d" id="facts">
+        <div class="container">
+          <div class="ab-facts">
+            <div class="ab-fact ab-rev" style="--d: 0ms">
+              <span class="ab-fact-ico" aria-hidden="true">🏘️</span>
+              <div><small data-en="Village" data-ta="ஊர்">Village</small><strong data-en="Kondamanayakkanpatti" data-ta="கொண்டமநாயக்கன்பட்டி">Kondamanayakkanpatti</strong></div>
+            </div>
+            <div class="ab-fact ab-rev" style="--d: 90ms">
+              <span class="ab-fact-ico" aria-hidden="true">🏛️</span>
+              <div><small data-en="Taluk" data-ta="தாலுகா">Taluk</small><strong data-en="Guziliamparai" data-ta="குஜிலியம்பாறை">Guziliamparai</strong></div>
+            </div>
+            <div class="ab-fact ab-rev" style="--d: 180ms">
+              <span class="ab-fact-ico" aria-hidden="true">🗺️</span>
+              <div><small data-en="District" data-ta="மாவட்டம்">District</small><strong data-en="Dindigul" data-ta="திண்டுக்கல்">Dindigul</strong></div>
+            </div>
+            <div class="ab-fact ab-rev" style="--d: 270ms">
+              <span class="ab-fact-ico" aria-hidden="true">📮</span>
+              <div><small data-en="Pincode" data-ta="அஞ்சல் குறியீடு">Pincode</small><strong>624 706</strong></div>
+            </div>
+          </div>
+          <div class="ab-center ab-rev">
+            <a class="btn-gold" href="Poojai.html" data-en="View Poojai Dates" data-ta="பூஜை தேதிகள் பார்">View Poojai Dates</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="ab-div" aria-hidden="true"><div class="gold-divider"><span></span><svg viewBox="0 0 48 28"><use href="#abLotus" /></svg><span></span></div></div>
+
+      <!-- ============ 5. FAMILIES ============ -->
+      <section class="ab-sec ab-band-e" id="families">
+        <div class="container">
+          <div class="ab-head ab-rev">
+            <span class="ab-eyebrow" data-en="TEMPLE DEVOTEE FAMILIES" data-ta="கோவில் குடும்பங்கள்">TEMPLE DEVOTEE FAMILIES</span>
+            <h2 data-en="🏛️ Temple Thayadhigal" data-ta="🏛️ கோவில் தாயாதிகள்">🏛️ Temple Thayadhigal</h2>
+            <p class="ab-count"><b id="abCountNum">0</b> <span id="abCountLbl"></span></p>
+            <p
+              class="ab-lead"
               data-en="Families of the Galiyar Kulam associated with the Sri Renuga Akkammal Temple and its ritual traditions."
               data-ta="ஸ்ரீ ரேணுகா அக்கம்மாள் திருக்கோவிலுடனும் பூஜை மரபுகளுடனும் இணைந்துள்ள காலியார் குல குடும்பங்கள்."
             >
-              Families of the Galiyar Kulam associated with the Sri Renuga
-              Akkammal Temple and its ritual traditions.
+              Families of the Galiyar Kulam associated with the Sri Renuga Akkammal Temple and its ritual traditions.
             </p>
           </div>
 
-          <div class="family-line-list" id="templeFamiliesContainer">
-            <!-- Line-by-line separate family cards rendered here -->
+          <div class="ab-tools ab-rev">
+            <label class="ab-search">
+              <span class="ab-search-ico" aria-hidden="true">🔍</span>
+              <input id="abSearch" type="search" inputmode="search" autocomplete="off" spellcheck="false" enterkeyhint="search" data-en="Search a family name…" data-ta="குடும்பப் பெயரைத் தேடுங்கள்…" placeholder="குடும்பப் பெயரைத் தேடுங்கள்…" aria-label="Search family" />
+              <button class="ab-clear" id="abClear" type="button" aria-label="Clear" hidden>✕</button>
+            </label>
+            <div class="ab-letters" id="abLetters" role="group" aria-label="Filter by first letter"><!-- rendered --></div>
+            <p class="ab-status" id="abStatus" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="ab-featured" id="abFeatured"></div>
+          <div class="ab-grid" id="abGrid"></div>
+          <div class="ab-empty" id="abEmpty" hidden></div>
+          <div class="ab-center" id="abMoreBox" hidden>
+            <button class="btn-outline ab-more-families" id="abLoadMore" type="button"></button>
+          </div>
+          <p class="ab-other-note" id="abOtherNote" hidden></p>
+        </div>
+      </section>
+
+      <div class="ab-div" aria-hidden="true"><div class="gold-divider"><span></span><svg viewBox="0 0 48 28"><use href="#abLotus" /></svg><span></span></div></div>
+
+      <section class="ab-sec ab-band-f ab-copper" id="otherFamilies">
+        <div class="container">
+          <div class="ab-head ab-rev">
+            <span class="ab-eyebrow" data-en="VILLAGE COMMUNITY" data-ta="ஊர் சமுதாயம்">VILLAGE COMMUNITY</span>
+            <h2 data-en="🏡 Other Village Families" data-ta="🏡 பிற ஊர் குடும்பங்கள்">🏡 Other Village Families</h2>
+            <p class="ab-count"><b id="abOtherNum">0</b> <span id="abOtherLbl"></span></p>
+            <p
+              class="ab-lead"
+              data-en="Respectful and harmonious village families of Kondamanayakkanpatti."
+              data-ta="கொண்டமநாயக்கன்பட்டியில் வசிக்கும் அன்பான மற்ற குடும்பங்கள்."
+            >
+              Respectful and harmonious village families of Kondamanayakkanpatti.
+            </p>
+          </div>
+          <div class="ab-grid" id="abOtherGrid"></div>
+
+          <div class="ab-wa ab-rev">
+            <p data-en="Don't see your family name? Send us the details." data-ta="உங்கள் குடும்பப் பெயர் இல்லையா? தகவல் அனுப்புங்கள்">Don't see your family name? Send us the details.</p>
+            <a class="ab-btn-wa" id="abWaBtn" href="https://api.whatsapp.com/send" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.4 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /><path d="M9.2 8.6c.3 2.8 2.800 5.300 5.600 5.600l1.200-1.300-2-1-.9.8c-.9-.4-1.700-1.200-2.100-2.100l.8-.9-1-2z" fill="currentColor" /></svg>
+              <span data-en="Send via WhatsApp" data-ta="வாட்ஸ்அப்பில் அனுப்புங்கள்">Send via WhatsApp</span>
+            </a>
           </div>
         </div>
       </section>
 
-      <!-- 4th Section: Other Families Residing in This Village (Line-by-line Separate Cards) -->
-      <section class="families-section village-families-bg">
-        <div class="container">
-          <div class="section-header">
-            <span
-              class="section-subtitle"
-              data-en="VILLAGE COMMUNITY"
-              data-ta="ஊர் சமுதாயம்"
-              >VILLAGE COMMUNITY</span
-            >
-            <h2
-              data-en="Other Families Residing in This Village"
-              data-ta="இந்த ஊரில் வசிக்கும் மற்ற குடும்பங்கள்"
-            >
-              Other Families Residing in This Village
-            </h2>
-            <p
-              data-en="Respectful and harmonious village families of Kondamanayakkanpatti."
-              data-ta="கொண்டமநாயக்கன்பட்டியில் வசிக்கும் அன்பான மற்ற குடும்பங்கள்."
-            >
-              Respectful and harmonious village families of
-              Kondamanayakkanpatti.
-            </p>
-          </div>
+      <div class="ab-div" aria-hidden="true"><div class="gold-divider"><span></span><svg viewBox="0 0 48 28"><use href="#abLotus" /></svg><span></span></div></div>
 
-          <div class="family-line-list" id="otherVillageFamiliesContainer">
-            <!-- Line-by-line separate family cards rendered here -->
+      <!-- ============ 6. CLOSING ============ -->
+      <section class="ab-sec ab-band-g" id="closing">
+        <div class="container">
+          <div class="ab-bless ab-rev">
+            <span class="ab-bless-glow" aria-hidden="true"></span>
+            <div class="ab-bless-diya" aria-hidden="true">🪔</div>
+            <h2 data-en="Om Sri Renuga Akkammal Thunai" data-ta="ஓம் ஸ்ரீ ரேணுகா அக்கம்மாள் துணை">Om Sri Renuga Akkammal Thunai</h2>
+            <p data-en="By the grace of our family deity" data-ta="குலதெய்வத்தின் அருள் என்றும் துணை நிற்கும்">By the grace of our family deity</p>
+          </div>
+          <div class="ab-close-actions ab-rev" style="--d: 120ms">
+            <a class="btn-gold" href="Poojai.html" data-en="Poojai Schedule" data-ta="பூஜை அட்டவணை">Poojai Schedule</a>
+            <a class="btn-outline" href="Contactus.html" data-en="Contact" data-ta="தொடர்புக்கு">Contact</a>
+            <a class="btn-outline" href="Contactus.html#cxHowSection" data-en="How to Reach" data-ta="வரவழி">How to Reach</a>
           </div>
         </div>
       </section>
@@ -241,6 +281,7 @@
 
     <script src="Data.js?v=3.0"></script>
     <script src="Script.js?v=3.0"></script>
+    <script src="About.js?v=1.0"></script>
     <script src="Header-Footer.js?v=3.0"></script>
   </body>
 </html>
