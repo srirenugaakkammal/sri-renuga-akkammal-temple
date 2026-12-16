@@ -8,11 +8,6 @@
 (function () {
   "use strict";
 
-  /* WhatsApp number for "send us your family name", with country code and no +
-     (example: "919876543210"). Left empty, WhatsApp opens and the visitor picks the contact. */
-  const WA_NUMBER = "";
-  const FIRST_PAGE = 12; // families shown before "see more" (Oor Naicker card included)
-
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -58,11 +53,6 @@
       const paras = (lang === "en" ? s.paragraphsEn : s.paragraphsTa) || [];
       const ym = title.match(/20\d\d/);
       const clean = title.replace(/\s*[–-]\s*20\d\d\s*$/, "");
-      const rest = paras.slice(1);
-      const more = rest.length
-        ? `<div class="ab-more" id="abMore${i}"><div>${rest.map((p) => `<p>${esc(p)}</p>`).join("")}</div></div>
-           <button class="ab-more-btn" type="button" aria-expanded="false" aria-controls="abMore${i}" data-more="${i}">${T("Read more ▾", "மேலும் படிக்க ▾")}</button>`
-        : "";
       return `
       <article class="ab-step ab-rev${tlFresh ? "" : " in"}">
         <span class="ab-node" aria-hidden="true">${DIYA}</span>
@@ -73,8 +63,7 @@
             <span class="ab-stepno" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
           </div>
           <h3>${esc(clean)}</h3>
-          <p>${esc(paras[0] || "")}</p>
-          ${more}
+          ${paras.map((p) => `<p>${esc(p)}</p>`).join("")}
         </div>
       </article>`;
     }).join("");
@@ -153,34 +142,16 @@
     return esc(text.slice(0, s)) + "<mark>" + esc(text.slice(s, e)) + "</mark>" + esc(text.slice(e));
   }
 
-  const CROWN = '<svg class="fam-crown" viewBox="0 0 64 48" aria-hidden="true"><defs><linearGradient id="abCr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset="1" stop-color="#c9993f"/></linearGradient></defs><path fill="url(#abCr)" d="M6 38 2 12l14 12L32 4l16 20L62 12 58 38z"/><rect x="6" y="40" width="52" height="6" rx="3" fill="url(#abCr)"/><circle cx="2" cy="12" r="3" fill="#ffe7a8"/><circle cx="32" cy="4" r="3.500" fill="#ffe7a8"/><circle cx="62" cy="12" r="3" fill="#ffe7a8"/></svg>';
-
   function cardHTML(it, qn, cls, delay) {
     const v = view(it);
     const style = delay ? ` style="--d:${delay}ms"` : "";
-    const sub = T("Family", "குடும்பம்");
-    if (it.head) {
-      return `<div class="fam fam-head ${cls}"${style}>${CROWN}
-        <span class="fam-av" aria-hidden="true"><span>${esc(v.initial)}</span></span>
-        ${v.role ? `<span class="fam-role">${esc(v.role)}</span>` : ""}
-        <span class="fam-name">${hl(v.name, qn)}</span><span class="fam-sub">${sub}</span></div>`;
-    }
+    const sub = (v.role ? v.role + " • " : "") + T("Family", "குடும்பம்");
     return `<div class="fam ${cls}"${style}>
       <span class="fam-av" aria-hidden="true"><span>${esc(v.initial)}</span></span>
-      <span class="fam-txt"><span class="fam-name">${hl(v.name, qn)}</span><span class="fam-sub">${sub}</span></span></div>`;
+      <span class="fam-txt"><span class="fam-name">${hl(v.name, qn)}</span><span class="fam-sub">${esc(sub)}</span></span></div>`;
   }
 
-  const st = { q: "", qn: "", letter: "", shown: FIRST_PAGE, countDone: false };
-
-  function waLink(text) {
-    const p = [];
-    if (WA_NUMBER) p.push("phone=" + WA_NUMBER);
-    p.push("text=" + encodeURIComponent(text));
-    return "https://api.whatsapp.com/send?" + p.join("&");
-  }
-  function waText() {
-    return "வணக்கம். ஸ்ரீ ரேணுகா அக்கம்மாள் திருக்கோவில் இணையதளத்தில் எங்கள் குடும்பப் பெயர் இல்லை.\n\nகுடும்பப் பெயர்: " + st.q.trim() + "\nஊர்: \nதொடர்பு எண்: ";
-  }
+  const st = { q: "", qn: "", letter: "", countDone: false };
 
   function renderLetters() {
     const box = $("#abLetters");
@@ -197,35 +168,21 @@
 
   /* mode: "io" first paint (scroll reveal) | "fade" filter change | "keep" language switch */
   function renderFamilies(mode) {
-    const grid = $("#abGrid"), feat = $("#abFeatured");
-    if (!grid || !feat) return;
+    const grid = $("#abGrid");
+    if (!grid) return;
     const filtered = !!(st.qn || st.letter);
     const list = temple.filter((it) =>
       (!st.letter || view(it).initial === st.letter) && (!st.qn || it.key.indexOf(st.qn) > -1));
-    const head = list.find((it) => it.head);
-    const rest = list.filter((it) => !it.head);
-    const limit = filtered ? rest.length : Math.max(0, st.shown - (head ? 1 : 0));
-    const visible = rest.slice(0, limit);
     const cls = mode === "io" ? "ab-rev" : mode === "fade" ? "ab-fade" : "";
 
-    feat.innerHTML = head ? cardHTML(head, st.qn, cls, 0) : "";
-    grid.innerHTML = visible.map((it, i) => cardHTML(it, st.qn, cls, mode === "io" ? (i % 4) * 70 : 0)).join("");
-    if (mode === "io") { observeReveals(feat); observeReveals(grid); }
-
-    const more = $("#abMoreBox"), moreBtn = $("#abLoadMore");
-    const remaining = filtered ? 0 : list.length - (visible.length + (head ? 1 : 0));
-    more.hidden = remaining <= 0;
-    moreBtn.textContent = T(`See more (${remaining})`, `இன்னும் பார் (${remaining})`);
+    grid.innerHTML = list.map((it, i) => cardHTML(it, st.qn, cls, mode === "io" ? (i % 4) * 70 : 0)).join("");
+    if (mode === "io") observeReveals(grid);
 
     const empty = $("#abEmpty");
     empty.hidden = list.length > 0;
-    if (!list.length) {
-      empty.innerHTML = `<p>${T("No matching family found.", "பொருத்தமான குடும்பம் இல்லை.")}</p>
-        <a class="ab-btn-wa" href="${waLink(waText())}" target="_blank" rel="noopener noreferrer">${T("Send your family name on WhatsApp", "குடும்பப் பெயரை வாட்ஸ்அப்பில் அனுப்புங்கள்")}</a>`;
-    }
+    if (!list.length) empty.innerHTML = `<p>${T("No matching family found.", "பொருத்தமான குடும்பம் இல்லை.")}</p>`;
 
-    const status = $("#abStatus");
-    status.textContent = filtered && list.length
+    $("#abStatus").textContent = filtered && list.length
       ? T(`${list.length} of ${temple.length} families`, `${temple.length} குடும்பங்களில் ${list.length} பொருத்தம்`)
       : "";
 
@@ -237,8 +194,6 @@
       note.innerHTML = `${T(`${vMatches} match(es) also in other village families`, `பிற ஊர் குடும்பங்களிலும் ${vMatches} பொருத்தம் உள்ளது`)} – <a href="#otherFamilies">${T("view ↓", "பார் ↓")}</a>`;
     } else note.hidden = true;
 
-    const wa = $("#abWaBtn");
-    if (wa) wa.href = waLink(waText());
     $("#abClear").hidden = !st.q;
     renderVillage(mode === "io" ? "io" : "keep");
   }
@@ -366,35 +321,11 @@
     const t = e.target;
     if (!(t instanceof Element)) return;
 
-    const moreBtn = t.closest(".ab-more-btn");
-    if (moreBtn) {
-      const panel = document.getElementById(moreBtn.getAttribute("aria-controls"));
-      const open = !panel.classList.contains("open");
-      panel.classList.toggle("open", open);
-      moreBtn.setAttribute("aria-expanded", String(open));
-      moreBtn.textContent = open ? T("Show less ▴", "குறைவாகக் காட்டு ▴") : T("Read more ▾", "மேலும் படிக்க ▾");
-      setTimeout(updateTimeline, 420);
-      return;
-    }
-
     const chip = t.closest(".ab-chip-f");
     if (chip) {
       st.letter = chip.getAttribute("data-letter") || "";
       renderLetters();
       renderFamilies("fade");
-      return;
-    }
-
-    if (t.closest("#abLoadMore")) {
-      const grid = $("#abGrid");
-      const before = grid.children.length;
-      st.shown = temple.length;
-      renderFamilies("keep");
-      // only the newly added cards fade up one by one
-      $$(".fam", grid).slice(before).forEach((el, i) => {
-        el.style.setProperty("--d", i * 55 + "ms");
-        el.classList.add("ab-pop");
-      });
       return;
     }
 
