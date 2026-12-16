@@ -44,7 +44,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="Style.css?v=3.0" />
+    <link rel="stylesheet" href="Style.css?v=3.5" />
   </head>
   <body>
     <div id="header-placeholder"></div>
@@ -71,6 +71,8 @@
             Temple address, interactive location map, bus routes via
             Kondamanayakkanpatti & Koombur, and distances from nearby cities.
           </p>
+
+          <div class="cx-actions" id="cxActions"></div>
         </div>
       </section>
 
@@ -127,7 +129,13 @@
         </div>
       </section>
 
-      <section class="bus-routes-section">
+      <section class="cx-section" id="cxHowSection">
+        <div class="container">
+          <div id="cxHow"></div>
+        </div>
+      </section>
+
+      <section class="bus-routes-section" id="cxTimetableSection">
         <div class="container">
           <div class="section-header">
             <span
@@ -137,236 +145,14 @@
               >BUS TIMINGS & STOPS</span
             >
             <h2
-              data-en="Bus Routes to Reach the Temple"
-              data-ta="கோவிலுக்கு வரும் பேருந்து வழித்தடங்கள்"
+              data-en="Bus Timetable"
+              data-ta="பேருந்து நேர அட்டவணை"
             >
-              Bus Routes to Reach the Temple
+              Bus Timetable
             </h2>
           </div>
 
-          <div class="bus-routes-grid">
-            <div class="bus-route-card">
-              <div class="bus-route-header">
-                <span
-                  class="bus-badge"
-                  data-en="ROUTE 01"
-                  data-ta="வழித்தடம் 01"
-                  >ROUTE 01</span
-                >
-                <h3
-                  data-en="Vedasandur to Puliampatti Buses"
-                  data-ta="வேடசந்தூர் - புளியம்பட்டி பேருந்துகள்"
-                >
-                  Vedasandur to Puliampatti Buses
-                </h3>
-              </div>
-
-              <div class="bus-meta-boxes">
-                <div class="bus-meta-pill">
-                  <span data-en="Bus Stop" data-ta="பேருந்து நிறுத்தம்"
-                    >Bus Stop</span
-                  >
-                  <strong
-                    data-en="Kondamanayakkanpatti"
-                    data-ta="கொண்டமநாயக்கன்பட்டி"
-                    >Kondamanayakkanpatti</strong
-                  >
-                </div>
-                <div class="bus-meta-pill">
-                  <span data-en="Route" data-ta="வழி">Route</span>
-                  <strong
-                    data-en="Vedasandur ↔ Puliampatti"
-                    data-ta="வேடசந்தூர் ↔ புளியம்பட்டி"
-                    >Vedasandur ↔ Puliampatti</strong
-                  >
-                </div>
-              </div>
-
-              <div class="bus-timing-img-box">
-                <div class="bus-img-top-bar">
-                  <p
-                    class="img-caption-label"
-                    data-en="🚌 Vedasandur – Puliampatti and Puliampatti - Vedasandur Bus Timings Chart"
-                    data-ta="🚌 வேடசந்தூர் – புளியம்பட்டி மற்றும் புளியம்பட்டி - வேடசந்தூர் பேருந்து நேர அட்டவணை"
-                  >
-                    🚌 Vedasandur – Puliampatti and Puliampatti - Vedasandur Bus
-                    Timings Chart
-                  </p>
-                  <button
-                    type="button"
-                    class="zoom-chart-btn"
-                    data-chart-src="images/Kondamanayakkanpatti to Vedasandur bus timings .jpg"
-                    data-chart-title="🚌 Vedasandur – Puliampatti Bus Timings"
-                    data-en="🔍 Full View"
-                    data-ta="🔍 பெரிதாக்கி பார்க்க"
-                  >
-                    🔍 Full View
-                  </button>
-                </div>
-                <img
-                  src="images/Kondamanayakkanpatti to Vedasandur bus timings .jpg"
-                  alt="Vedasandur to Puliampatti Bus Timings"
-                  class="bus-timing-img full-chart-img"
-                  data-chart-src="images/Kondamanayakkanpatti to Vedasandur bus timings .jpg"
-                  data-chart-title="Vedasandur to Puliampatti Bus Timings"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div class="bus-img-fallback">
-                  <span
-                    data-en="Add Bus Timings Image: images/Vedasandur-puliampatti-bus-timings.jpg"
-                    data-ta="பேருந்து நேரப் படத்தை இணைக்கவும்: images/Vedasandur-puliampatti-bus-timings.jpg"
-                    >Add Bus Timings Image:
-                    images/Vedasandur-puliampatti-bus-timings.jpg</span
-                  >
-                </div>
-              </div>
-            </div>
-
-            <div class="bus-route-card">
-              <div class="bus-route-header">
-                <span
-                  class="bus-badge"
-                  data-en="ROUTE 02"
-                  data-ta="வழித்தடம் 02"
-                  >ROUTE 02</span
-                >
-                <h3
-                  data-en="Dindigul ↔ Karur Buses (Via Esanatham)"
-                  data-ta="திண்டுக்கல் ↔ கரூர் பேருந்துகள் (ஈசநத்தம் வழி)"
-                >
-                  Dindigul ↔ Karur Buses (Via Esanatham)
-                </h3>
-              </div>
-
-              <div
-                class="bus-frequency-banner"
-                data-en="⏱️ Buses are available once every 1 hour on this route (Dindigul to Karur & Karur to Dindigul via Esanatham)."
-                data-ta="⏱️ இந்த வழியில் 1 மணி நேரத்திற்கு ஒரு முறை பேருந்துகள் உள்ளது (திண்டுக்கல் - கரூர் & கரூர் - திண்டுக்கல், ஈசநத்தம் வழி)."
-              >
-                ⏱️ Buses are available once every 1 hour on this route (Dindigul
-                to Karur & Karur to Dindigul via Esanatham).
-              </div>
-
-              <div class="bus-meta-boxes">
-                <div class="bus-meta-pill">
-                  <span data-en="Bus Stop" data-ta="பேருந்து நிறுத்தம்"
-                    >Bus Stop</span
-                  >
-                  <strong data-en="Koombur" data-ta="கூம்பூர்">Koombur</strong>
-                </div>
-                <div class="bus-meta-pill">
-                  <span data-en="Temple Distance" data-ta="கோவில் தொலைவு"
-                    >Temple Distance</span
-                  >
-                  <strong
-                    data-en="5 km East from Koombur"
-                    data-ta="கூம்பூரிலிருந்து கிழக்கே 5 கி.மீ"
-                    >5 km East from Koombur</strong
-                  >
-                </div>
-              </div>
-
-              <div class="bus-timing-img-box">
-                <div
-                  class="bus-route-note"
-                  data-en="📌 Koombur Timing Note: The chart shows Esanatham timings. Subtract 10 minutes from Esanatham time to get approximate Koombur bus timing (e.g., if Esanatham is 8.00 AM, Koombur is around 7.50 AM)."
-                  data-ta="📌 கூம்பூர் நேரக் குறிப்பு: அட்டவணையில் ஈசநத்தம் நேரம் உள்ளது. ஈசநத்தம் நேரத்திலிருந்து 10 நிமிடம் குறைத்துக் கணக்கிடவும் (உதாரணமாக: ஈசநத்தம் 8.00 AM எனில், கூம்பூர் சுமார் 7.50 AM)."
-                >
-                  📌 Koombur Timing Note: The chart shows Esanatham timings.
-                  Subtract 10 minutes from Esanatham time to get approximate
-                  Koombur bus timing (e.g., if Esanatham is 8.00 AM, Koombur is
-                  around 7.50 AM).
-                </div>
-
-                <div class="bus-img-top-bar">
-                  <p
-                    class="img-caption-label"
-                    data-en="🚌 Dindigul – Karur (Via Esanatham) Bus Timings"
-                    data-ta="🚌 திண்டுக்கல் – கரூர் (ஈசநத்தம் வழி) பேருந்து நேரங்கள்"
-                  >
-                    🚌 Dindigul – Karur (Via Esanatham) Bus Timings
-                  </p>
-                  <button
-                    type="button"
-                    class="zoom-chart-btn"
-                    data-chart-src="images/Dindigul to karur Bus Timings.jpeg"
-                    data-chart-title="Dindigul – Karur (Via Esanatham) Bus Timings"
-                    data-en="🔍 Full View"
-                    data-ta="🔍 பெரிதாக்கி பார்க்க"
-                  >
-                    🔍 Full View
-                  </button>
-                </div>
-                <img
-                  src="images/Dindigul to karur Bus Timings.jpeg"
-                  alt="Dindigul to Karur via Esanatham Bus Timings"
-                  class="bus-timing-img full-chart-img"
-                  data-chart-src="images/Dindigul to karur Bus Timings.jpeg"
-                  data-chart-title="Dindigul to Karur via Esanatham Bus Timings"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div class="bus-img-fallback">
-                  <span
-                    data-en="Add Bus Timings Image: images/dgl to krr bus.jpeg"
-                    data-ta="பேருந்து நேரப் படத்தை இணைக்கவும்: images/dgl to krr bus.jpeg"
-                    >Add Bus Timings Image: images/dgl to krr bus.jpeg</span
-                  >
-                </div>
-              </div>
-
-              <div class="bus-timing-img-box">
-                <div
-                  class="bus-route-note"
-                  data-en="📌 Koombur Timing Note: The chart shows Esanatham timings. Add 10 minutes to Esanatham time to get approximate Koombur bus timing (e.g., if Esanatham is 10.50 AM, Koombur is around 11.00 AM)."
-                  data-ta="📌 கூம்பூர் நேரக் குறிப்பு: அட்டவணையில் ஈசநத்தம் நேரம் உள்ளது. ஈசநத்தம் நேரத்துடன் 10 நிமிடம் கூட்டிக் கணக்கிடவும் (உதாரணமாக: ஈசநத்தம் 10.50 AM எனில், கூம்பூர் சுமார் 11.00 AM)."
-                >
-                  📌 Koombur Timing Note: The chart shows Esanatham timings. Add
-                  10 minutes to Esanatham time to get approximate Koombur bus
-                  timing (e.g., if Esanatham is 10.50 AM, Koombur is around
-                  11.00 AM).
-                </div>
-
-                <div class="bus-img-top-bar">
-                  <p
-                    class="img-caption-label"
-                    data-en="🚌 Karur – Dindigul (Via Esanatham) Bus Timings"
-                    data-ta="🚌 கரூர் – திண்டுக்கல் (ஈசநத்தம் வழி) பேருந்து நேரங்கள்"
-                  >
-                    🚌 Karur – Dindigul (Via Esanatham) Bus Timings
-                  </p>
-                  <button
-                    type="button"
-                    class="zoom-chart-btn"
-                    data-chart-src="images/Karur to Dindigul Bus Timings.jpeg"
-                    data-chart-title="Karur – Dindigul (Via Esanatham) Bus Timings"
-                    data-en="🔍 Full View"
-                    data-ta="🔍 பெரிதாக்கி பார்க்க"
-                  >
-                    🔍 Full View
-                  </button>
-                </div>
-                <img
-                  src="images/Karur to Dindigul Bus Timings.jpeg"
-                  alt="Karur to Dindigul via Esanatham Bus Timings"
-                  class="bus-timing-img full-chart-img"
-                  data-chart-src="images/Karur to Dindigul Bus Timings.jpeg"
-                  data-chart-title="Karur to Dindigul via Esanatham Bus Timings"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div class="bus-img-fallback">
-                  <span
-                    data-en="Add Karur to Dindigul Image: images/krr to dgl bus.jpeg"
-                    data-ta="கரூர் - திண்டுக்கல் பேருந்து நேரப் படத்தை இணைக்கவும்: images/krr to dgl bus.jpeg"
-                    >Add Karur to Dindigul Image: images/krr to dgl
-                    bus.jpeg</span
-                  >
-                </div>
-              </div>
-            </div>
-          </div>
+          <div id="cxTimetable"></div>
         </div>
       </section>
 
@@ -401,6 +187,7 @@
                   referrerpolicy="no-referrer-when-downgrade"
                   title="Sri Renuga Akkammal Temple location map"
                 ></iframe>
+                <div class="cx-map-pill" id="cxMapPill"></div>
               </div>
             </div>
 
@@ -520,7 +307,8 @@
       </div>
     </div>
 
-    <script src="Script.js?v=3.0"></script>
+    <script src="Script.js?v=3.5"></script>
+    <script src="Contact.js?v=1.0"></script>
     <script src="Header-Footer.js?v=3.0"></script>
   </body>
 </html>
