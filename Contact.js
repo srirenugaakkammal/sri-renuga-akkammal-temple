@@ -14,10 +14,10 @@
   const lang = () => (document.documentElement.lang === "en" ? "en" : "ta");
   const T = (en, ta) => (lang() === "en" ? en : ta);
 
-  const LAT = 10.644207;
-  const LNG = 78.019478;
-  const DIR_URL = `https://www.google.com/maps/dir/?api=1&destination=${LAT},${LNG}`;
-  const PIN_URL = `https://www.google.com/maps/search/?api=1&query=${LAT},${LNG}`;
+  // use the Google listing itself (same place as the embedded map), not raw coordinates
+  const PLACE = "Sri Renuga Akkammal Kovil (Galiyar Kuladeivam)";
+  const DIR_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(PLACE)}`;
+  const PIN_URL = "https://www.google.com/maps?cid=1174751089988682080";
 
   /* ---------------- stops ---------------- */
   const STOP = {
