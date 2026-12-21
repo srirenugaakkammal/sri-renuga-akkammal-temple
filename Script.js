@@ -1304,3 +1304,82 @@ const PJ_SVG = {
     }, { passive: true });
 
 })();
+
+/* =====================================================================
+   WELCOME POPUP  (shows on the first page a visitor opens; any touch /
+   click / key / scroll closes it).  Styles: Style.css -> "13. WELCOME POPUP"
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  /* true  = show only once per visit (first page opened)
+     false = show on every page load */
+  var ONCE_PER_VISIT = true;
+
+  if (ONCE_PER_VISIT) {
+    try {
+      if (sessionStorage.getItem("wpShown") === "1") return;
+      sessionStorage.setItem("wpShown", "1");
+    } catch (e) { /* storage blocked: just show it */ }
+  }
+
+  var html = `
+    <div class="wp-overlay" id="welcomePopup" role="dialog" aria-modal="true" aria-label="வரவேற்பு / Welcome">
+      <div class="wp-sparks" aria-hidden="true"><i style="--x:6%;--s:5px;--t:9s;--dl:-1s;--dx:16px"></i><i style="--x:15%;--s:3px;--t:12s;--dl:-6s;--dx:-20px"></i><i style="--x:24%;--s:6px;--t:10s;--dl:-3s;--dx:24px"></i><i style="--x:35%;--s:4px;--t:13s;--dl:-9s;--dx:-14px"></i><i style="--x:46%;--s:5px;--t:9s;--dl:-2s;--dx:18px"></i><i style="--x:55%;--s:3px;--t:12s;--dl:-7s;--dx:-22px"></i><i style="--x:65%;--s:6px;--t:11s;--dl:-4s;--dx:14px"></i><i style="--x:74%;--s:4px;--t:13s;--dl:-10s;--dx:-18px"></i><i style="--x:84%;--s:5px;--t:10s;--dl:-5s;--dx:20px"></i><i style="--x:93%;--s:4px;--t:12s;--dl:-8s;--dx:-12px"></i></div>
+      <div class="wp-card">
+        <div class="wp-bunting" aria-hidden="true"></div>
+        <span class="wp-corner tl" aria-hidden="true"></span><span class="wp-corner tr" aria-hidden="true"></span>
+        <span class="wp-corner bl" aria-hidden="true"></span><span class="wp-corner br" aria-hidden="true"></span>
+
+        <p class="wp-om" lang="ta">ஓம் சக்தி</p>
+
+        <div class="wp-logo">
+          <span class="wp-rays" aria-hidden="true"></span>
+          <img src="images/Sri%20Renuga%20Akkammal%20Logo.png" alt="Sri Renuga Akkammal" decoding="async" />
+        </div>
+
+        <div class="wp-ta" lang="ta">
+          <h2>ஸ்ரீ ரேணுகா அக்கம்மாள் திருக்கோவில்</h2>
+          <p>சார்பாக தங்களை அன்புடன் வரவேற்கிறோம்</p>
+        </div>
+
+        <div class="wp-divider" aria-hidden="true"><span></span><b></b><span></span></div>
+
+        <div class="wp-en" lang="en">
+          <small>On behalf of</small>
+          <h3>Sri Renuga Akkammal Thirukovil</h3>
+          <p>we warmly welcome you</p>
+        </div>
+
+        <div class="wp-hint" aria-hidden="true">
+          <span class="wp-diya"><i></i></span>
+          <span class="wp-txt"><span lang="ta">எங்கு வேண்டுமானாலும் தொடவும்</span><em>Tap anywhere to enter</em></span>
+          <span class="wp-diya"><i></i></span>
+        </div>
+      </div>
+    </div>`;
+
+  document.body.insertAdjacentHTML("afterbegin", html);
+
+  var pop = document.getElementById("welcomePopup");
+  if (!pop) return;
+  var done = false, armed = false;
+  var evs = ["pointerdown", "mousedown", "touchstart", "touchmove", "wheel", "keydown", "click"];
+
+  document.documentElement.style.overflow = "hidden";
+  setTimeout(function () { armed = true; }, 250);
+
+  function close(e) {
+    if (!armed || done) return;
+    done = true;
+    if (e && e.type !== "keydown" && e.cancelable) e.preventDefault();
+    evs.forEach(function (n) { document.removeEventListener(n, close, true); });
+    pop.classList.add("is-closing");
+    document.documentElement.style.overflow = "";
+    setTimeout(function () { if (pop.parentNode) pop.parentNode.removeChild(pop); }, 700);
+  }
+
+  evs.forEach(function (n) {
+    document.addEventListener(n, close, { capture: true, passive: false });
+  });
+})();
