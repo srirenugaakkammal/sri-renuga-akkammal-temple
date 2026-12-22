@@ -324,14 +324,14 @@ const templeFamiliesList = [
 ];
 
 const otherVillageFamiliesList = [
-  { en: "P Ramachandran Family", ta: "பி.ராமச்சந்திரன் குடும்பம்" },
-  { en: "C Balraj Family", ta: "சி.பால்ராஜ் குடும்பம்" },
-  { en: "Ellappan Family", ta: "எல்லப்பன் குடும்பம்" },
-  { en: "E Ramuthai Family", ta: "இ ராமுத்தாய் குடும்பம்" },
-  { en: "Rangasamy Family", ta: "ரங்கசாமி குடும்பம்" },
-  { en: "A Veeramani Family", ta: "எ வீரமணி குடும்பம்" },
-  { en: "V Naraindu Family", ta: "வி நாராயண்டு குடும்பம்" },
-  { en: "Muthusamy Family", ta: "முத்துசாமி குடும்பம்" },
+  { en: "P.Ramachandran Family", ta: "பி.ராமச்சந்திரன் குடும்பம்" },
+  { en: "C.Balraj Family", ta: "சி.பால்ராஜ் குடும்பம்" },
+  { en: "R.Ellappan Family", ta: "ஆர்.எல்லப்பன் குடும்பம்" },
+  { en: "E Ramuthai Family", ta: "இ.ராமுத்தாய் குடும்பம்" },
+  { en: "P.Rangasamy Family", ta: "பி.ரங்கசாமி குடும்பம்" },
+  { en: "A.Veeramani Family", ta: "எ.வீரமணி குடும்பம்" },
+  { en: "V.Naraindu Family", ta: "வி.நாராயண்டு குடும்பம்" },
+  { en: "V.Muthusamy Family", ta: "வி.முத்துசாமி குடும்பம்" },
 ];
 
 /* ---------- Gallery (alt text is used for screen readers) ---------- */
@@ -340,7 +340,7 @@ const GALLERY_PHOTOS = [
   { src: "gallary/Sri Renuga Akkammal Temple Day View.jpeg", alt: "Sri Renuga Akkammal Temple in daylight", category: "temple" },
   { src: "gallary/Sri Renuga Akkammal Temple Night View.png", alt: "Sri Renuga Akkammal Temple at night", category: "temple" },
   { src: "gallary/Sri Renuga Akkammal Logo.png", alt: "Sri Renuga Akkammal Temple logo", category: "temple" },
-  { src: "gallary/Kondamanayyakanpatti name board.jpeg", alt: "Kondamanayakkanpatti village name board", category: "place" },
+  { src: "gallary/Kondamanayyakanpatti Name Board.png", alt: "Kondamanayakkanpatti village name board", category: "place" },
   { src: "gallary/image 1.jpg", alt: "Poojai photo 1", category: "poojai" },
   { src: "gallary/image 2.jpg", alt: "Poojai photo 2", category: "poojai" },
   { src: "gallary/image 3.jpg", alt: "Poojai photo 3", category: "poojai" },
