@@ -340,7 +340,7 @@ const GALLERY_PHOTOS = [
   { src: "gallary/Sri Renuga Akkammal Temple Day View.jpeg", alt: "Sri Renuga Akkammal Temple in daylight", category: "temple" },
   { src: "gallary/Sri Renuga Akkammal Temple Night View.png", alt: "Sri Renuga Akkammal Temple at night", category: "temple" },
   { src: "gallary/Sri Renuga Akkammal Logo.png", alt: "Sri Renuga Akkammal Temple logo", category: "temple" },
-  { src: "gallary/Kondamanayyakanpatti Name Board.png", alt: "Kondamanayakkanpatti village name board", category: "place" },
+  { src: "gallary/Kondamanayakkanpatti Name Board.png", alt: "Kondamanayakkanpatti village name board", category: "place" },
   { src: "gallary/image 1.jpg", alt: "Poojai photo 1", category: "poojai" },
   { src: "gallary/image 2.jpg", alt: "Poojai photo 2", category: "poojai" },
   { src: "gallary/image 3.jpg", alt: "Poojai photo 3", category: "poojai" },
